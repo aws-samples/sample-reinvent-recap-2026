@@ -1,0 +1,12 @@
+# Copyright Amazon.com, Inc. or its affiliates. All Rights Reserved.
+# SPDX-License-Identifier: MIT-0
+# Copy to config.yaml (git-ignored) and edit. Every key is optional; the defaults are shown.
+
+profile: ""                      # AWS profile; empty means AWS_PROFILE or your default sign-in (must be a ROLE session)
+region: us-east-1                # one of the 14 preview Regions
+name_prefix: r045-cma            # agents, sessions and the bucket are named <name_prefix>-*
+stack_name: r045-claude-managed-agents
+bucket_name: ""                  # empty: <name_prefix>-<account id>-<region>
+model_id: us.anthropic.claude-haiku-5-5   # a Bedrock inference profile ID WITH a geography prefix (us., eu., global., ...)
+# bundle_sha256: d39a0b0e131fbfd42c5bcba853f7bbe4e66d6f488a2b18774ae4f4e6ab2fcb97   # pinned default (see lib.sh); change only after reading a newer bundle's template
+# bundle_url: https://docs.aws.amazon.com/bedrock/latest/userguide/samples/claude-managed-agents-tool-runner.zip

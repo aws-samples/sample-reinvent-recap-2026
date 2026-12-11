@@ -1,0 +1,15 @@
+# Copyright Amazon.com, Inc. or its affiliates. All Rights Reserved.
+# SPDX-License-Identifier: MIT-0
+# Copy to config.yaml (git-ignored) and edit. Every key is optional; the defaults are shown.
+
+credential_name: r101-demo   # the ONE credsd credential this demo creates and teardown.sh removes
+region: us-east-1            # Region for the demo AWS CLI calls
+
+# IAM Identity Center sign-in. By default these are read from an AWS profile you already use
+# (aws configure get sso_start_url / sso_region / sso_account_id / sso_role_name):
+sso_profile: default
+# ...or set them directly:
+start_url: ""                # e.g. https://my-org.awsapps.com/start
+sso_region: ""               # e.g. us-east-1
+account_id: ""               # 12 digits; empty: credsd asks you to pick
+role_name: ""                # e.g. ReadOnlyAccess; empty: credsd asks you to pick

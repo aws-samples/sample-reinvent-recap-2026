@@ -1,0 +1,12 @@
+{
+  "name": "release-gates",
+  "caseCriteria": [
+    {"evaluator": {"evaluatorId": "Builtin.Correctness", "threshold": {"minScore": 0.8}}}
+  ],
+  "gates": [
+    {"metric": {"notScoredRate": {}}, "bound": {"max": 0.1}},
+    {"metric": {"passRate": {}}, "bound": {"min": 0.9}},
+    {"metric": {"evaluatorAverage": {"evaluatorId": "Builtin.Correctness"}}, "bound": {"vsControl": {"minDelta": -0.1, "mode": "ABSOLUTE"}}},
+    {"metric": {"regressedCases": {}}, "bound": {"max": 1}}
+  ]
+}

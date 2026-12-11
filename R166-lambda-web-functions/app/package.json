@@ -1,0 +1,13 @@
+{
+  "name": "r166-web-function-dashboard",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A plain Node.js HTTP server that runs unchanged locally and as an AWS Lambda Web Function.",
+  "type": "module",
+  "main": "index.js",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "start": "R166_LOCAL=1 node index.js",
+    "test": "R166_LOCAL=1 NODE_TEST=1 node --test ../tests/app.test.js"
+  }
+}

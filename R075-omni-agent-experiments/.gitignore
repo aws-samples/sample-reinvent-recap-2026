@@ -1,0 +1,10 @@
+config.yaml
+.venv/
+__pycache__/
+.mypy_cache/
+.ruff_cache/
+.omni/
+out/
+*.log
+# Not committed: its sha256 hashes can trip the 12-digit account ID scan. pyproject.toml pins exact versions.
+uv.lock

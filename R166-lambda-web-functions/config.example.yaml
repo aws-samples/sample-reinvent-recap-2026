@@ -1,0 +1,25 @@
+# Copyright Amazon.com, Inc. or its affiliates. All Rights Reserved.
+# SPDX-License-Identifier: MIT-0
+# Copy to config.yaml (git-ignored) and edit. Every key is optional; the defaults are shown.
+# Command-line flags win over this file, and this file wins over the defaults.
+
+# Local mode (default)
+local_port: 3000
+
+# Load test (all modes)
+load_total: 300       # streaming requests to send
+load_parallel: 200    # how many are open at the same time
+load_seconds: 30      # how long each stream stays open
+
+# --emulator mode
+emulator_port: 9297
+
+# --real-aws mode
+profile: ""           # AWS profile. Empty means AWS_PROFILE or your default credential chain.
+region: us-east-1     # Launch Regions: us-east-1, us-east-2, us-west-2, ap-northeast-1, eu-west-1
+function_name: r166-web-dashboard
+endpoint_name: dev
+timeout_seconds: 300  # per-request limit; long enough for the dashboard stream (the default is 30)
+auth_type: ApplicationManaged   # public endpoint; delete it after the demo. IamAuth requires SigV4-signed requests.
+max_environments: 20  # most execution environments the endpoint may use (minimum 2); bounds the cost of a request flood
+rate_limit: 500       # requests per second the endpoint accepts; more get HTTP 429. Use a value the API supports (100, 200, ... 1000, 2000, ...)

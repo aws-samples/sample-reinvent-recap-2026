@@ -1,0 +1,11 @@
+# Copyright Amazon.com, Inc. or its affiliates. All Rights Reserved.
+# SPDX-License-Identifier: MIT-0
+# Copy to config.yaml (git-ignored) and edit. Every key is optional; the defaults are shown.
+
+profile: ""            # AWS profile; empty means AWS_PROFILE or your default sign-in
+region: us-east-1      # Region for the registry (real AWS)
+name_prefix: r042-fleet  # the registry is named <name_prefix>-registry; records <name_prefix>-<agent>
+
+quarantine_reason: "Agent is calling an unapproved external endpoint"   # max 255 characters
+
+emulator_port: 9297    # --emulator mode

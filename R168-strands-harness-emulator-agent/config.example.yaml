@@ -1,0 +1,15 @@
+# Copyright Amazon.com, Inc. or its affiliates. All Rights Reserved.
+# SPDX-License-Identifier: MIT-0
+# Copy to config.yaml (git-ignored) and edit. Every key is optional; the defaults are shown.
+
+# The model the agent thinks with (runs on Amazon Bedrock in your account).
+# Any Strands harness model string works, for example bedrock/us.amazon.ergo-1.0 or ollama/<model>.
+model: bedrock/global.anthropic.claude-sonnet-5-5
+profile: ""          # AWS profile for Bedrock. Empty means AWS_PROFILE or your default credential chain.
+region: us-west-2    # Region for Bedrock
+
+# Where the agent's AWS CLI commands go
+emulator_port: 9297
+
+# Where the Python virtual environment is created (kept outside the repo so it is not synced)
+venv: ~/.cache/sample-reinvent-recap-2026/r168-venv

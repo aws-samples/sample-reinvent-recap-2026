@@ -1,0 +1,7 @@
+{
+  "app": "uv run --project .. python agent_space_app.py",
+  "output": "../.cdk.out/agent-space",
+  "context": {
+    "@aws-cdk/core:newStyleStackSynthesis": true
+  }
+}

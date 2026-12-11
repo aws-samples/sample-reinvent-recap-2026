@@ -1,0 +1,13 @@
+// Copyright Amazon.com, Inc. or its affiliates. All Rights Reserved.
+// SPDX-License-Identifier: MIT-0
+// The policy for ./run.sh --local, in Dogwood. The box denies every request that no permit matches,
+// so this file allows exactly one host: api.github.com on port 443.
+// Language and actions: https://strandsagents.com/docs/user-guide/box/
+
+@id("github_connect")
+permit (principal, action == Box::Action::"net:connect", resource)
+when { context.input.host == "api.github.com" && context.input.port == 443 };
+
+@id("github_request")
+permit (principal, action == Box::Action::"http:request", resource)
+when { context.input.host == "api.github.com" };

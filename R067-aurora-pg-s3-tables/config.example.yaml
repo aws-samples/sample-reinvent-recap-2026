@@ -1,0 +1,14 @@
+# Copyright Amazon.com, Inc. or its affiliates. All Rights Reserved.
+# SPDX-License-Identifier: MIT-0
+# Copy to config.yaml (git-ignored) and edit. Every key is optional; the defaults are shown.
+
+profile: ""                  # AWS profile; empty means AWS_PROFILE or your default sign-in
+region: us-east-1            # the tutorial's Region; check the integration's supported Regions before changing it
+name_prefix: r067            # every resource is named <name_prefix>-*
+engine_version: "18.4"       # Aurora PostgreSQL 16.4+, 17.4+ or 18.3+ (the tutorial uses 18.4)
+database: testdb
+min_acu: 0.5                 # Serverless v2 range. Logical replication keeps the writer busy, so 0 (auto-pause) is not used
+max_acu: 2
+table_bucket_name: ""        # default: <name_prefix>-tables; must not exist yet (setup stops on a bucket without the demo tag)
+target_prefix: demo          # the integration names its namespace <target_prefix>_<database>
+athena_results_bucket: ""    # default: <name_prefix>-athena-results-<account id>; created by setup.sh

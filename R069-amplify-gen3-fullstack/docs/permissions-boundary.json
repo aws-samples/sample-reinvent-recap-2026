@@ -1,0 +1,36 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "BackendConnectForThisAppOnly",
+      "Effect": "Allow",
+      "Action": "amplifygen3:Connect",
+      "Resource": "arn:aws:amplifygen3:REGION:ACCOUNT_ID:app/r069-notes/environment/*/branch/*"
+    },
+    {
+      "Sid": "BackendDatabaseToken",
+      "Effect": "Allow",
+      "Action": "signin:CreateOAuth2Token",
+      "Resource": "arn:aws:signin:*:*:service-principal/amplifygen3.amazonaws.com"
+    },
+    {
+      "Sid": "RefreshTheCacheOfThisAppOnly",
+      "Effect": "Allow",
+      "Action": [
+        "amplifygen3:ResetCache",
+        "amplifygen3:StartCacheRevalidation"
+      ],
+      "Resource": "arn:aws:amplifygen3:REGION:ACCOUNT_ID:app/r069-notes/environment/*/deployment/*"
+    },
+    {
+      "Sid": "WriteThisAppsLogs",
+      "Effect": "Allow",
+      "Action": [
+        "logs:CreateLogGroup",
+        "logs:CreateLogStream",
+        "logs:PutLogEvents"
+      ],
+      "Resource": "arn:aws:logs:REGION:ACCOUNT_ID:log-group:/aws/amplifygen3/r069-notes/*"
+    }
+  ]
+}

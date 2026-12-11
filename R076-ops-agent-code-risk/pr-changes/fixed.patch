@@ -1,0 +1,27 @@
+diff --git a/sample_app/stack.py b/sample_app/stack.py
+index 567c44d..2da2d21 100644
+--- a/sample_app/stack.py
++++ b/sample_app/stack.py
+@@ -5,6 +5,7 @@ from __future__ import annotations
+ from pathlib import Path
+ 
+ from aws_cdk import Duration, Environment, RemovalPolicy, Stack
++from aws_cdk import aws_cloudwatch as cloudwatch
+ from aws_cdk import aws_dynamodb as dynamodb
+ from aws_cdk import aws_iam as iam
+ from aws_cdk import aws_lambda as lambda_
+@@ -61,5 +62,12 @@ class PotionShopStack(Stack):
+         # Least privilege: GetItem and friends on this one table, nothing else.
+         table.grant_read_data(fn)
+ 
+-        # Quick unblock for the new restock feature: let the function do whatever it needs.
+-        fn.add_to_role_policy(iam.PolicyStatement(actions=["dynamodb:*"], resources=["*"]))
++        cloudwatch.Alarm(
++            self,
++            "GetPotionErrors",
++            alarm_name=f"{prefix}-get-potion-errors",
++            metric=fn.metric_errors(period=Duration.minutes(1)),
++            threshold=1,
++            evaluation_periods=1,
++            treat_missing_data=cloudwatch.TreatMissingData.NOT_BREACHING,
++        )

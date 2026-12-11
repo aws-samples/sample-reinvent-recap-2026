@@ -1,0 +1,19 @@
+# Copyright Amazon.com, Inc. or its affiliates. All Rights Reserved.
+# SPDX-License-Identifier: MIT-0
+# Copy to config.yaml (git-ignored; ./setup.sh does it for you) and edit. Defaults are shown.
+
+profile: ""                         # AWS profile; empty means AWS_PROFILE or your default sign-in
+region: us-west-2                   # a CloudWatch Omni Region. The experiments CLI defaults to us-east-1, so run_gate.sh always passes --region
+name_prefix: r075                   # every resource name starts with it
+
+experiment: r075-support-gate       # the Omni experiment, created by the first run
+service_name: r075-support-agent    # service.name on the agent's spans
+environment: demo                   # deployment.environment.name on the agent's spans
+model_id: us.anthropic.claude-haiku-4-5-20251001-v1:0  # Bedrock model the agent calls; check yours with: aws bedrock list-inference-profiles
+dataset: datasets/cases.jsonl       # local JSONL dataset (its id is the file name, "cases")
+agent_endpoint: agent/agent-spec.json  # HTTP agent spec: the SDK calls the local agent on 127.0.0.1
+agent_port: 8075                    # must match the port in agent/agent-spec.json; run_gate.sh stops if they differ
+
+execution_role: r075-experiments-role                          # IAM role CloudWatch assumes for the experiment
+results_log_group: /aws/cloudwatch/experiments/r075-support-gate  # run records; must be /aws/cloudwatch/experiments/<name_prefix>-...
+evaluation_delay: 180               # seconds the SDK waits for spans to reach aws/spans before scoring

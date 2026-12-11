@@ -1,0 +1,13 @@
+# Copyright Amazon.com, Inc. or its affiliates. All Rights Reserved.
+# SPDX-License-Identifier: MIT-0
+# Copy to config.yaml (git-ignored) and edit. Every key has a default; the defaults are shown.
+
+profile: ""                  # AWS profile; empty means AWS_PROFILE or your default sign-in (e.g. YOUR_PROFILE)
+region: us-west-2            # any Region with the express configuration
+prefix: r036                 # lowercase letters/digits; stacks r036-data / r036-baseline, workgroup r036-classic-wg
+glue_database: r036_express_db
+glue_table: contracts
+rows: 100000                 # rows in the generated Parquet file
+run_baseline: true           # also stand up a classic 4 RPU workgroup and time it (deleted right after)
+base_rpu: 4                  # classic workgroup base capacity
+cdk_cli_version: 2.1149.0    # pinned AWS CDK CLI, installed outside the repo (aws-cdk-lib 2.278.0 needs 2.1149.0+)

@@ -1,0 +1,23 @@
+# Copyright Amazon.com, Inc. or its affiliates. All Rights Reserved.
+# SPDX-License-Identifier: MIT-0
+# Copy to config.yaml (git-ignored) and edit. Every key is optional; the defaults are shown.
+
+profile: ""                  # AWS profile; empty means AWS_PROFILE or your default sign-in
+region: us-east-2            # branching preview Regions: us-east-2, eu-central-1, ap-south-1
+name_prefix: r064-brn        # every resource is named <name_prefix>-*
+engine_version: "17.11"      # Aurora PostgreSQL 17 or higher
+database: demo
+parent_max_acu: 2            # parent Serverless v2 range is 0..this (0 = pauses when idle)
+storage_encrypted: true      # false only if the branching preview still rejects an encrypted parent (synthetic data only)
+
+branch_name: pr-123          # the child branch is <branch_name>-fix
+branch_ttl_seconds: 3600     # the first branch lives twice this; the child expires with it (min TTL is 1 hour)
+branch_max_acu: 2            # branch compute range is 0..this ACU
+
+emulator_port: 9297          # --emulator mode
+emulator_engine_version: "17.9"  # the newest 17.x the Emulator lists
+
+# SHA-256 of https://truststore.pki.rds.amazonaws.com/global/global-bundle.pem, the RDS CA bundle the runner packs so it
+# can verify the database certificate. Checked 2026-12-09; AWS rotates the bundle, so on a mismatch recompute it with
+# shasum -a 256 and set it here. The default lives in lib.sh.
+# rds_ca_sha256: ""

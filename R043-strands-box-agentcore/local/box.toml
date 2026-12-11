@@ -1,0 +1,27 @@
+# Copyright Amazon.com, Inc. or its affiliates. All Rights Reserved.
+# SPDX-License-Identifier: MIT-0
+# The box for ./run.sh --local. Box Core for Linux ARM64 runs it inside a Docker container, where
+# run.sh mounts: Box Core at /opt/box, a copy of this folder at /demo, the box's state at /state.
+# Box Core reference: https://strandsagents.com/docs/user-guide/box/core/quickstart/
+
+# The box's name, and where it keeps its own state (decision records included). The program in the
+# box can't reach box_dir.
+name = "r043-local"
+box_dir = "/state"
+# The policy file, next to this one. Anything it doesn't permit is denied.
+policy = "policy.dw"
+
+[agent]
+# The program the box starts: fetch two fixed sites and say what happened to each.
+command = ["/usr/local/bin/python3", "/demo/fetch_sites.py", "github", "example"]
+# The directory the program starts in. This alone grants nothing.
+workspace = "/work"
+# The program gets these variables, plus the ones the box adds (HTTPS_PROXY among them).
+env = { PATH = "/usr/local/bin:/usr/bin:/bin", PYTHONUNBUFFERED = "1" }
+
+# What the program's own process can touch without asking the policy: the Python runtime, the
+# system libraries and CA certificates, and the one script it runs.
+[agent.filesystem]
+read = ["/usr/local/lib", "/usr/lib/aarch64-linux-gnu", "/etc/ssl"]
+read_file = ["/demo/fetch_sites.py"]
+exec = ["/usr/local/bin", "/usr/local/lib", "/usr/lib/aarch64-linux-gnu"]

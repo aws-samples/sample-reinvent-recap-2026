@@ -1,0 +1,390 @@
+# Copyright Amazon.com, Inc. or its affiliates. All Rights Reserved.
+# SPDX-License-Identifier: MIT-0
+AWSTemplateFormatVersion: '2010-09-09'
+Description: >-
+  R079 AWS Ops Agent constellations. Three Agent Spaces (lead, checkout team, payments team), a checkout
+  Lambda that stops accepting orders when the payments dead-letter queue is not empty, a payments queue with a
+  Lambda consumer, an alarm on checkout errors, and one constellation role per Agent Space. The connections
+  between the spaces are NOT in this template (AWS CloudFormation cannot create them): connect_constellation.sh does that.
+
+Parameters:
+  Prefix:
+    Type: String
+    Default: r079
+    Description: Names are <Prefix>-*.
+    AllowedPattern: '^r079[a-z0-9-]{0,15}$'
+  LeadSpaceName:
+    Type: String
+    Default: r079-lead-incident-commander
+    AllowedPattern: '^r079-[a-z0-9-]{1,40}$'
+  CheckoutSpaceName:
+    Type: String
+    Default: r079-checkout-team
+    AllowedPattern: '^r079-[a-z0-9-]{1,40}$'
+  PaymentsSpaceName:
+    Type: String
+    Default: r079-payments-team
+    AllowedPattern: '^r079-[a-z0-9-]{1,40}$'
+
+Resources:
+  # ------------------------------------------------------------------ workload
+  PaymentsDlq:
+    Type: AWS::SQS::Queue
+    Properties:
+      QueueName: !Sub '${Prefix}-payments-dlq'
+      MessageRetentionPeriod: 345600
+      SqsManagedSseEnabled: true
+
+  PaymentsQueue:
+    Type: AWS::SQS::Queue
+    Properties:
+      QueueName: !Sub '${Prefix}-payments'
+      VisibilityTimeout: 30
+      SqsManagedSseEnabled: true
+      RedrivePolicy:
+        deadLetterTargetArn: !GetAtt PaymentsDlq.Arn
+        maxReceiveCount: 2
+
+  ConsumerLogGroup:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      LogGroupName: !Sub '/aws/lambda/${Prefix}-payments-consumer'
+      RetentionInDays: 1
+
+  CheckoutLogGroup:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      LogGroupName: !Sub '/aws/lambda/${Prefix}-checkout-api'
+      RetentionInDays: 1
+
+  ConsumerRole:
+    Type: AWS::IAM::Role
+    Properties:
+      RoleName: !Sub '${Prefix}-payments-consumer-role'
+      AssumeRolePolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Effect: Allow
+            Principal: {Service: lambda.amazonaws.com}
+            Action: sts:AssumeRole
+      Policies:
+        - PolicyName: consume-payments
+          PolicyDocument:
+            Version: '2012-10-17'
+            Statement:
+              - Effect: Allow
+                Action: [sqs:ReceiveMessage, sqs:DeleteMessage, sqs:GetQueueAttributes]
+                Resource: !GetAtt PaymentsQueue.Arn
+              - Effect: Allow
+                Action: [logs:CreateLogStream, logs:PutLogEvents]
+                Resource: !GetAtt ConsumerLogGroup.Arn
+
+  ConsumerFunction:
+    Type: AWS::Lambda::Function
+    DependsOn: ConsumerLogGroup
+    Properties:
+      FunctionName: !Sub '${Prefix}-payments-consumer'
+      Description: Payments consumer. Healthy with PAYMENT_MODE=live.
+      Runtime: python3.13
+      Handler: index.handler
+      Timeout: 10
+      MemorySize: 128
+      Role: !GetAtt ConsumerRole.Arn
+      Environment:
+        Variables:
+          PAYMENT_MODE: live
+      Code:
+        ZipFile: |
+          import json
+          import os
+          import re
+
+          # Order IDs end up in the logs the agent reads, so only a short plain ID is ever written.
+          def safe_id(value):
+              text = str(value)
+              return text if re.fullmatch(r"[A-Za-z0-9-]{1,32}", text) else "invalid-id"
+
+          def handler(event, context):
+              mode = os.environ.get("PAYMENT_MODE", "live")
+              for record in event["Records"]:
+                  order_id = safe_id(json.loads(record["body"]).get("orderId"))
+                  if mode != "live":
+                      raise RuntimeError(
+                          "payment for order %s rejected: PAYMENT_MODE is '%s' but the payment gateway client needs 'live'"
+                          % (order_id, mode))
+                  print(json.dumps({"charged": order_id}))
+
+  ConsumerMapping:
+    Type: AWS::Lambda::EventSourceMapping
+    Properties:
+      FunctionName: !Ref ConsumerFunction
+      EventSourceArn: !GetAtt PaymentsQueue.Arn
+      BatchSize: 1
+
+  CheckoutRole:
+    Type: AWS::IAM::Role
+    Properties:
+      RoleName: !Sub '${Prefix}-checkout-api-role'
+      AssumeRolePolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Effect: Allow
+            Principal: {Service: lambda.amazonaws.com}
+            Action: sts:AssumeRole
+      Policies:
+        - PolicyName: checkout
+          PolicyDocument:
+            Version: '2012-10-17'
+            Statement:
+              - Effect: Allow
+                Action: sqs:SendMessage
+                Resource: !GetAtt PaymentsQueue.Arn
+              - Effect: Allow
+                Action: sqs:GetQueueAttributes
+                Resource: !GetAtt PaymentsDlq.Arn
+              - Effect: Allow
+                Action: [logs:CreateLogStream, logs:PutLogEvents]
+                Resource: !GetAtt CheckoutLogGroup.Arn
+
+  CheckoutFunction:
+    Type: AWS::Lambda::Function
+    DependsOn: CheckoutLogGroup
+    Properties:
+      FunctionName: !Sub '${Prefix}-checkout-api'
+      Description: Checkout API. Hands each order to the payments queue and refuses new orders while payments are stuck in the dead-letter queue.
+      Runtime: python3.13
+      Handler: index.handler
+      Timeout: 10
+      MemorySize: 128
+      Role: !GetAtt CheckoutRole.Arn
+      Environment:
+        Variables:
+          PAYMENTS_QUEUE_URL: !Ref PaymentsQueue
+          PAYMENTS_DLQ_URL: !Ref PaymentsDlq
+      Code:
+        ZipFile: |
+          import json
+          import os
+          import re
+          import boto3
+
+          sqs = boto3.client("sqs")
+
+          # Order IDs end up in the logs the agent reads, so only a short plain ID is ever written.
+          def safe_id(value):
+              text = str(value)
+              return text if re.fullmatch(r"[A-Za-z0-9-]{1,32}", text) else "invalid-id"
+
+          def handler(event, context):
+              order_id = safe_id((event or {}).get("orderId", "unknown"))
+              attrs = sqs.get_queue_attributes(
+                  QueueUrl=os.environ["PAYMENTS_DLQ_URL"],
+                  AttributeNames=["ApproximateNumberOfMessages"])["Attributes"]
+              stuck = int(attrs["ApproximateNumberOfMessages"])
+              if stuck > 0:
+                  raise RuntimeError(
+                      "checkout refused order %s: %d payments are stuck in the payments dead-letter queue, "
+                      "so the payments consumer is not processing" % (order_id, stuck))
+              sqs.send_message(QueueUrl=os.environ["PAYMENTS_QUEUE_URL"], MessageBody=json.dumps(event or {}))
+              return {"statusCode": 200, "orderId": order_id}
+
+  CheckoutErrorsAlarm:
+    Type: AWS::CloudWatch::Alarm
+    Properties:
+      AlarmName: !Sub '${Prefix}-checkout-errors'
+      AlarmDescription: The checkout API is returning errors.
+      Namespace: AWS/Lambda
+      MetricName: Errors
+      Dimensions:
+        - Name: FunctionName
+          Value: !Ref CheckoutFunction
+      Statistic: Sum
+      Period: 60
+      EvaluationPeriods: 1
+      Threshold: 1
+      ComparisonOperator: GreaterThanOrEqualToThreshold
+      TreatMissingData: notBreaching
+
+  # ------------------------------------------------------------------ Ops Agent roles
+  # Role every Agent Space uses for read-only investigation of this account.
+  AgentSpaceRole:
+    Type: AWS::IAM::Role
+    Properties:
+      RoleName: !Sub '${Prefix}-DevOpsAgentRole-AgentSpace'
+      AssumeRolePolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Effect: Allow
+            Principal: {Service: aidevops.amazonaws.com}
+            Action: sts:AssumeRole
+            Condition:
+              StringEquals: {'aws:SourceAccount': !Ref 'AWS::AccountId'}
+              ArnLike: {'aws:SourceArn': !Sub 'arn:aws:aidevops:${AWS::Region}:${AWS::AccountId}:agentspace/*'}
+      ManagedPolicyArns:
+        - arn:aws:iam::aws:policy/AIDevOpsAgentAccessPolicy
+      Policies:
+        - PolicyName: AllowCreateServiceLinkedRoles
+          PolicyDocument:
+            Version: '2012-10-17'
+            Statement:
+              - Effect: Allow
+                Action: iam:CreateServiceLinkedRole
+                Resource: !Sub 'arn:aws:iam::${AWS::AccountId}:role/aws-service-role/resource-explorer-2.amazonaws.com/AWSServiceRoleForResourceExplorer'
+
+  # Role for the Ops Agent web app (operators sign in through IAM).
+  OperatorAppRole:
+    Type: AWS::IAM::Role
+    Properties:
+      RoleName: !Sub '${Prefix}-DevOpsAgentRole-WebappAdmin'
+      AssumeRolePolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Effect: Allow
+            Principal: {Service: aidevops.amazonaws.com}
+            Action: [sts:AssumeRole, sts:TagSession]
+            Condition:
+              StringEquals: {'aws:SourceAccount': !Ref 'AWS::AccountId'}
+              ArnLike: {'aws:SourceArn': !Sub 'arn:aws:aidevops:${AWS::Region}:${AWS::AccountId}:agentspace/*'}
+      ManagedPolicyArns:
+        - arn:aws:iam::aws:policy/AIDevOpsOperatorAppAccessPolicy
+
+  # ------------------------------------------------------------------ lead
+  LeadSpace:
+    Type: AWS::DevOpsAgent::AgentSpace
+    Properties:
+      Name: !Ref LeadSpaceName
+      Description: 'Incident commander for the r079 constellation demo. Coordinates cross-team incidents and engages the checkout and payments teams. Owns no workload itself.'
+      OperatorApp:
+        Iam:
+          OperatorAppRoleArn: !GetAtt OperatorAppRole.Arn
+      Tags:
+        - {Key: demo, Value: reinvent-2026-recap}
+
+  LeadMonitorAssociation:
+    Type: AWS::DevOpsAgent::Association
+    Properties:
+      AgentSpaceId: !GetAtt LeadSpace.AgentSpaceId
+      ServiceId: aws
+      Configuration:
+        Aws:
+          AccountId: !Ref 'AWS::AccountId'
+          AccountType: monitor
+          AssumableRoleArn: !GetAtt AgentSpaceRole.Arn
+
+  # Constellation role of this space: trusted only by this one Agent Space (docs: Connecting Agent Spaces, Option B).
+  LeadConstellationRole:
+    Type: AWS::IAM::Role
+    Properties:
+      RoleName: !Sub '${Prefix}-DevOpsAgentRole-Constellation-lead'
+      AssumeRolePolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Effect: Allow
+            Principal: {Service: aidevops.amazonaws.com}
+            Action: [sts:AssumeRole, sts:TagSession]
+            Condition:
+              StringEquals:
+                'aws:SourceAccount': !Ref 'AWS::AccountId'
+                'aws:SourceArn': !GetAtt LeadSpace.Arn
+      ManagedPolicyArns:
+        - arn:aws:iam::aws:policy/service-role/AIDevOpsConstellationAccessPolicy
+
+  # ------------------------------------------------------------------ checkout
+  CheckoutSpace:
+    Type: AWS::DevOpsAgent::AgentSpace
+    Properties:
+      Name: !Ref CheckoutSpaceName
+      Description: !Sub 'Checkout team (r079 demo). Owns the checkout API: the Lambda function ${Prefix}-checkout-api and its alarm ${Prefix}-checkout-errors. Escalates to the lead when checkout errors come from a dependency.'
+      OperatorApp:
+        Iam:
+          OperatorAppRoleArn: !GetAtt OperatorAppRole.Arn
+      Tags:
+        - {Key: demo, Value: reinvent-2026-recap}
+
+  CheckoutMonitorAssociation:
+    Type: AWS::DevOpsAgent::Association
+    Properties:
+      AgentSpaceId: !GetAtt CheckoutSpace.AgentSpaceId
+      ServiceId: aws
+      Configuration:
+        Aws:
+          AccountId: !Ref 'AWS::AccountId'
+          AccountType: monitor
+          AssumableRoleArn: !GetAtt AgentSpaceRole.Arn
+
+  # Constellation role of this space: trusted only by this one Agent Space (docs: Connecting Agent Spaces, Option B).
+  CheckoutConstellationRole:
+    Type: AWS::IAM::Role
+    Properties:
+      RoleName: !Sub '${Prefix}-DevOpsAgentRole-Constellation-checkout'
+      AssumeRolePolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Effect: Allow
+            Principal: {Service: aidevops.amazonaws.com}
+            Action: [sts:AssumeRole, sts:TagSession]
+            Condition:
+              StringEquals:
+                'aws:SourceAccount': !Ref 'AWS::AccountId'
+                'aws:SourceArn': !GetAtt CheckoutSpace.Arn
+      ManagedPolicyArns:
+        - arn:aws:iam::aws:policy/service-role/AIDevOpsConstellationAccessPolicy
+
+  # ------------------------------------------------------------------ payments
+  PaymentsSpace:
+    Type: AWS::DevOpsAgent::AgentSpace
+    Properties:
+      Name: !Ref PaymentsSpaceName
+      Description: !Sub 'Payments team (r079 demo). Owns the payments queue ${Prefix}-payments and its dead-letter queue, and the consumer Lambda function ${Prefix}-payments-consumer (its PAYMENT_MODE setting).'
+      OperatorApp:
+        Iam:
+          OperatorAppRoleArn: !GetAtt OperatorAppRole.Arn
+      Tags:
+        - {Key: demo, Value: reinvent-2026-recap}
+
+  PaymentsMonitorAssociation:
+    Type: AWS::DevOpsAgent::Association
+    Properties:
+      AgentSpaceId: !GetAtt PaymentsSpace.AgentSpaceId
+      ServiceId: aws
+      Configuration:
+        Aws:
+          AccountId: !Ref 'AWS::AccountId'
+          AccountType: monitor
+          AssumableRoleArn: !GetAtt AgentSpaceRole.Arn
+
+  # Constellation role of this space: trusted only by this one Agent Space (docs: Connecting Agent Spaces, Option B).
+  PaymentsConstellationRole:
+    Type: AWS::IAM::Role
+    Properties:
+      RoleName: !Sub '${Prefix}-DevOpsAgentRole-Constellation-payments'
+      AssumeRolePolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Effect: Allow
+            Principal: {Service: aidevops.amazonaws.com}
+            Action: [sts:AssumeRole, sts:TagSession]
+            Condition:
+              StringEquals:
+                'aws:SourceAccount': !Ref 'AWS::AccountId'
+                'aws:SourceArn': !GetAtt PaymentsSpace.Arn
+      ManagedPolicyArns:
+        - arn:aws:iam::aws:policy/service-role/AIDevOpsConstellationAccessPolicy
+
+Outputs:
+  LeadSpaceId: {Value: !GetAtt LeadSpace.AgentSpaceId}
+  LeadSpaceArn: {Value: !GetAtt LeadSpace.Arn}
+  LeadConstellationRoleArn: {Value: !GetAtt LeadConstellationRole.Arn}
+  CheckoutSpaceId: {Value: !GetAtt CheckoutSpace.AgentSpaceId}
+  CheckoutSpaceArn: {Value: !GetAtt CheckoutSpace.Arn}
+  CheckoutConstellationRoleArn: {Value: !GetAtt CheckoutConstellationRole.Arn}
+  PaymentsSpaceId: {Value: !GetAtt PaymentsSpace.AgentSpaceId}
+  PaymentsSpaceArn: {Value: !GetAtt PaymentsSpace.Arn}
+  PaymentsConstellationRoleArn: {Value: !GetAtt PaymentsConstellationRole.Arn}
+  PaymentsQueueUrl: {Value: !Ref PaymentsQueue}
+  PaymentsQueueArn: {Value: !GetAtt PaymentsQueue.Arn}
+  PaymentsDlqUrl: {Value: !Ref PaymentsDlq}
+  PaymentsDlqArn: {Value: !GetAtt PaymentsDlq.Arn}
+  ConsumerFunctionName: {Value: !Ref ConsumerFunction}
+  CheckoutFunctionName: {Value: !Ref CheckoutFunction}
+  CheckoutAlarmName: {Value: !Ref CheckoutErrorsAlarm}

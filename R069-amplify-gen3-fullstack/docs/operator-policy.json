@@ -1,0 +1,193 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "AmplifyAppAndEnvironments",
+      "Effect": "Allow",
+      "Action": [
+        "amplifygen3:CreateApp",
+        "amplifygen3:GetApp",
+        "amplifygen3:UpdateApp",
+        "amplifygen3:DeleteApp",
+        "amplifygen3:DeleteBackendFromApp",
+        "amplifygen3:ListEnvironments",
+        "amplifygen3:ListDeploymentsForApp",
+        "amplifygen3:TagResource",
+        "amplifygen3:ListTagsForResource"
+      ],
+      "Resource": "arn:aws:amplifygen3:REGION:ACCOUNT_ID:app/r069-notes"
+    },
+    {
+      "Sid": "AmplifyEnvironmentsDeploymentsBranches",
+      "Effect": "Allow",
+      "Action": [
+        "amplifygen3:CreateEnvironment",
+        "amplifygen3:GetEnvironment",
+        "amplifygen3:UpdateEnvironment",
+        "amplifygen3:DeleteEnvironment",
+        "amplifygen3:CreateDeployment",
+        "amplifygen3:GetDeployment",
+        "amplifygen3:DeleteDeployment",
+        "amplifygen3:ListDeploymentsForEnvironment",
+        "amplifygen3:GetBranch",
+        "amplifygen3:ListBranches",
+        "amplifygen3:DeleteBranch",
+        "amplifygen3:ListAliases",
+        "amplifygen3:GetAlias",
+        "amplifygen3:PutEnvironmentVariables",
+        "amplifygen3:ListEnvironmentVariables",
+        "amplifygen3:DeleteEnvironmentVariables",
+        "amplifygen3:EnableAccessControl",
+        "amplifygen3:GetAccessControl",
+        "amplifygen3:UpdateAccessControl",
+        "amplifygen3:DisableAccessControl",
+        "amplifygen3:TagResource",
+        "amplifygen3:ListTagsForResource"
+      ],
+      "Resource": "arn:aws:amplifygen3:REGION:ACCOUNT_ID:app/r069-notes/*"
+    },
+    {
+      "Sid": "AmplifyNoResourceLevelSupport",
+      "Effect": "Allow",
+      "Action": [
+        "amplifygen3:ListApps",
+        "amplifygen3:CreateSourceUpload",
+        "amplifygen3:GetSourceUpload",
+        "amplifygen3:DeleteSourceUpload"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "CreateAndDeleteOnlyBoundedAppRoles",
+      "Effect": "Allow",
+      "Action": [
+        "iam:CreateRole",
+        "iam:DeleteRole"
+      ],
+      "Resource": "arn:aws:iam::ACCOUNT_ID:role/r069-notes-*",
+      "Condition": {
+        "StringEquals": {
+          "iam:PermissionsBoundary": "arn:aws:iam::ACCOUNT_ID:policy/r069-notes-boundary"
+        }
+      }
+    },
+    {
+      "Sid": "ReadAndTagTheAppRoles",
+      "Effect": "Allow",
+      "Action": [
+        "iam:GetRole",
+        "iam:TagRole"
+      ],
+      "Resource": "arn:aws:iam::ACCOUNT_ID:role/r069-notes-*"
+    },
+    {
+      "Sid": "EnvironmentRolesCreateMakesNoBoundaryOption",
+      "Effect": "Allow",
+      "Action": [
+        "iam:CreateRole",
+        "iam:DeleteRole",
+        "iam:GetRole",
+        "iam:TagRole"
+      ],
+      "Resource": [
+        "arn:aws:iam::ACCOUNT_ID:role/Amplify-r069-notes-preview-role-*",
+        "arn:aws:iam::ACCOUNT_ID:role/Amplify-r069-notes-production-role-*"
+      ]
+    },
+    {
+      "Sid": "AttachOnlyPowerUserToTheEnvironmentRoles",
+      "Effect": "Allow",
+      "Action": [
+        "iam:AttachRolePolicy",
+        "iam:DetachRolePolicy"
+      ],
+      "Resource": [
+        "arn:aws:iam::ACCOUNT_ID:role/Amplify-r069-notes-preview-role-*",
+        "arn:aws:iam::ACCOUNT_ID:role/Amplify-r069-notes-production-role-*"
+      ],
+      "Condition": {
+        "ArnEquals": {
+          "iam:PolicyARN": "arn:aws:iam::aws:policy/PowerUserAccess"
+        }
+      }
+    },
+    {
+      "Sid": "AccountServiceRoleCreateMakesOnce",
+      "Effect": "Allow",
+      "Action": [
+        "iam:CreateRole",
+        "iam:GetRole"
+      ],
+      "Resource": "arn:aws:iam::ACCOUNT_ID:role/service-role/AmplifyGen3ServiceRole"
+    },
+    {
+      "Sid": "AttachOnlyTheServiceRolePolicy",
+      "Effect": "Allow",
+      "Action": "iam:AttachRolePolicy",
+      "Resource": "arn:aws:iam::ACCOUNT_ID:role/service-role/AmplifyGen3ServiceRole",
+      "Condition": {
+        "ArnEquals": {
+          "iam:PolicyARN": "arn:aws:iam::aws:policy/service-role/AmplifyGen3ServiceRolePolicy"
+        }
+      }
+    },
+    {
+      "Sid": "AttachOnlyTheManagedPolicyAmplifyUses",
+      "Effect": "Allow",
+      "Action": [
+        "iam:AttachRolePolicy",
+        "iam:DetachRolePolicy"
+      ],
+      "Resource": "arn:aws:iam::ACCOUNT_ID:role/r069-notes-*",
+      "Condition": {
+        "ArnEquals": {
+          "iam:PolicyARN": "arn:aws:iam::aws:policy/PowerUserAccess"
+        },
+        "StringEquals": {
+          "iam:PermissionsBoundary": "arn:aws:iam::ACCOUNT_ID:policy/r069-notes-boundary"
+        }
+      }
+    },
+    {
+      "Sid": "NeverRemoveOrBypassTheBoundary",
+      "Effect": "Deny",
+      "Action": [
+        "iam:PutRolePermissionsBoundary",
+        "iam:DeleteRolePermissionsBoundary",
+        "iam:PutRolePolicy"
+      ],
+      "Resource": "arn:aws:iam::ACCOUNT_ID:role/r069-notes-*"
+    },
+    {
+      "Sid": "PassTheAppRolesToAmplifyOnly",
+      "Effect": "Allow",
+      "Action": "iam:PassRole",
+      "Resource": [
+        "arn:aws:iam::ACCOUNT_ID:role/r069-notes-*",
+        "arn:aws:iam::ACCOUNT_ID:role/Amplify-r069-notes-preview-role-*",
+        "arn:aws:iam::ACCOUNT_ID:role/Amplify-r069-notes-production-role-*",
+        "arn:aws:iam::ACCOUNT_ID:role/service-role/AmplifyGen3ServiceRole"
+      ],
+      "Condition": {
+        "StringEquals": {
+          "iam:PassedToService": "amplifygen3.amazonaws.com"
+        }
+      }
+    },
+    {
+      "Sid": "CleanUpTheAppLogGroups",
+      "Effect": "Allow",
+      "Action": "logs:DeleteLogGroup",
+      "Resource": "arn:aws:logs:REGION:ACCOUNT_ID:log-group:/aws/amplifygen3/r069-notes/*"
+    },
+    {
+      "Sid": "ListsForTeardownCheckNoResourceType",
+      "Effect": "Allow",
+      "Action": [
+        "iam:ListRoles",
+        "logs:DescribeLogGroups"
+      ],
+      "Resource": "*"
+    }
+  ]
+}

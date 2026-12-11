@@ -1,0 +1,12 @@
+# Copyright Amazon.com, Inc. or its affiliates. All Rights Reserved.
+# SPDX-License-Identifier: MIT-0
+# Copy to config.yaml (git-ignored; ./setup.sh does it for you) and edit. Defaults are shown.
+
+profile: ""                        # AWS profile; empty means AWS_PROFILE or your default sign-in
+region: ""                         # us-west-2 or us-east-1 (X9g launch Regions); empty = AWS_REGION, else us-west-2
+availabilityZone: auto             # auto = first AZ that offers both types; or e.g. us-west-2b
+newType: x9g.medium                # smallest X9g size (1 vCPU, 16 GiB)
+oldType: x8g.medium                # smallest X8g size (1 vCPU, 16 GiB), the comparator
+namePrefix: r061                   # every resource name starts with this (and is tagged demo=R061)
+streamElements: 100000000          # doubles per array; 3 arrays = 2.4 GB, far past the L3 cache
+maxLifetimeMinutes: 60             # each instance shuts down (and terminates) after this, no matter what

@@ -1,0 +1,15 @@
+# Copyright Amazon.com, Inc. or its affiliates. All Rights Reserved.
+# SPDX-License-Identifier: MIT-0
+# Copy to config.yaml (git-ignored) and edit. Every key is optional; the defaults are shown.
+# Environment variables win over this file (MODEL_ID, AWS_REGION), and this file wins over the defaults.
+
+profile: ""                    # AWS profile name. Empty = AWS_PROFILE or your default credential chain.
+region: us-west-2              # us.amazon.ergo-1.0 is callable from us-east-1, us-east-2, us-west-1, us-west-2
+model_id: us.amazon.ergo-1.0   # US cross-Region inference profile. global.amazon.ergo-1.0 also works (Global IAM policy: README).
+
+# Prices in US$ per 1 million tokens, used only to print an estimate. Defaults are the US
+# cross-Region profile prices from the Ergo model card (2026-12-07). Verify on the pricing page.
+price_per_1m_input: 1.10
+price_per_1m_output: 3.30
+
+max_turns: 12                  # hard cap on Converse calls per run (1 to 12)

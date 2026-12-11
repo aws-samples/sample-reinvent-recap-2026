@@ -1,0 +1,12 @@
+# Copyright Amazon.com, Inc. or its affiliates. All Rights Reserved.
+# SPDX-License-Identifier: MIT-0
+# Copy to config.yaml (git-ignored; ./setup.sh does it for you) and edit. Defaults are shown.
+
+profile: ""                        # AWS profile; empty means AWS_PROFILE or your default sign-in
+region: us-west-2                  # any Region with TRIM and an unused default VPC (not UAE, Bahrain, ESC, China)
+availabilityZone: us-west-2a       # instance, both volumes and the SSM endpoints go here
+volumeSizeGiB: 8                   # size of each gp3 data volume
+dataGiB: 2                         # random data written to each volume, then deleted
+instanceType: t4g.micro            # must be a Nitro type; t4g.micro is the smallest the plan uses
+namePrefix: r106                   # every resource name starts with this (and is tagged demo=R106)
+snapshotWaitMinutes: 30            # how long to wait for each pair of snapshots

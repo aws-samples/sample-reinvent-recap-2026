@@ -1,0 +1,244 @@
+# Copyright Amazon.com, Inc. or its affiliates. All Rights Reserved.
+# SPDX-License-Identifier: MIT-0
+AWSTemplateFormatVersion: '2010-09-09'
+Description: >-
+  R080 demo. A potion-order queue whose consumer Lambda fails on a bad recipe version,
+  a dead-letter queue that fills up, an alarm on it, and the three IAM roles AWS Ops Agent
+  needs (agent space, operator web app, and an elevated role limited to redriving this DLQ).
+
+Parameters:
+  Prefix:
+    Type: String
+    Default: r080
+    AllowedPattern: '^r080[a-z0-9-]*$'
+    Description: Every resource name starts with this.
+
+Resources:
+  DeadLetterQueue:
+    Type: AWS::SQS::Queue
+    Metadata:
+      checkov:
+        skip:
+          - id: CKV_AWS_27
+            comment: SSE-SQS (SQS-owned keys) on synthetic demo data; a customer managed KMS key adds cost and a key to tear down.
+    Properties:
+      QueueName: !Sub '${Prefix}-potion-orders-dlq'
+      # 14 days, longer than the source queue's 4-day default: SQS ages a message from its
+      # original enqueue time, so a shorter DLQ retention can drop it.
+      MessageRetentionPeriod: 1209600
+      SqsManagedSseEnabled: true
+      Tags: [{ Key: demo, Value: !Ref Prefix }]
+
+  OrdersQueue:
+    Type: AWS::SQS::Queue
+    Metadata:
+      checkov:
+        skip:
+          - id: CKV_AWS_27
+            comment: SSE-SQS (SQS-owned keys) on synthetic demo data; a customer managed KMS key adds cost and a key to tear down.
+    Properties:
+      QueueName: !Sub '${Prefix}-potion-orders'
+      # Demo values so a failed order reaches the DLQ at once. In production use
+      # maxReceiveCount >= 5 and VisibilityTimeout >= 6x the function timeout.
+      VisibilityTimeout: 30
+      SqsManagedSseEnabled: true
+      RedrivePolicy:
+        deadLetterTargetArn: !GetAtt DeadLetterQueue.Arn
+        maxReceiveCount: 1
+      Tags: [{ Key: demo, Value: !Ref Prefix }]
+
+  QueuesTlsOnlyPolicy:
+    Type: AWS::SQS::QueuePolicy
+    Properties:
+      Queues: [!Ref OrdersQueue, !Ref DeadLetterQueue]
+      PolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Sid: DenyInsecureTransport
+            Effect: Deny
+            Principal: '*'
+            Action: 'sqs:*'
+            Resource: [!GetAtt OrdersQueue.Arn, !GetAtt DeadLetterQueue.Arn]
+            Condition: { Bool: { 'aws:SecureTransport': 'false' } }
+
+  ConsumerRole:
+    Type: AWS::IAM::Role
+    Properties:
+      RoleName: !Sub '${Prefix}-consumer-role'
+      AssumeRolePolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Effect: Allow
+            Principal: { Service: lambda.amazonaws.com }
+            Action: sts:AssumeRole
+      Policies:
+        - PolicyName: consume-orders
+          PolicyDocument:
+            Version: '2012-10-17'
+            Statement:
+              - Effect: Allow
+                Action: [sqs:ReceiveMessage, sqs:DeleteMessage, sqs:GetQueueAttributes]
+                Resource: !GetAtt OrdersQueue.Arn
+              - Effect: Allow
+                Action: [logs:CreateLogStream, logs:PutLogEvents]
+                Resource: !GetAtt ConsumerLogGroup.Arn
+      Tags: [{ Key: demo, Value: !Ref Prefix }]
+
+  ConsumerLogGroup:
+    Type: AWS::Logs::LogGroup
+    Metadata:
+      checkov:
+        skip:
+          - id: CKV_AWS_158
+            comment: CloudWatch Logs encrypts at rest by default; 1-day retention, synthetic data only.
+    Properties:
+      LogGroupName: !Sub '/aws/lambda/${Prefix}-potion-brewer'
+      RetentionInDays: 1
+
+  Consumer:
+    Type: AWS::Lambda::Function
+    Metadata:
+      checkov:
+        skip:
+          - id: CKV_AWS_115
+            comment: Reserved concurrency can fail in new accounts whose concurrency quota is 10; the SQS event source mapping uses batch size 1.
+          - id: CKV_AWS_116
+            comment: Failed SQS-triggered invocations go to the queue's redrive DLQ, which is the subject of the demo; a function DLQ applies to async invokes only.
+          - id: CKV_AWS_117
+            comment: The function reaches only AWS APIs and has no ingress; a VPC would add NAT or endpoints and nothing to protect.
+          - id: CKV_AWS_173
+            comment: The only environment variable is RECIPE_VERSION, not a secret; Lambda encrypts it with an AWS managed key.
+    Properties:
+      FunctionName: !Sub '${Prefix}-potion-brewer'
+      Description: Brews one potion per order. Fails when RECIPE_VERSION is not a known recipe.
+      Runtime: python3.13
+      Handler: index.handler
+      Timeout: 10
+      MemorySize: 128
+      Role: !GetAtt ConsumerRole.Arn
+      LoggingConfig: { LogGroup: !Ref ConsumerLogGroup }
+      Environment:
+        Variables: { RECIPE_VERSION: 'v2' }
+      Code:
+        ZipFile: |
+          import json, os
+          KNOWN = {"v1", "v2"}
+          def handler(event, context):
+              version = os.environ.get("RECIPE_VERSION", "")
+              for record in event["Records"]:
+                  order = json.loads(record["body"])
+                  if version not in KNOWN:
+                      # Log the message ID, not body fields: the agent reads these logs.
+                      raise RuntimeError(f"Unknown recipe version {version!r}: cannot brew order {record['messageId']}")
+                  print(json.dumps({"brewed": order.get("potion"), "recipe": version}))
+      Tags: [{ Key: demo, Value: !Ref Prefix }]
+
+  ConsumerMapping:
+    Type: AWS::Lambda::EventSourceMapping
+    Properties:
+      EventSourceArn: !GetAtt OrdersQueue.Arn
+      FunctionName: !Ref Consumer
+      BatchSize: 1
+
+  DlqAlarm:
+    Type: AWS::CloudWatch::Alarm
+    Properties:
+      AlarmName: !Sub '${Prefix}-potion-orders-dlq-not-empty'
+      AlarmDescription: Potion orders are landing in the dead-letter queue.
+      Namespace: AWS/SQS
+      MetricName: ApproximateNumberOfMessagesVisible
+      Dimensions: [{ Name: QueueName, Value: !GetAtt DeadLetterQueue.QueueName }]
+      Statistic: Maximum
+      Period: 60
+      EvaluationPeriods: 1
+      Threshold: 0
+      ComparisonOperator: GreaterThanThreshold
+      TreatMissingData: notBreaching
+
+  # Read-only role the agent uses to investigate (CLI onboarding guide, step 1).
+  AgentSpaceRole:
+    Type: AWS::IAM::Role
+    Properties:
+      RoleName: !Sub '${Prefix}-agentspace-role'
+      AssumeRolePolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Effect: Allow
+            Principal: { Service: aidevops.amazonaws.com }
+            Action: sts:AssumeRole
+            Condition:
+              StringEquals: { 'aws:SourceAccount': !Ref AWS::AccountId }
+              ArnLike: { 'aws:SourceArn': !Sub 'arn:aws:aidevops:${AWS::Region}:${AWS::AccountId}:agentspace/*' }
+      ManagedPolicyArns: [arn:aws:iam::aws:policy/AIDevOpsAgentAccessPolicy]
+      Policies:
+        - PolicyName: AllowCreateServiceLinkedRoles
+          PolicyDocument:
+            Version: '2012-10-17'
+            Statement:
+              - Effect: Allow
+                Action: iam:CreateServiceLinkedRole
+                Resource: !Sub 'arn:aws:iam::${AWS::AccountId}:role/aws-service-role/resource-explorer-2.amazonaws.com/AWSServiceRoleForResourceExplorer'
+      Tags: [{ Key: demo, Value: !Ref Prefix }]
+
+  # Role behind the Ops Agent web app (CLI onboarding guide, step 2).
+  WebAppRole:
+    Type: AWS::IAM::Role
+    Properties:
+      RoleName: !Sub '${Prefix}-webapp-role'
+      AssumeRolePolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Effect: Allow
+            Principal: { Service: aidevops.amazonaws.com }
+            Action: [sts:AssumeRole, sts:TagSession]
+            Condition:
+              StringEquals: { 'aws:SourceAccount': !Ref AWS::AccountId }
+              ArnLike: { 'aws:SourceArn': !Sub 'arn:aws:aidevops:${AWS::Region}:${AWS::AccountId}:agentspace/*' }
+      ManagedPolicyArns: [arn:aws:iam::aws:policy/AIDevOpsOperatorAppAccessPolicy]
+      Tags: [{ Key: demo, Value: !Ref Prefix }]
+
+  # The ceiling for directed actions: redrive this DLQ into this queue, nothing else.
+  # lambda:UpdateFunctionConfiguration is left out on purpose, so fixing the consumer
+  # becomes a manual step with an AWS CLI command.
+  ElevatedRole:
+    Type: AWS::IAM::Role
+    Properties:
+      RoleName: !Sub '${Prefix}-elevated-role'
+      AssumeRolePolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Effect: Allow
+            Principal: { Service: aidevops.amazonaws.com }
+            Action: [sts:AssumeRole, sts:SetSourceIdentity, sts:TagSession]
+            Condition:
+              StringEquals: { 'aws:SourceAccount': !Ref AWS::AccountId }
+              ArnLike: { 'aws:SourceArn': !Sub 'arn:aws:aidevops:${AWS::Region}:${AWS::AccountId}:agentspace/*' }
+      Policies:
+        - PolicyName: redrive-potion-dlq-only
+          PolicyDocument:
+            Version: '2012-10-17'
+            Statement:
+              - Effect: Allow
+                Action:
+                  - sqs:StartMessageMoveTask
+                  - sqs:CancelMessageMoveTask
+                  - sqs:ListMessageMoveTasks
+                  - sqs:ReceiveMessage
+                  - sqs:DeleteMessage
+                  - sqs:GetQueueAttributes
+                  - sqs:ListDeadLetterSourceQueues
+                Resource: !GetAtt DeadLetterQueue.Arn
+              - Effect: Allow
+                Action: sqs:SendMessage
+                Resource: !GetAtt OrdersQueue.Arn
+      Tags: [{ Key: demo, Value: !Ref Prefix }]
+
+Outputs:
+  OrdersQueueUrl: { Value: !Ref OrdersQueue }
+  DeadLetterQueueUrl: { Value: !Ref DeadLetterQueue }
+  DeadLetterQueueArn: { Value: !GetAtt DeadLetterQueue.Arn }
+  FunctionName: { Value: !Ref Consumer }
+  AlarmName: { Value: !Ref DlqAlarm }
+  AgentSpaceRoleArn: { Value: !GetAtt AgentSpaceRole.Arn }
+  WebAppRoleArn: { Value: !GetAtt WebAppRole.Arn }
+  ElevatedRoleArn: { Value: !GetAtt ElevatedRole.Arn }

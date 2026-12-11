@@ -1,0 +1,121 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "CdkBootstrapRolesOnly",
+      "Effect": "Allow",
+      "Action": "sts:AssumeRole",
+      "Resource": [
+        "arn:aws:iam::ACCOUNT_ID:role/cdk-hnb659fds-deploy-role-ACCOUNT_ID-REGION",
+        "arn:aws:iam::ACCOUNT_ID:role/cdk-hnb659fds-file-publishing-role-ACCOUNT_ID-REGION",
+        "arn:aws:iam::ACCOUNT_ID:role/cdk-hnb659fds-image-publishing-role-ACCOUNT_ID-REGION",
+        "arn:aws:iam::ACCOUNT_ID:role/cdk-hnb659fds-lookup-role-ACCOUNT_ID-REGION"
+      ]
+    },
+    {
+      "Sid": "ReadDemoStackAndBootstrap",
+      "Effect": "Allow",
+      "Action": [
+        "cloudformation:DescribeStacks",
+        "cloudformation:DescribeStackResources",
+        "cloudformation:DescribeStackEvents",
+        "cloudformation:ListStackResources",
+        "cloudformation:GetTemplate"
+      ],
+      "Resource": [
+        "arn:aws:cloudformation:REGION:ACCOUNT_ID:stack/AgentCore-R043Box-default/*",
+        "arn:aws:cloudformation:REGION:ACCOUNT_ID:stack/CDKToolkit/*"
+      ]
+    },
+    {
+      "Sid": "DeleteDemoStackOnly",
+      "Effect": "Allow",
+      "Action": "cloudformation:DeleteStack",
+      "Resource": "arn:aws:cloudformation:REGION:ACCOUNT_ID:stack/AgentCore-R043Box-default/*"
+    },
+    {
+      "Sid": "DemoImageBuild",
+      "Effect": "Allow",
+      "Action": [
+        "codebuild:StartBuild",
+        "codebuild:BatchGetBuilds"
+      ],
+      "Resource": "arn:aws:codebuild:REGION:ACCOUNT_ID:project/AgentCore-R043Box-*"
+    },
+    {
+      "Sid": "DemoRuntimeInvokeAndInspect",
+      "Effect": "Allow",
+      "Action": [
+        "bedrock-agentcore:InvokeAgentRuntime",
+        "bedrock-agentcore:GetAgentRuntime",
+        "bedrock-agentcore:DeleteAgentRuntime"
+      ],
+      "Resource": [
+        "arn:aws:bedrock-agentcore:REGION:ACCOUNT_ID:runtime/R043Box_*",
+        "arn:aws:bedrock-agentcore:REGION:ACCOUNT_ID:runtime/R043Box_*/runtime-endpoint/*"
+      ]
+    },
+    {
+      "Sid": "DemoGatewayAndMemory",
+      "Effect": "Allow",
+      "Action": [
+        "bedrock-agentcore:GetGateway",
+        "bedrock-agentcore:ListGatewayTargets",
+        "bedrock-agentcore:DeleteGateway",
+        "bedrock-agentcore:GetMemory",
+        "bedrock-agentcore:DeleteMemory"
+      ],
+      "Resource": [
+        "arn:aws:bedrock-agentcore:REGION:ACCOUNT_ID:gateway/r043box-*",
+        "arn:aws:bedrock-agentcore:REGION:ACCOUNT_ID:memory/R043Box_*"
+      ]
+    },
+    {
+      "Sid": "ListCallsWithoutResourceLevelSupport",
+      "Effect": "Allow",
+      "Action": [
+        "bedrock-agentcore:ListAgentRuntimes",
+        "bedrock-agentcore:ListGateways",
+        "bedrock-agentcore:ListMemories",
+        "kms:ListKeys",
+        "logs:DescribeLogGroups",
+        "ecr:DescribeRepositories"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "DemoKmsKeyReadOnly",
+      "Effect": "Allow",
+      "Action": "kms:DescribeKey",
+      "Resource": "arn:aws:kms:REGION:ACCOUNT_ID:key/*"
+    },
+    {
+      "Sid": "DemoLogGroups",
+      "Effect": "Allow",
+      "Action": [
+        "logs:StartQuery",
+        "logs:GetQueryResults",
+        "logs:FilterLogEvents",
+        "logs:GetLogEvents",
+        "logs:DeleteLogGroup"
+      ],
+      "Resource": [
+        "arn:aws:logs:REGION:ACCOUNT_ID:log-group:/aws/bedrock-agentcore/runtimes/R043Box_*",
+        "arn:aws:logs:REGION:ACCOUNT_ID:log-group:/aws/codebuild/AgentCore-R043Box-*",
+        "arn:aws:logs:REGION:ACCOUNT_ID:log-group:/aws/lambda/AgentCore-R043Box-*"
+      ]
+    },
+    {
+      "Sid": "ModelForDevMode",
+      "Effect": "Allow",
+      "Action": [
+        "bedrock:InvokeModel",
+        "bedrock:InvokeModelWithResponseStream"
+      ],
+      "Resource": [
+        "arn:aws:bedrock:REGION:ACCOUNT_ID:inference-profile/global.anthropic.claude-sonnet-5-5",
+        "arn:aws:bedrock:*::foundation-model/anthropic.claude-sonnet-5-5*"
+      ]
+    }
+  ]
+}

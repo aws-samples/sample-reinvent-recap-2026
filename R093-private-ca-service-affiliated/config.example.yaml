@@ -1,0 +1,19 @@
+# Copyright Amazon.com, Inc. or its affiliates. All Rights Reserved.
+# SPDX-License-Identifier: MIT-0
+# Copy to config.yaml (git-ignored) and edit. Every key is optional; the defaults are shown.
+
+emulator_port: 9297                       # --emulator mode
+region: us-east-1                         # real AWS mode (Emulator mode uses us-east-1)
+profile: ""                               # AWS profile for real AWS; empty means AWS_PROFILE or your default sign-in
+name_prefix: r093-pca                     # CAs are named <name_prefix>-*; 3-32 chars a-z 0-9 -. Teardown removes only CAs with this prefix AND the tag demo=reinvent-2026-recap
+
+# The documented code for AWS IAM for agents and workloads. Per the Private CA user guide it is the only
+# service affiliation at launch ("Available service affiliations").
+service_affiliation_code: IAM_WORKLOAD_IDENTITY
+
+# Placeholder resource for CreateCertificateAuthorityAssociation. In real AWS the IAM for agents
+# integration creates associations itself, so this ARN is only a stand-in.
+associated_resource_arn: arn:aws:iam::111122223333:workload-identity-provider/r093-pca-placeholder
+
+key_algorithm: RSA_2048                   # RSA_2048 | RSA_3072 | RSA_4096 | EC_prime256v1 | EC_secp384r1 | EC_secp521r1 (the affiliation may restrict this on real AWS)
+deletion_days: 7                          # restore window after deleting a CA on real AWS: whole number 7 to 30

@@ -1,0 +1,41 @@
+# Copyright Amazon.com, Inc. or its affiliates. All Rights Reserved.
+# SPDX-License-Identifier: MIT-0
+[project]
+name = "r041-agentcore-harness-ergo"
+version = "0.1.0"
+description = "R041 demo: switch an AgentCore harness to Amazon Ergo for one invocation, mid-session"
+requires-python = ">=3.12"
+dependencies = [
+    "boto3==1.44.20",
+    "pydantic==2.14.4",
+    "pyyaml==6.0.4",
+]
+
+[dependency-groups]
+dev = [
+    "boto3-stubs[bedrock-agentcore,bedrock-agentcore-control]==1.44.19",
+    "mypy==2.4.1",
+    "pytest==9.2.0",
+    "ruff==0.17.6",
+    "types-pyyaml==6.0.12.20261206",
+]
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = "-p no:cacheprovider"
+
+[tool.mypy]
+strict = true
+mypy_path = "src"
+explicit_package_bases = true
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM", "RUF", "ANN", "BLE", "PTH"]

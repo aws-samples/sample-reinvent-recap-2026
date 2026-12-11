@@ -1,0 +1,4 @@
+# Local settings (profile name) and run output (account and Agent Space IDs, investigation text).
+config.yaml
+out/
+__pycache__/

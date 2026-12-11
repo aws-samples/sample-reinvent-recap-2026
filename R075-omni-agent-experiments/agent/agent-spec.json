@@ -1,0 +1,6 @@
+{
+  "url": "http://127.0.0.1:8075/invoke",
+  "request": {"template": {"prompt": "{{input}}", "sessionId": "{{sessionId}}"}},
+  "response": {"outputPath": "result"},
+  "timeoutSeconds": 60
+}

@@ -1,0 +1,21 @@
+# Copyright Amazon.com, Inc. or its affiliates. All Rights Reserved.
+# SPDX-License-Identifier: MIT-0
+# Copy to config.yaml (git-ignored; ./setup.sh does it for you) and edit. Defaults are shown.
+
+profile: ""                            # AWS profile; empty means AWS_PROFILE or your default sign-in
+region: us-west-2                      # any Ops Agent Region; see "Supported Regions" in the user guide
+agent_space_name: r076-ops-agent-space # also the CloudFormation stack name and the IAM role name prefix
+name_prefix: r076                      # sample app resources: r076-potions, r076-get-potion, r076-sample-app stack
+
+github_org: ""                         # GitHub user or org that owns the sample repo; empty means your gh login
+github_repo: sample-r076-ops-agent-code-risk  # created PRIVATE by run.sh, deleted by teardown.sh
+
+# Review depth for pull requests into main, written into the sample repo's .aws-code-review.yaml.
+# static-analysis (~5 min, cheaper) or verification-testing (~11 min, builds and tests the change).
+branch_review_depth: static-analysis
+
+review_wait_minutes: 20                # how long run.sh waits for the review's commit status
+agent_login_pattern: "(?i)(devops-agent|ops-agent)"  # regex for the Ops Agent app's GitHub login
+
+cdk_cli_version: 2.1149.0              # pinned AWS CDK CLI, installed outside the repo (aws-cdk-lib 2.278.0 needs 2.1149.0+)
+work_dir: ~/.cache/sample-reinvent-recap-2026/r076  # state file and the sample repo clone (outside this repo)

@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+.mypy_cache/
+.ruff_cache/
+.cdk.out/
+cdk.out/
+agent/target/
+config.yaml
+# Greenlight keeps copies of the agent's tool calls here; never commit it.
+.greenlight/
+# Not committed: its sha256 hashes can trip the 12-digit account ID scan. pyproject.toml pins exact versions.
+uv.lock

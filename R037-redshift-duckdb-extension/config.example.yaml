@@ -1,0 +1,12 @@
+# Copyright Amazon.com, Inc. or its affiliates. All Rights Reserved.
+# SPDX-License-Identifier: MIT-0
+# Copy to config.yaml (git-ignored) and edit. Every key is optional; the defaults are shown.
+
+profile: ""            # AWS profile; empty means AWS_PROFILE or your default sign-in
+region: us-east-1      # Region for the workgroup (a Region in the aws partition)
+name_prefix: r037      # namespace is <name_prefix>-ns, workgroup <name_prefix>-wg, security group <name_prefix>-duckdb-sg
+database: dev          # database inside the workgroup
+base_rpu: 4            # Redshift Serverless base capacity (4 is the smallest)
+allowed_cidr: ""       # who may reach the endpoint on 5439; empty means this machine's public IP only (/32)
+out_dir: ""            # where out.parquet and demo.duckdb go; empty means ./out
+emulator_port: 9297    # --emulator mode

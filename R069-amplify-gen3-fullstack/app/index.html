@@ -1,0 +1,89 @@
+<!doctype html>
+<!-- Copyright Amazon.com, Inc. or its affiliates. All Rights Reserved. -->
+<!-- SPDX-License-Identifier: MIT-0 -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>R069 Notes</title>
+<style>
+  body { font: 16px/1.4 system-ui, sans-serif; max-width: 34rem; margin: 2rem auto; padding: 0 1rem; }
+  input, button { font: inherit; padding: .4rem .6rem; margin: .2rem 0; }
+  input { width: 100%; box-sizing: border-box; }
+  li { margin: .3rem 0; } .row { display: flex; gap: .5rem; } .row > * { flex: 1; }
+  #msg { color: #b00; min-height: 1.4em; }
+</style>
+</head>
+<body>
+<h1>Notes</h1>
+<p id="msg"></p>
+
+<form id="auth">
+  <input id="email" type="email" placeholder="email" autocomplete="username" required>
+  <input id="password" type="password" placeholder="password (8+ characters)" autocomplete="current-password" required>
+  <div class="row"><button type="submit" id="signin">Sign in</button><button type="button" id="signup">Sign up</button></div>
+</form>
+
+<section id="notes" hidden>
+  <p>Signed in as <b id="who"></b> <button id="signout">Sign out</button></p>
+  <form id="add" class="row"><input id="body" placeholder="Write a note" maxlength="500" required><button>Add</button></form>
+  <ul id="list"></ul>
+</section>
+
+<script>
+const $ = (id) => document.getElementById(id);
+let cfg;
+
+const msg = (t) => { $('msg').textContent = t || ''; };
+const authCall = (path, init) => fetch(cfg.url + '/auth' + path, {
+  credentials: 'include', ...init,
+  headers: { apikey: cfg.key, 'content-type': 'application/json', ...(init && init.headers) },
+});
+
+// The session cookie is exchanged for a 15-minute JWT, which is what the Data API checks.
+async function jwt() {
+  const r = await authCall('/token');
+  return r.ok ? (await r.json()).token : null;
+}
+async function data(method, query, body) {
+  const t = await jwt();
+  if (!t) throw new Error('not signed in');
+  const r = await fetch(cfg.url + '/rest/notes' + query, {
+    method, body: body && JSON.stringify(body),
+    headers: { apikey: cfg.key, authorization: 'Bearer ' + t, 'content-type': 'application/json', Prefer: 'return=representation' },
+  });
+  const j = await r.json().catch(() => null);
+  if (!r.ok) throw new Error((j && j.message) || r.statusText);
+  return j;
+}
+
+async function render() {
+  const s = await authCall('/get-session');
+  const session = s.ok ? await s.json() : null;
+  $('auth').hidden = !!session; $('notes').hidden = !session;
+  if (!session) return;
+  $('who').textContent = session.user.email;
+  const rows = await data('GET', '?select=id,body&order=id.desc');
+  $('list').replaceChildren(...rows.map((n) => Object.assign(document.createElement('li'), { textContent: n.body })));
+}
+
+async function submit(path, extra) {
+  msg('');
+  const email = $('email').value;
+  const r = await authCall(path, { method: 'POST', body: JSON.stringify({ email, password: $('password').value, ...extra }) });
+  if (!r.ok) msg(((await r.json().catch(() => ({}))).message) || 'Failed: ' + r.status);
+  await render().catch((e) => msg(e.message));
+}
+
+$('auth').addEventListener('submit', (e) => { e.preventDefault(); submit('/sign-in/email'); });
+$('signup').addEventListener('click', () => submit('/sign-up/email', { name: $('email').value.split('@')[0] }));
+$('signout').addEventListener('click', async () => { await authCall('/sign-out', { method: 'POST', body: '{}' }); render(); });
+$('add').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  try { await data('POST', '', { body: $('body').value }); $('body').value = ''; await render(); } catch (x) { msg(x.message); }
+});
+
+fetch('/config.json').then((r) => r.json()).then((c) => { cfg = c; return render(); }).catch((e) => msg(e.message));
+</script>
+</body>
+</html>

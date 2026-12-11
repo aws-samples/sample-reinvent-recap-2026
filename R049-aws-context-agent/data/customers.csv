@@ -1,0 +1,41 @@
+customer_id,customer_name,city,is_test_account
+C001,Geralt,Oxenfurt,false
+C002,Yennefer,Kaer Morhen,false
+C003,Ciri,Velen,false
+C004,Dandelion,Oxenfurt,false
+C005,Triss,Kaer Morhen,false
+C006,Vesemir,Novigrad,false
+C007,Zoltan,Novigrad,false
+C008,Eskel,Toussaint,false
+C009,Lambert,Vizima,false
+C010,Keira,Cintra,false
+C011,Philippa,Novigrad,false
+C012,Regis,Skellige,false
+C013,Milva,Toussaint,false
+C014,Cahir,Kaer Morhen,false
+C015,Angouleme,Velen,false
+C016,Shani,Novigrad,false
+C017,Priscilla,Skellige,false
+C018,Avallach,Vizima,false
+C019,Fringilla,Oxenfurt,false
+C020,Sasha,Velen,true
+C021,Ida,Velen,false
+C022,Margarita,Kaer Morhen,false
+C023,Tissaia,Kaer Morhen,false
+C024,Coen,Toussaint,false
+C025,Jaskier,Velen,false
+C026,Roach,Novigrad,true
+C027,Ermion,Velen,true
+C028,Crach,Skellige,false
+C029,Hjalmar,Oxenfurt,false
+C030,Cerys,Toussaint,false
+C031,Ves,Kaer Morhen,false
+C032,Roche,Vizima,false
+C033,Iorveth,Cintra,false
+C034,Saskia,Skellige,false
+C035,Letho,Kaer Morhen,false
+C036,Anna,Toussaint,false
+C037,Syanna,Velen,false
+C038,Detlaff,Cintra,false
+C039,Gaunter,Cintra,false
+C040,Olgierd,Velen,false

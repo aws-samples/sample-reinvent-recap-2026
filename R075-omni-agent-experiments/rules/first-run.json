@@ -1,0 +1,10 @@
+{
+  "name": "first-run",
+  "caseCriteria": [
+    {"evaluator": {"evaluatorId": "Builtin.Correctness", "threshold": {"minScore": 0.8}}}
+  ],
+  "gates": [
+    {"metric": {"notScoredRate": {}}, "bound": {"max": 0.1}},
+    {"metric": {"passRate": {}}, "bound": {"min": 0.9}}
+  ]
+}

@@ -1,0 +1,11 @@
+# Copyright Amazon.com, Inc. or its affiliates. All Rights Reserved.
+# SPDX-License-Identifier: MIT-0
+# Read by AWS Ops Agent from the TARGET branch of a pull request.
+version: 1
+reviews:
+  default:
+    review_depth: static-analysis
+  overrides:
+    - when:
+        target_branch: main
+      review_depth: verification-testing

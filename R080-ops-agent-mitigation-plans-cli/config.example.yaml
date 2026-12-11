@@ -1,0 +1,11 @@
+# Copyright Amazon.com, Inc. or its affiliates. All Rights Reserved.
+# SPDX-License-Identifier: MIT-0
+# Copy to config.yaml (git-ignored) and edit. Every key is optional; the defaults are shown.
+
+profile: ""                      # AWS profile; empty means AWS_PROFILE or your default sign-in
+region: us-east-1                # an AWS Ops Agent Region (us-east-1, us-east-2, us-west-2, eu-west-1, ...)
+name_prefix: r080                # queue (<name_prefix>-orders), function, alarm and role names start with this
+stack_name: r080-ops-agent-mitigation-plans
+agent_space_name: r080-ops-agent-space
+elevated_role_name: r080-DevOpsAgent-ElevatedAction
+agent_seconds_cap: 600           # run_agent.sh investigate cancels the investigation past this many agent-seconds (USD 4.98 at list price)

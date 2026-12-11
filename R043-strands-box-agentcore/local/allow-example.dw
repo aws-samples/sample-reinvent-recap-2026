@@ -1,0 +1,11 @@
+// Copyright Amazon.com, Inc. or its affiliates. All Rights Reserved.
+// SPDX-License-Identifier: MIT-0
+
+// Added by ./run.sh --local in its second round: one more permit, and example.com goes through.
+@id("example_connect")
+permit (principal, action == Box::Action::"net:connect", resource)
+when { context.input.host == "example.com" && context.input.port == 443 };
+
+@id("example_request")
+permit (principal, action == Box::Action::"http:request", resource)
+when { context.input.host == "example.com" };

@@ -1,0 +1,12 @@
+# Copyright Amazon.com, Inc. or its affiliates. All Rights Reserved.
+# SPDX-License-Identifier: MIT-0
+# Copy to config.yaml (git-ignored) and edit. Every key is optional; the defaults are shown.
+# Precedence: environment variables win over this file, and this file wins over the defaults.
+#   AWS_PROFILE, AWS_REGION, R041_HARNESS_NAME, R041_ROLE_NAME, R041_DEFAULT_MODEL_ID, R041_ERGO_MODEL_ID
+
+profile: ""                                     # AWS profile. Empty means AWS_PROFILE or your default credential chain.
+region: us-west-2                               # us-east-1, us-east-2 or us-west-2 for the US Geo profile
+harness_name: r041_harness_ergo                 # letters, digits and underscores only (the API rejects hyphens)
+role_name: r041-harness-execution-role          # IAM execution role that setup.sh creates and teardown.sh deletes
+default_model_id: us.amazon.ergo-1.0            # the harness default for turns 1 and 3 (US profile)
+ergo_model_id: global.amazon.ergo-1.0           # turn 2 only: the per-call override (Global profile)

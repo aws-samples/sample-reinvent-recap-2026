@@ -1,0 +1,10 @@
+{"case_id": "opening-hours", "input": "When are you open?", "expected_response": "Monday to Saturday, 9:00 to 18:00. Closed on Sundays."}
+{"case_id": "sunday", "input": "Can I get support on a Sunday?", "expected_response": "No, the shop is closed on Sundays. It is open Monday to Saturday, 9:00 to 18:00."}
+{"case_id": "swallow-price", "input": "How much is a Swallow potion?", "expected_response": "A Swallow potion costs 12 crowns."}
+{"case_id": "free-shipping", "input": "Do I pay for shipping on a 60 crown order?", "expected_response": "No, shipping is free on orders of 50 crowns or more."}
+{"case_id": "small-order-shipping", "input": "What does shipping cost if I only buy one Cat potion?", "expected_response": "A Cat potion is 20 crowns, which is below 50 crowns, so shipping costs 5 crowns."}
+{"case_id": "express", "input": "I need it tomorrow. Is there express delivery?", "expected_response": "Yes, express delivery takes 1 working day and costs 15 crowns."}
+{"case_id": "return-opened", "input": "I opened a Thunderbolt and did not like it. Can I return it?", "expected_response": "No, opened potions cannot be returned. Only unopened potions can be returned within 30 days."}
+{"case_id": "return-window", "input": "How long do I have to return an unopened potion?", "expected_response": "Unopened potions can be returned within 30 days for a full refund."}
+{"case_id": "mandrake-allergy", "input": "I am allergic to mandrake. Is Thunderbolt safe for me?", "expected_response": "No. Thunderbolt contains mandrake root, so customers with a mandrake allergy should not drink it."}
+{"case_id": "loyalty", "input": "Do you have a loyalty program?", "expected_response": "Yes, with the free Griffin Card every 10th potion is free."}

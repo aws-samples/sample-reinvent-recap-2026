@@ -1,0 +1,9 @@
+{
+  "name": "r043-agentcore-cli",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Pins the AgentCore CLI and its dependency tree for the R043 demo.",
+  "dependencies": {
+    "@aws/agentcore": "1.6.0"
+  }
+}

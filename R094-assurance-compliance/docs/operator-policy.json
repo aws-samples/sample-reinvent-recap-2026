@@ -1,0 +1,170 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "AssuranceListEnvironmentsInAssuranceRegions",
+      "Effect": "Allow",
+      "Action": "assurance:ListEnvironments",
+      "Resource": "*",
+      "Condition": {
+        "StringEquals": {
+          "aws:RequestedRegion": [
+            "us-east-1",
+            "us-west-2",
+            "ap-southeast-2",
+            "ap-northeast-1",
+            "eu-west-1"
+          ]
+        }
+      }
+    },
+    {
+      "Sid": "AssuranceCreateTaggedEnvironment",
+      "Effect": "Allow",
+      "Action": "assurance:CreateEnvironment",
+      "Resource": "*",
+      "Condition": {
+        "StringEquals": {
+          "aws:RequestedRegion": "REGION",
+          "aws:RequestTag/r094-demo": "assurance"
+        },
+        "ForAllValues:StringEquals": {
+          "aws:TagKeys": [
+            "r094-demo"
+          ]
+        }
+      }
+    },
+    {
+      "Sid": "AssuranceTagOnCreate",
+      "Effect": "Allow",
+      "Action": "assurance:TagResource",
+      "Resource": "arn:aws:assurance:REGION:ACCOUNT_ID:environment/*",
+      "Condition": {
+        "StringEquals": {
+          "aws:RequestTag/r094-demo": "assurance"
+        },
+        "ForAllValues:StringEquals": {
+          "aws:TagKeys": [
+            "r094-demo"
+          ]
+        }
+      }
+    },
+    {
+      "Sid": "AssuranceWorkInsideTheDemoEnvironment",
+      "Effect": "Allow",
+      "Action": [
+        "assurance:GetEnvironment",
+        "assurance:ListTagsForResource",
+        "assurance:ListFrameworks",
+        "assurance:CreateFramework",
+        "assurance:CreateControlGroup",
+        "assurance:CreateControl",
+        "assurance:GetControl",
+        "assurance:PublishFramework",
+        "assurance:CreateProject",
+        "assurance:ListDiscoveredResources",
+        "assurance:ListEnabledFrameworks",
+        "assurance:EnableFramework",
+        "assurance:StartAssessment",
+        "assurance:ListAssessments",
+        "assurance:ListTasks",
+        "assurance:GetTask",
+        "assurance:GetControlStatus",
+        "assurance:DisableFramework",
+        "assurance:DeleteFramework",
+        "assurance:DeleteProject",
+        "assurance:DeleteEnvironment"
+      ],
+      "Resource": "arn:aws:assurance:REGION:ACCOUNT_ID:environment/*",
+      "Condition": {
+        "StringEquals": {
+          "aws:ResourceTag/r094-demo": "assurance"
+        }
+      }
+    },
+    {
+      "Sid": "CreateEnvironmentDependentOrganizationsReads",
+      "Effect": "Allow",
+      "Action": [
+        "organizations:DescribeOrganization",
+        "organizations:ListAWSServiceAccessForOrganization"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "AssuranceServiceLinkedRoleCreate",
+      "Effect": "Allow",
+      "Action": "iam:CreateServiceLinkedRole",
+      "Resource": "arn:aws:iam::ACCOUNT_ID:role/aws-service-role/assurance.amazonaws.com/AWSServiceRoleForAssurance",
+      "Condition": {
+        "StringEquals": {
+          "iam:AWSServiceName": "assurance.amazonaws.com"
+        }
+      }
+    },
+    {
+      "Sid": "AssuranceServiceLinkedRoleReadAndDelete",
+      "Effect": "Allow",
+      "Action": [
+        "iam:GetRole",
+        "iam:DeleteServiceLinkedRole",
+        "iam:GetServiceLinkedRoleDeletionStatus"
+      ],
+      "Resource": "arn:aws:iam::ACCOUNT_ID:role/aws-service-role/assurance.amazonaws.com/AWSServiceRoleForAssurance"
+    },
+    {
+      "Sid": "CdkAssumeBootstrapRoles",
+      "Effect": "Allow",
+      "Action": "sts:AssumeRole",
+      "Resource": [
+        "arn:aws:iam::ACCOUNT_ID:role/cdk-hnb659fds-deploy-role-ACCOUNT_ID-REGION",
+        "arn:aws:iam::ACCOUNT_ID:role/cdk-hnb659fds-file-publishing-role-ACCOUNT_ID-REGION",
+        "arn:aws:iam::ACCOUNT_ID:role/cdk-hnb659fds-lookup-role-ACCOUNT_ID-REGION"
+      ]
+    },
+    {
+      "Sid": "CloudFormationDescribeDemoAndBootstrapStacks",
+      "Effect": "Allow",
+      "Action": "cloudformation:DescribeStacks",
+      "Resource": [
+        "arn:aws:cloudformation:REGION:ACCOUNT_ID:stack/r094-assurance-gaps/*",
+        "arn:aws:cloudformation:REGION:ACCOUNT_ID:stack/CDKToolkit/*"
+      ]
+    },
+    {
+      "Sid": "TeardownEmptyTheSampleBucket",
+      "Effect": "Allow",
+      "Action": [
+        "s3:ListBucket",
+        "s3:DeleteObject"
+      ],
+      "Resource": [
+        "arn:aws:s3:::r094-assurance-gaps-*",
+        "arn:aws:s3:::r094-assurance-gaps-*/*"
+      ]
+    },
+    {
+      "Sid": "SweepReadsWithNoResourceLevelSupport",
+      "Effect": "Allow",
+      "Action": [
+        "s3:ListAllMyBuckets",
+        "ec2:DescribeSecurityGroups",
+        "ec2:DescribeVpcs",
+        "sns:ListTopics",
+        "iam:ListRoles",
+        "config:DescribeConfigurationRecorders"
+      ],
+      "Resource": "*",
+      "Condition": {
+        "StringEquals": {
+          "aws:RequestedRegion": [
+            "REGION",
+            "us-east-1"
+          ]
+        }
+      }
+    }
+  ]
+}

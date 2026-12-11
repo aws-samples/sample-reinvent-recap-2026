@@ -1,0 +1,283 @@
+# Copyright Amazon.com, Inc. or its affiliates. All Rights Reserved.
+# SPDX-License-Identifier: MIT-0
+AWSTemplateFormatVersion: '2010-09-09'
+Description: >-
+  R080 AWS Ops Agent directed mitigation plans. An SQS queue with a Lambda consumer (healthy until you
+  inject the fault), a dead-letter queue and an alarm, plus an Agent Space with directed actions enabled
+  and an elevated role limited to this demo's queue and function.
+
+Parameters:
+  Prefix:
+    Type: String
+    Default: r080
+    Description: Names are <Prefix>-*.
+    AllowedPattern: '^r080[a-zA-Z0-9-]*$'
+  AgentSpaceName:
+    Type: String
+    Default: r080-ops-agent-space
+    AllowedPattern: '^r080[a-zA-Z0-9-]*$'
+  ElevatedRoleName:
+    Type: String
+    Default: r080-DevOpsAgent-ElevatedAction
+    AllowedPattern: '^r080[a-zA-Z0-9-]*$'
+
+Resources:
+  # ------------------------------------------------------------------ workload
+  OrdersDlq:
+    Type: AWS::SQS::Queue
+    Metadata:
+      checkov:
+        skip:
+          - id: CKV_AWS_27
+            comment: Encrypted at rest with SQS-managed keys (SqsManagedSseEnabled). The check asks for a customer KMS key, which adds a key policy and teardown steps to a sample.
+    Properties:
+      QueueName: !Sub '${Prefix}-orders-dlq'
+      SqsManagedSseEnabled: true
+      MessageRetentionPeriod: 345600
+
+  OrdersQueue:
+    Type: AWS::SQS::Queue
+    Metadata:
+      checkov:
+        skip:
+          - id: CKV_AWS_27
+            comment: Encrypted at rest with SQS-managed keys (SqsManagedSseEnabled). The check asks for a customer KMS key, which adds a key policy and teardown steps to a sample.
+    Properties:
+      QueueName: !Sub '${Prefix}-orders'
+      SqsManagedSseEnabled: true
+      # Demo values, so a bad order reaches the DLQ within a minute. AWS guidance for SQS to Lambda is a
+      # visibility timeout of at least 6x the function timeout (60 s here) and maxReceiveCount of at least 5.
+      VisibilityTimeout: 30
+      RedrivePolicy:
+        deadLetterTargetArn: !GetAtt OrdersDlq.Arn
+        maxReceiveCount: 2
+
+  QueuesTlsOnlyPolicy:
+    Type: AWS::SQS::QueuePolicy
+    Properties:
+      Queues: [!Ref OrdersQueue, !Ref OrdersDlq]
+      PolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Sid: DenyInsecureTransport
+            Effect: Deny
+            Principal: '*'
+            Action: 'sqs:*'
+            Resource: [!GetAtt OrdersQueue.Arn, !GetAtt OrdersDlq.Arn]
+            Condition:
+              Bool: {'aws:SecureTransport': 'false'}
+
+  ConsumerLogGroup:
+    Type: AWS::Logs::LogGroup
+    Metadata:
+      checkov:
+        skip:
+          - id: CKV_AWS_158
+            comment: One fictitious line per order, kept 1 day, encrypted by CloudWatch Logs with a service key. A customer key adds a key policy and teardown steps to a sample.
+    Properties:
+      LogGroupName: !Sub '/aws/lambda/${Prefix}-orders-consumer'
+      RetentionInDays: 1
+
+  ConsumerRole:
+    Type: AWS::IAM::Role
+    Properties:
+      RoleName: !Sub '${Prefix}-orders-consumer-role'
+      AssumeRolePolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Effect: Allow
+            Principal: {Service: lambda.amazonaws.com}
+            Action: sts:AssumeRole
+      Policies:
+        - PolicyName: consume-orders
+          PolicyDocument:
+            Version: '2012-10-17'
+            Statement:
+              - Effect: Allow
+                Action: [sqs:ReceiveMessage, sqs:DeleteMessage, sqs:GetQueueAttributes]
+                Resource: !GetAtt OrdersQueue.Arn
+              - Effect: Allow
+                Action: [logs:CreateLogStream, logs:PutLogEvents]
+                Resource: !GetAtt ConsumerLogGroup.Arn
+
+  ConsumerFunction:
+    Type: AWS::Lambda::Function
+    DependsOn: ConsumerLogGroup
+    Metadata:
+      checkov:
+        skip:
+          - id: CKV_AWS_117
+            comment: The consumer only reads SQS and writes logs. A VPC would need a NAT gateway or endpoints for no benefit in this sample.
+          - id: CKV_AWS_116
+            comment: Not applicable. The function is fed by a queue that has its own dead-letter queue; a Lambda DLQ covers asynchronous invocation only.
+          - id: CKV_AWS_173
+            comment: The only variable is PAYMENT_MODE, which is not sensitive. Lambda encrypts environment variables at rest with a service key.
+          - id: CKV_AWS_115
+            comment: A reserved concurrency would take quota in a new account. The demo sends at most 100 orders.
+    Properties:
+      FunctionName: !Sub '${Prefix}-orders-consumer'
+      Description: Order consumer. Healthy with PAYMENT_MODE=live.
+      Runtime: python3.13
+      Handler: index.handler
+      Timeout: 10
+      MemorySize: 128
+      Role: !GetAtt ConsumerRole.Arn
+      Environment:
+        Variables:
+          PAYMENT_MODE: live
+      Code:
+        ZipFile: |
+          import json
+          import os
+
+          def handler(event, context):
+              mode = os.environ.get("PAYMENT_MODE", "live")
+              # Logs the SQS messageId, never text from the body: the agent reads these logs, and
+              # whoever can send to the queue controls the body.
+              for record in event["Records"]:
+                  json.loads(record["body"])
+                  if mode != "live":
+                      raise RuntimeError(
+                          "message %s rejected: PAYMENT_MODE is '%s' but the payment gateway client needs 'live'"
+                          % (record["messageId"], mode))
+                  print(json.dumps({"processed": record["messageId"]}))
+
+  ConsumerMapping:
+    Type: AWS::Lambda::EventSourceMapping
+    Properties:
+      FunctionName: !Ref ConsumerFunction
+      EventSourceArn: !GetAtt OrdersQueue.Arn
+      BatchSize: 1
+
+  DlqNotEmptyAlarm:
+    Type: AWS::CloudWatch::Alarm
+    Properties:
+      AlarmName: !Sub '${Prefix}-orders-dlq-not-empty'
+      AlarmDescription: Orders are landing in the dead-letter queue.
+      Namespace: AWS/SQS
+      MetricName: ApproximateNumberOfMessagesVisible
+      Dimensions:
+        - Name: QueueName
+          Value: !GetAtt OrdersDlq.QueueName
+      Statistic: Maximum
+      Period: 60
+      EvaluationPeriods: 1
+      Threshold: 1
+      ComparisonOperator: GreaterThanOrEqualToThreshold
+      TreatMissingData: notBreaching
+
+  # ------------------------------------------------------------------ Ops Agent roles
+  # Role the Agent Space uses for read-only investigation.
+  AgentSpaceRole:
+    Type: AWS::IAM::Role
+    Properties:
+      RoleName: !Sub '${Prefix}-DevOpsAgentRole-AgentSpace'
+      AssumeRolePolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Effect: Allow
+            Principal: {Service: aidevops.amazonaws.com}
+            Action: sts:AssumeRole
+            Condition:
+              StringEquals: {'aws:SourceAccount': !Ref 'AWS::AccountId'}
+              ArnLike: {'aws:SourceArn': !Sub 'arn:aws:aidevops:${AWS::Region}:${AWS::AccountId}:agentspace/*'}
+      ManagedPolicyArns:
+        - arn:aws:iam::aws:policy/AIDevOpsAgentAccessPolicy
+      Policies:
+        - PolicyName: AllowCreateServiceLinkedRoles
+          PolicyDocument:
+            Version: '2012-10-17'
+            Statement:
+              - Effect: Allow
+                Action: iam:CreateServiceLinkedRole
+                Resource: !Sub 'arn:aws:iam::${AWS::AccountId}:role/aws-service-role/resource-explorer-2.amazonaws.com/AWSServiceRoleForResourceExplorer'
+
+  # Role for the Ops Agent web app (operators sign in through IAM).
+  OperatorAppRole:
+    Type: AWS::IAM::Role
+    Properties:
+      RoleName: !Sub '${Prefix}-DevOpsAgentRole-WebappAdmin'
+      AssumeRolePolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Effect: Allow
+            Principal: {Service: aidevops.amazonaws.com}
+            Action: [sts:AssumeRole, sts:TagSession]
+            Condition:
+              StringEquals: {'aws:SourceAccount': !Ref 'AWS::AccountId'}
+              ArnLike: {'aws:SourceArn': !Sub 'arn:aws:aidevops:${AWS::Region}:${AWS::AccountId}:agentspace/*'}
+      ManagedPolicyArns:
+        - arn:aws:iam::aws:policy/AIDevOpsOperatorAppAccessPolicy
+
+  # The elevated role: the ceiling of what the agent can ever change. Only this demo's function and queues.
+  # Trust policy needs all three STS actions, or directed actions fail at credential time.
+  ElevatedRole:
+    Type: AWS::IAM::Role
+    Properties:
+      RoleName: !Ref ElevatedRoleName
+      AssumeRolePolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Effect: Allow
+            Principal: {Service: aidevops.amazonaws.com}
+            Action: [sts:AssumeRole, sts:SetSourceIdentity, sts:TagSession]
+            Condition:
+              StringEquals: {'aws:SourceAccount': !Ref 'AWS::AccountId'}
+              ArnLike: {'aws:SourceArn': !Sub 'arn:aws:aidevops:${AWS::Region}:${AWS::AccountId}:agentspace/*'}
+      Policies:
+        - PolicyName: r080-scoped-actions
+          PolicyDocument:
+            Version: '2012-10-17'
+            # No Lambda actions: UpdateFunctionConfiguration also changes layers, handler and VPC config.
+            # The consumer config fix stays a manual step that you run, whatever the agent decides.
+            Statement:
+              - Sid: RedriveTheDlq
+                Effect: Allow
+                Action:
+                  - sqs:StartMessageMoveTask
+                  - sqs:ListMessageMoveTasks
+                  - sqs:ReceiveMessage
+                  - sqs:DeleteMessage
+                  - sqs:GetQueueAttributes
+                Resource: !GetAtt OrdersDlq.Arn
+              - Sid: RedriveDestination
+                Effect: Allow
+                Action: [sqs:SendMessage, sqs:GetQueueAttributes]
+                Resource: !GetAtt OrdersQueue.Arn
+
+  # ------------------------------------------------------------------ Agent Space
+  AgentSpace:
+    Type: AWS::DevOpsAgent::AgentSpace
+    Properties:
+      Name: !Ref AgentSpaceName
+      Description: R080 demo. Directed actions on, elevated role limited to the r080 queue and function.
+      Preferences:
+        ElevatedActionsEnabled: true
+      OperatorApp:
+        Iam:
+          OperatorAppRoleArn: !GetAtt OperatorAppRole.Arn
+      Tags:
+        - {Key: demo, Value: reinvent-2026-recap}
+
+  MonitorAssociation:
+    Type: AWS::DevOpsAgent::Association
+    Properties:
+      AgentSpaceId: !GetAtt AgentSpace.AgentSpaceId
+      ServiceId: aws
+      Configuration:
+        Aws:
+          AccountId: !Ref 'AWS::AccountId'
+          AccountType: monitor
+          AssumableRoleArn: !GetAtt AgentSpaceRole.Arn
+          AgentElevatedRoleArn: !GetAtt ElevatedRole.Arn
+
+Outputs:
+  AgentSpaceId: {Value: !GetAtt AgentSpace.AgentSpaceId}
+  AssociationId: {Value: !GetAtt MonitorAssociation.AssociationId}
+  QueueUrl: {Value: !Ref OrdersQueue}
+  QueueArn: {Value: !GetAtt OrdersQueue.Arn}
+  DlqUrl: {Value: !Ref OrdersDlq}
+  DlqArn: {Value: !GetAtt OrdersDlq.Arn}
+  FunctionName: {Value: !Ref ConsumerFunction}
+  AlarmName: {Value: !Ref DlqNotEmptyAlarm}
+  ElevatedRoleArn: {Value: !GetAtt ElevatedRole.Arn}

@@ -1,0 +1,8 @@
+{"associations": [
+  {"agentSpaceId": "lead-1", "associationId": "a1", "serviceId": "s1", "status": "valid",
+   "configuration": {"agentspace": {"targetAgentSpaceArn": "arn:aws:aidevops:us-east-1:123456789012:agentspace/checkout-1", "relationshipType": "lead"}}},
+  {"agentSpaceId": "lead-1", "associationId": "a2", "serviceId": "s2", "status": "pending-confirmation",
+   "configuration": {"agentspace": {"targetAgentSpaceArn": "arn:aws:aidevops:us-east-1:123456789012:agentspace/payments-1", "relationshipType": "lead"}}},
+  {"agentSpaceId": "lead-1", "associationId": "a3", "serviceId": "aws", "status": "valid",
+   "configuration": {"aws": {"accountId": "123456789012", "accountType": "monitor"}}}
+]}

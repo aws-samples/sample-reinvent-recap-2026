@@ -1,0 +1,17 @@
+# Copyright Amazon.com, Inc. or its affiliates. All Rights Reserved.
+# SPDX-License-Identifier: MIT-0
+# Copy to config.yaml (git-ignored) and edit. Every key is optional; the defaults are shown.
+
+profile: ""            # AWS profile; empty means AWS_PROFILE or your default sign-in
+region: us-east-1      # a Region that supports multi-AZ volumes (not us-west-1, me-south-1, me-central-1, GovCloud, China)
+name_prefix: r104-maz  # the volume gets the tag Name=<name_prefix>; teardown.sh deletes volumes with it
+
+# Availability Zone IDs, not names: IDs mean the same zone in every account. List yours with
+#   aws ec2 describe-availability-zones --query 'AvailabilityZones[].[ZoneName,ZoneId]'
+active_az_id: use1-az1
+standby_az_id: use1-az2
+
+volume_type: gp3       # multi-AZ supports gp3 and io2
+volume_size_gib: 1     # 1 GiB is the smallest gp3 size
+
+emulator_port: 9297    # --emulator mode

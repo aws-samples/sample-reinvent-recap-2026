@@ -1,0 +1,21 @@
+# Copyright Amazon.com, Inc. or its affiliates. All Rights Reserved.
+# SPDX-License-Identifier: MIT-0
+# Copy to config.yaml (git-ignored) and edit. Every key is optional; the defaults are shown.
+
+profile: ""                        # AWS profile; empty means AWS_PROFILE or your default sign-in
+region: us-east-1                  # us-east-1, us-east-2 or us-west-2 for the US profile
+
+model_id: us.amazon.ergo-1.0       # Amazon Ergo through the US cross-Region inference profile
+                                   # (global.amazon.ergo-1.0 for the Global profile)
+# Prices for the cost line only, USD per 1M tokens. Source: Amazon Ergo-1.0 model card, Bedrock user guide
+# (read 11 Dec 2026): US CRIS 1.10 / 3.30 (the us. profile below); Global CRIS 1.00 / 3.00 (global. profile).
+# Check the Amazon Bedrock pricing page before you quote them.
+price_in: 1.10
+price_out: 3.30
+
+max_turns: 12                      # stop the loop after this many model calls
+
+emulator_port: 9297                # --emulator mode
+emulator_model_id: us.amazon.nova-2-lite-v1:0   # the Emulator has no Ergo model; any listed ID proves the wiring
+
+venv: ~/.cache/sample-reinvent-recap-2026/r040-venv   # Python environment, outside the repo

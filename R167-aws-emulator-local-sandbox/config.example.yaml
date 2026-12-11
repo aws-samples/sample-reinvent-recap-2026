@@ -1,0 +1,16 @@
+# Copyright Amazon.com, Inc. or its affiliates. All Rights Reserved.
+# SPDX-License-Identifier: MIT-0
+# Copy to config.yaml (git-ignored) and edit. Every key is optional; the defaults are shown.
+# Command-line flags win over this file, and this file wins over the defaults.
+
+# Emulator mode (default)
+port: 9297          # first Emulator
+second_port: 9298   # second Emulator, used by isolate.sh to show that state is separate
+
+# --real-aws mode only
+profile: ""         # AWS profile name. Leave empty to use AWS_PROFILE or your default credential chain.
+region: us-east-1   # Region for the temporary resources in --real-aws mode (the Emulator always uses us-east-1)
+expected_account: ""  # optional 12-digit account ID; run.sh --real-aws and teardown.sh refuse any other account
+
+# Both modes
+name_prefix: r167-demo   # prefix for every resource the demo creates, so teardown.sh can find leftovers

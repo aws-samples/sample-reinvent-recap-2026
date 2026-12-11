@@ -1,0 +1,12 @@
+# Copyright Amazon.com, Inc. or its affiliates. All Rights Reserved.
+# SPDX-License-Identifier: MIT-0
+# Copy to config.yaml (git-ignored) and edit. Every key is optional; the defaults are shown.
+
+profile: ""            # AWS profile; empty means AWS_PROFILE or your default sign-in
+region: us-east-1      # Continuum for software supply chain preview: us-east-1, us-west-2, eu-central-1
+name_prefix: r095      # lowercase letters, digits, hyphens (max 32); the policy is <name_prefix>-deny-package, the exception <name_prefix>-allow-package
+
+package_to_block: is-odd   # a small, harmless npm package the demo policy denies (it pulls in is-number)
+cscf_version: 1.0.1        # version of the open-source cscf client the demo installs (outside the repo)
+
+emulator_port: 9297    # --emulator mode

@@ -1,0 +1,25 @@
+# Copyright Amazon.com, Inc. or its affiliates. All Rights Reserved.
+# SPDX-License-Identifier: MIT-0
+#
+# Suppressions for ASH (Automated Security Helper) on the template `cdk synth` writes to .cdk.out/.
+# Each entry names one rule and gives the reason. Nothing else is hidden: .cdk.out/ is still scanned.
+project_name: sample-greenlight-agent-refund-rules
+global_settings:
+  suppressions:
+    - path: ".cdk.out/*.template.json"
+      rule_id: SECRET-BASE64-HIGH-ENTROPY-STRING
+      reason: >-
+        False positive. The matched value is the CloudWatch log group path
+        /aws/vendedlogs/bedrock-agentcore/gateway/APPLICATION_LOGS/r048-refund-gateway, not a secret.
+    - path: ".cdk.out/*.template.json"
+      rule_id: LAMBDA_INSIDE_VPC
+      reason: >-
+        Accepted. The refund tool makes no network calls and holds no secrets. It runs only when the
+        gateway role invokes it. A VPC would add subnets and network interfaces to a demo that has
+        no private resource to reach.
+    - path: ".cdk.out/*.template.json"
+      rule_id: CLOUDWATCH_LOG_GROUP_ENCRYPTED
+      reason: >-
+        Accepted. CloudWatch Logs encrypts log data at rest by default. The groups hold made-up
+        refund calls. A customer managed key would also need grants for the Greenlight read policy,
+        which Greenlight generates and this sample does not control.

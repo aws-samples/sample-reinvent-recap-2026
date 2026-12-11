@@ -1,0 +1,10 @@
+node_modules/
+dist/
+config.yaml
+fidelity.md
+*.log
+.DS_Store
+.demo-run/
+*.xlsx
+out/
+__pycache__/

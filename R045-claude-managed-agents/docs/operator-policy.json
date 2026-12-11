@@ -1,0 +1,235 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "WhoAmIAndCallsWithoutResourceLevelSupport",
+      "Effect": "Allow",
+      "Action": [
+        "sts:GetCallerIdentity",
+        "ecr:GetAuthorizationToken",
+        "cloudformation:ListStacks",
+        "cloudtrail:LookupEvents",
+        "logs:DescribeLogGroups"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "DemoBucket",
+      "Effect": "Allow",
+      "Action": [
+        "s3:CreateBucket",
+        "s3:DeleteBucket",
+        "s3:ListBucket",
+        "s3:PutBucketPublicAccessBlock",
+        "s3:PutBucketTagging",
+        "s3:GetBucketTagging",
+        "s3:PutBucketPolicy",
+        "s3:GetObject",
+        "s3:PutObject",
+        "s3:DeleteObject"
+      ],
+      "Resource": [
+        "arn:aws:s3:::r045-cma-ACCOUNT_ID-REGION",
+        "arn:aws:s3:::r045-cma-ACCOUNT_ID-REGION/*"
+      ]
+    },
+    {
+      "Sid": "DemoStack",
+      "Effect": "Allow",
+      "Action": [
+        "cloudformation:TagResource",
+        "cloudformation:CreateChangeSet",
+        "cloudformation:DescribeChangeSet",
+        "cloudformation:ExecuteChangeSet",
+        "cloudformation:DeleteChangeSet",
+        "cloudformation:DescribeStacks",
+        "cloudformation:DescribeStackEvents",
+        "cloudformation:GetTemplateSummary",
+        "cloudformation:DeleteStack"
+      ],
+      "Resource": "arn:aws:cloudformation:REGION:ACCOUNT_ID:stack/r045-claude-managed-agents/*"
+    },
+    {
+      "Sid": "StackRolesAndCallerPolicy",
+      "Effect": "Allow",
+      "Action": [
+        "iam:CreateRole",
+        "iam:DeleteRole",
+        "iam:GetRole",
+        "iam:TagRole",
+        "iam:UntagRole",
+        "iam:PutRolePolicy",
+        "iam:GetRolePolicy",
+        "iam:DeleteRolePolicy",
+        "iam:UpdateAssumeRolePolicy",
+        "iam:CreatePolicy",
+        "iam:UntagPolicy",
+        "iam:TagPolicy",
+        "iam:DeletePolicy",
+        "iam:GetPolicy",
+        "iam:CreatePolicyVersion",
+        "iam:DeletePolicyVersion",
+        "iam:ListPolicyVersions"
+      ],
+      "Resource": [
+        "arn:aws:iam::ACCOUNT_ID:role/ClaudeManagedAgentsSessionRole",
+        "arn:aws:iam::ACCOUNT_ID:role/CmaToolRunnerRuntimeRole",
+        "arn:aws:iam::ACCOUNT_ID:policy/ClaudeManagedAgentsCaller"
+      ]
+    },
+    {
+      "Sid": "StackRolesAttachOnlyTheCallerPolicy",
+      "Effect": "Allow",
+      "Action": [
+        "iam:AttachRolePolicy",
+        "iam:DetachRolePolicy"
+      ],
+      "Resource": [
+        "arn:aws:iam::ACCOUNT_ID:role/ClaudeManagedAgentsSessionRole",
+        "arn:aws:iam::ACCOUNT_ID:role/CmaToolRunnerRuntimeRole"
+      ],
+      "Condition": {
+        "ArnEquals": {
+          "iam:PolicyARN": "arn:aws:iam::ACCOUNT_ID:policy/ClaudeManagedAgentsCaller"
+        }
+      }
+    },
+    {
+      "Sid": "PassSessionRoleToBedrock",
+      "Effect": "Allow",
+      "Action": "iam:PassRole",
+      "Resource": "arn:aws:iam::ACCOUNT_ID:role/ClaudeManagedAgentsSessionRole",
+      "Condition": {
+        "StringEquals": {
+          "iam:PassedToService": "bedrock.amazonaws.com"
+        },
+        "ArnLike": {
+          "iam:AssociatedResourceArn": [
+            "arn:aws:bedrock:REGION:ACCOUNT_ID:project/*/anthropic-agent/*",
+            "arn:aws:bedrock:REGION:ACCOUNT_ID:project/*/anthropic-session/*"
+          ]
+        }
+      }
+    },
+    {
+      "Sid": "PassToolRunnerRoleToAgentCore",
+      "Effect": "Allow",
+      "Action": "iam:PassRole",
+      "Resource": "arn:aws:iam::ACCOUNT_ID:role/CmaToolRunnerRuntimeRole",
+      "Condition": {
+        "StringEquals": {
+          "iam:PassedToService": "bedrock-agentcore.amazonaws.com"
+        }
+      }
+    },
+    {
+      "Sid": "AgentCoreServiceLinkedRoleOnce",
+      "Effect": "Allow",
+      "Action": "iam:CreateServiceLinkedRole",
+      "Resource": "arn:aws:iam::ACCOUNT_ID:role/aws-service-role/runtime-identity.bedrock-agentcore.amazonaws.com/AWSServiceRoleForBedrockAgentCoreRuntimeIdentity",
+      "Condition": {
+        "StringEquals": {
+          "iam:AWSServiceName": "runtime-identity.bedrock-agentcore.amazonaws.com"
+        }
+      }
+    },
+    {
+      "Sid": "ReadServiceLinkedRoleForTeardownReport",
+      "Effect": "Allow",
+      "Action": "iam:GetRole",
+      "Resource": "arn:aws:iam::ACCOUNT_ID:role/aws-service-role/runtime-identity.bedrock-agentcore.amazonaws.com/AWSServiceRoleForBedrockAgentCoreRuntimeIdentity"
+    },
+    {
+      "Sid": "ToolRunnerRepository",
+      "Effect": "Allow",
+      "Action": [
+        "ecr:CreateRepository",
+        "ecr:DeleteRepository",
+        "ecr:DescribeRepositories",
+        "ecr:TagResource",
+        "ecr:DescribeImages",
+        "ecr:ListImages",
+        "ecr:BatchDeleteImage",
+        "ecr:BatchCheckLayerAvailability",
+        "ecr:InitiateLayerUpload",
+        "ecr:UploadLayerPart",
+        "ecr:CompleteLayerUpload",
+        "ecr:PutImage",
+        "ecr:BatchGetImage",
+        "ecr:GetDownloadUrlForLayer"
+      ],
+      "Resource": "arn:aws:ecr:REGION:ACCOUNT_ID:repository/cma-tool-runner"
+    },
+    {
+      "Sid": "ToolRunnerRuntime",
+      "Effect": "Allow",
+      "Action": [
+        "bedrock-agentcore:CreateAgentRuntime",
+        "bedrock-agentcore:UpdateAgentRuntime",
+        "bedrock-agentcore:DeleteAgentRuntime",
+        "bedrock-agentcore:GetAgentRuntime",
+        "bedrock-agentcore:TagResource",
+        "bedrock-agentcore:UntagResource"
+      ],
+      "Resource": "arn:aws:bedrock-agentcore:REGION:ACCOUNT_ID:runtime/cma_tool_runner-*"
+    },
+    {
+      "Sid": "RuntimeWorkloadIdentity",
+      "Effect": "Allow",
+      "Action": [
+        "bedrock-agentcore:CreateWorkloadIdentity",
+        "bedrock-agentcore:DeleteWorkloadIdentity",
+        "bedrock-agentcore:GetWorkloadIdentity"
+      ],
+      "Resource": "arn:aws:bedrock-agentcore:REGION:ACCOUNT_ID:workload-identity-directory/default*"
+    },
+    {
+      "Sid": "RuntimeLogGroupCleanup",
+      "Effect": "Allow",
+      "Action": "logs:DeleteLogGroup",
+      "Resource": "arn:aws:logs:REGION:ACCOUNT_ID:log-group:/aws/bedrock-agentcore/runtimes/cma_tool_runner-*"
+    },
+    {
+      "Sid": "ClaudeManagedAgentsApi",
+      "Effect": "Allow",
+      "Action": "bedrock:*Anthropic*",
+      "Resource": "arn:aws:bedrock:REGION:ACCOUNT_ID:project/*"
+    },
+    {
+      "Sid": "AgentModelAndSessionRuntime",
+      "Effect": "Allow",
+      "Action": [
+        "bedrock:CreateAnthropicAgent",
+        "bedrock:CreateAnthropicSession"
+      ],
+      "Resource": [
+        "arn:aws:bedrock:REGION:ACCOUNT_ID:inference-profile/*.anthropic.*",
+        "arn:aws:bedrock-agentcore:REGION:ACCOUNT_ID:runtime/cma_tool_runner-*"
+      ]
+    },
+    {
+      "Sid": "SessionS3Mounts",
+      "Effect": "Allow",
+      "Action": "bedrock:CreateAnthropicSession",
+      "Resource": [
+        "arn:aws:s3:::r045-cma-ACCOUNT_ID-REGION/inputs/*",
+        "arn:aws:s3:::r045-cma-ACCOUNT_ID-REGION/outputs/*"
+      ]
+    },
+    {
+      "Sid": "TagAgentsAndSessionsOnCreate",
+      "Effect": "Allow",
+      "Action": "bedrock:TagResource",
+      "Resource": [
+        "arn:aws:bedrock:REGION:ACCOUNT_ID:project/*/anthropic-agent/*",
+        "arn:aws:bedrock:REGION:ACCOUNT_ID:project/*/anthropic-session/*"
+      ]
+    },
+    {
+      "Sid": "NotAToolRunner",
+      "Effect": "Deny",
+      "Action": "bedrock:CreateAnthropicSessionConnection",
+      "Resource": "*"
+    }
+  ]
+}

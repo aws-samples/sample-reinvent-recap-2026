@@ -1,0 +1,14 @@
+# Copyright Amazon.com, Inc. or its affiliates. All Rights Reserved.
+# SPDX-License-Identifier: MIT-0
+[project]
+name = "sample-r076-potion-shop"
+version = "0.1.0"
+description = "Sample CDK app reviewed by AWS Ops Agent in the R076 demo (one Lambda, one DynamoDB table, one alarm)"
+requires-python = ">=3.12"
+dependencies = [
+    "aws-cdk-lib==2.278.0",
+    "constructs==10.8.1",
+]
+
+[tool.uv]
+package = false

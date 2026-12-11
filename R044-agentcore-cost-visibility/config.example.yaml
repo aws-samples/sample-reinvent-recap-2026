@@ -1,0 +1,17 @@
+# Copyright Amazon.com, Inc. or its affiliates. All Rights Reserved.
+# SPDX-License-Identifier: MIT-0
+# Copy to config.yaml (git-ignored) and edit. Every key is optional; the defaults are shown.
+# Precedence: environment variables win over this file, and this file wins over the defaults.
+#   AWS_PROFILE, AWS_REGION, R044_HARNESS_NAME, R044_ROLE_NAME, R044_STACK_NAME, R044_ALARM_NAME,
+#   R044_DEFAULT_MODEL_ID, R044_ERGO_MODEL_ID, R044_ALARM_THRESHOLD_USD, R044_SESSION_COUNT
+
+profile: ""                                   # AWS profile. Empty means AWS_PROFILE or the default credential chain.
+region: us-west-2                             # us-east-1, us-east-2 or us-west-2 (the preview Regions)
+harness_name: r044_cost_harness               # must start with r044; letters, digits, underscores
+role_name: r044-harness-execution-role        # IAM execution role that setup.sh creates
+stack_name: r044-cost-alarm                   # CDK stack with the SNS topic and the alarm
+alarm_name: r044-estimated-agent-cost
+default_model_id: global.anthropic.claude-sonnet-5-5   # setup.sh checks it is an ACTIVE inference profile
+ergo_model_id: us.amazon.ergo-1.0             # session 4, only if the account has Amazon Ergo access
+alarm_threshold_usd: 0.01                     # alarm when estimated cost tops this in 5 minutes
+session_count: 3                              # 1 to 3: small, research, tool

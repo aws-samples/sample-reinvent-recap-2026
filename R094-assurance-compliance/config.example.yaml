@@ -1,0 +1,17 @@
+# Copyright Amazon.com, Inc. or its affiliates. All Rights Reserved.
+# SPDX-License-Identifier: MIT-0
+# Copy to config.yaml (git-ignored) and edit. setup.sh writes config.yaml from this file if it is missing.
+# Every key is optional; the defaults are shown. Credentials come from the standard AWS chain
+# (AWS_PROFILE, environment variables or SSO). The account ID is read at runtime, never stored.
+
+profile: ""                              # AWS profile; empty means AWS_PROFILE or your default sign-in, e.g. YOUR_PROFILE
+region: us-west-2                        # one of us-east-1, us-west-2, ap-southeast-2, ap-northeast-1, eu-west-1
+stack_prefix: r094                       # prefix for every name the demo creates
+stack_name: r094-assurance-gaps          # CDK stack with the sample resources that have gaps
+environment_name: r094-env               # AWS Assurance environment (scope: this account, this Region only)
+project: r094-gaps                       # AWS Assurance project, scoped to the stack's resources by tag
+framework: r094-sample-guardrails        # custom framework with three automated-scan controls
+framework_version: "1.0"
+discovery_wait_minutes: 60               # first resource discovery can take up to an hour (AWS docs)
+assessment_wait_minutes: 30              # how long to poll one assessment before giving up
+settle_minutes: 5                        # wait after the fix deploy so discovery records the change

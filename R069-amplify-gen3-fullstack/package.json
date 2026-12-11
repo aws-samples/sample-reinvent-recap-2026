@@ -1,0 +1,12 @@
+{
+  "name": "r069-notes",
+  "version": "1.0.0",
+  "private": true,
+  "description": "R069 notes app for the new AWS Amplify. No dependencies.",
+  "scripts": {
+    "dev": "node app/server.js",
+    "build": "node app/build.js",
+    "test": "bash tests/run-tests.sh"
+  },
+  "engines": { "node": ">=18" }
+}

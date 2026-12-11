@@ -1,0 +1,47 @@
+# Copyright Amazon.com, Inc. or its affiliates. All Rights Reserved.
+# SPDX-License-Identifier: MIT-0
+[project]
+name = "r075-omni-agent-experiments"
+version = "0.1.0"
+description = "R075 demo: CloudWatch Omni agent experiments as a pass/fail gate for a support agent"
+requires-python = ">=3.12"
+dependencies = [
+    "aws-opentelemetry-distro==0.24.0",
+    "boto3==1.44.20",
+    "omni-experiments==1.0.0",
+    "pydantic==2.14.4",
+    "pyyaml==6.0.3",  # aws-opentelemetry-distro 0.24.0 pins exactly 6.0.3
+    "strands-agents==1.69.0",
+]
+
+[dependency-groups]
+dev = [
+    "mypy==2.4.1",
+    "pytest==9.2.0",
+    "ruff==0.17.6",
+    "types-PyYAML==6.0.12.20261206",
+]
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src", "agent"]
+addopts = "-p no:cacheprovider"
+
+[tool.mypy]
+strict = true
+mypy_path = "src:agent"
+explicit_package_bases = true
+files = ["src", "agent", "tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM", "RUF", "ANN", "BLE", "PTH"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["r075", "support_agent"]

@@ -1,0 +1,13 @@
+# Copyright Amazon.com, Inc. or its affiliates. All Rights Reserved.
+# SPDX-License-Identifier: MIT-0
+#
+# Copy to config.yaml (git-ignored; ./setup.sh does it for you) and edit. Defaults are shown.
+
+profile: ""                       # AWS profile; empty means AWS_PROFILE or your default sign-in
+region: ""                        # a Greenlight Region (see README); empty means AWS_REGION, then us-west-2
+name_prefix: r048                 # stack r048-refund-gateway, gateway r048-refund-gateway-*, role r048-gateway-role
+model_id: ""                      # Bedrock model for the Rust agent; empty means the agent's default
+stub_port: 8048                   # ./run.sh --local starts the offline stand-in gateway on 127.0.0.1:PORT
+
+cdk_cli_version: 2.1149.0         # pinned AWS CDK CLI, installed outside the repo (aws-cdk-lib 2.278.0 needs 2.1149.0+)
+work_dir: ~/.cache/sample-reinvent-recap-2026/r048   # Greenlight project folder, decision logs (outside this repo)

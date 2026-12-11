@@ -1,0 +1,11 @@
+# Copyright Amazon.com, Inc. or its affiliates. All Rights Reserved.
+# SPDX-License-Identifier: MIT-0
+# Copy to config.yaml (git-ignored) and edit. Every key is optional; the defaults are shown.
+
+profile: ""            # AWS profile; empty means AWS_PROFILE or your default sign-in
+region: us-east-1      # a DuckDB preview Region: us-east-1, us-east-2, us-west-2, eu-west-1 or ap-northeast-1
+name_prefix: r035      # lowercase letters and digits, no hyphen; workgroups <prefix>-v3/-duckdb, database <prefix>_demo
+bucket_name: ""        # empty means <prefix>-athena-duckdb-<account id>
+rows_millions: 20      # dataset size, 1 to 40 (20 million rows is about 330 MB of Parquet)
+
+emulator_port: 9297    # --emulator mode

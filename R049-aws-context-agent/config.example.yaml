@@ -1,0 +1,15 @@
+# Copyright Amazon.com, Inc. or its affiliates. All Rights Reserved.
+# SPDX-License-Identifier: MIT-0
+# Copy to config.yaml (git-ignored) and edit. setup.sh writes config.yaml from this file if it is missing.
+# Every key is optional; the defaults are shown. Credentials come from the standard AWS chain
+# (AWS_PROFILE, environment variables or SSO). The account ID is read at runtime, never stored.
+
+profile: ""                 # AWS profile; empty means AWS_PROFILE or your default sign-in, e.g. YOUR_PROFILE
+region: ""                  # empty = AWS_REGION env var, else us-west-2. AWS Context Regions: us-east-1,
+                            # us-west-2, eu-west-1
+model_id: ""                # empty = MODEL_ID env var, else us.anthropic.claude-haiku-5-5 (check yours with
+                            # aws bedrock list-inference-profiles)
+as_of_date: ""              # the "today" both agents are told; empty = the real today, e.g. 2026-12-08
+prefix: r049                # every resource name starts with this; 2 to 16 of a-z, 0-9, -
+glue_database: r049_shop    # 2 to 64 of a-z, 0-9, _
+wait_minutes: 40            # how long setup waits for the graph to be built

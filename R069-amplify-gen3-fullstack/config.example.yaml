@@ -1,0 +1,14 @@
+# Copyright Amazon.com, Inc. or its affiliates. All Rights Reserved.
+# SPDX-License-Identifier: MIT-0
+# Copy to config.yaml (git-ignored) and edit. Every key is optional; the defaults are shown.
+
+# Where the local stack runs from. A copy of the project is staged here (outside the repo).
+workdir: ~/.cache/sample-reinvent-recap-2026/R069-work
+
+# Sample sign-in users for scripts/two-users.sh. A value cannot contain " #": the parser cuts it there.
+user_a_email: alice@example.com
+user_b_email: bob@example.com
+user_password: Demo-passw0rd-2026     # pragma: allowlist secret; checkov:skip=CKV_SECRET_6: throwaway placeholder password for two demo users on a local Docker stack that teardown destroys; not a credential for any real system
+
+# --emulator mode (control-plane probe)
+emulator_port: 9297

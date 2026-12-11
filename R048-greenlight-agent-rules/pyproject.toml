@@ -1,0 +1,44 @@
+# Copyright Amazon.com, Inc. or its affiliates. All Rights Reserved.
+# SPDX-License-Identifier: MIT-0
+
+[project]
+name = "r048-greenlight-agent-rules"
+version = "0.1.0"
+description = "R048 demo: AWS Greenlight writes, you approve, and an AgentCore gateway enforces refund rules"
+requires-python = ">=3.12"
+dependencies = [
+    "aws-cdk-lib==2.278.0",
+    "boto3==1.44.20",
+    "cdk-nag==2.38.2",
+    "constructs==10.8.1",
+]
+
+[dependency-groups]
+dev = [
+    "boto3-stubs[s3]==1.44.20",
+    "mypy==2.4.1",
+    "pytest==9.2.0",
+    "ruff==0.17.6",
+]
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src", "cdk", "lambda"]
+addopts = "-p no:cacheprovider"
+
+[tool.mypy]
+strict = true
+mypy_path = "src:cdk:lambda"
+explicit_package_bases = true
+files = ["src", "cdk", "lambda", "tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+extend-exclude = ["agent"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM", "RUF", "ANN", "BLE", "PTH"]

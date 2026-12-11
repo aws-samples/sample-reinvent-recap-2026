@@ -1,0 +1,27 @@
+# Copyright Amazon.com, Inc. or its affiliates. All Rights Reserved.
+# SPDX-License-Identifier: MIT-0
+# Copy to config.yaml (git-ignored) and edit. Every key is optional; the defaults are shown.
+
+# AgentCore project. The CLI names the stack AgentCore-<project_name>-default.
+project_name: R043Box
+region: us-west-2          # needs AgentCore Runtime platform version V2 (ARM64); see README
+profile: ""                # AWS profile. Empty means AWS_PROFILE or your default credential chain.
+
+# Where the AgentCore project, the CLI and Box downloads live (kept outside the repo, which syncs).
+work_dir: ~/.cache/sample-reinvent-recap-2026/r043
+
+# Pinned tool versions
+agentcore_cli_version: 1.6.0  # must match agentcore-cli/package-lock.json
+box_version: v0.4.0        # Box Core release for ./run.sh --local; its SHA-256 must be in local/fetch_release.py (PINNED)
+
+# Local ports
+dev_port: 8080             # agentcore dev / agentcore invoke --local
+
+# Docker image the --local box runs in (Linux ARM64, Python 3.12, glibc 2.34+)
+local_image: public.ecr.aws/docker/library/python:3.12-slim-trixie
+
+# Telemetry: setup.sh runs `box telemetry off` and `agentcore config telemetry.enabled false`
+telemetry_off: true
+
+# Kept for the shared Emulator scripts. This demo has no Emulator mode (see README).
+emulator_port: 9297

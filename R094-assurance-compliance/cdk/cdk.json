@@ -1,0 +1,7 @@
+{
+  "app": "uv run --quiet --project .. python app.py",
+  "output": "../.cdk.out",
+  "context": {
+    "fix": "false"
+  }
+}

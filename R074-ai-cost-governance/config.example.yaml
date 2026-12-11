@@ -1,0 +1,17 @@
+# Copyright Amazon.com, Inc. or its affiliates. All Rights Reserved.
+# SPDX-License-Identifier: MIT-0
+# Copy to config.yaml (git-ignored) and edit. Every key is optional; the defaults are shown.
+
+profile: ""          # AWS profile; empty means AWS_PROFILE or your default sign-in
+region: us-east-1    # Region for SNS, SQS and the Bedrock calls (Budgets is global)
+name_prefix: r074-ai # every resource is named <name_prefix>-*
+
+budget_usd: 0.05     # daily AI cost budget, in USD. Small on purpose: a 20-request burst passes it.
+alert_email: ""      # optional: also email alerts here (you must confirm the subscription)
+
+# The model the load test calls, and its prices for the estimate only (check the Bedrock pricing page).
+model_id: global.anthropic.claude-haiku-4-5-20251001-v1:0
+input_usd_per_million: 1.00
+output_usd_per_million: 5.00
+
+emulator_port: 9297  # --emulator mode

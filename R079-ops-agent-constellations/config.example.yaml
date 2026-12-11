@@ -1,0 +1,12 @@
+# Copyright Amazon.com, Inc. or its affiliates. All Rights Reserved.
+# SPDX-License-Identifier: MIT-0
+# Copy to config.yaml (git-ignored) and edit. Every key is optional; the defaults are shown.
+
+profile: ""                      # AWS profile; empty means AWS_PROFILE or your default sign-in
+region: us-east-1                # an AWS Ops Agent Region. All three Agent Spaces live in this one Region.
+name_prefix: r079                # queue, function, alarm and role names start with this
+stack_name: r079-ops-agent-constellations
+lead_space_name: r079-lead-incident-commander
+checkout_space_name: r079-checkout-team
+payments_space_name: r079-payments-team
+agent_seconds_cap: 900           # scripts/run_agent.sh investigate stops the investigations past this many agent-seconds in total (USD 7.47 at list price)

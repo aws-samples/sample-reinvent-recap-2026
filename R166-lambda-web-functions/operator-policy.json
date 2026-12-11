@@ -1,0 +1,103 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "WebFunctionLifecycleScopedToDemoPrefix",
+      "Effect": "Allow",
+      "Action": [
+        "lambda:CreateWebFunction",
+        "lambda:CreateWebFunctionRevision",
+        "lambda:CreateWebFunctionEndpoint",
+        "lambda:UpdateWebFunctionEndpoint",
+        "lambda:GetWebFunction",
+        "lambda:GetWebFunctionRevision",
+        "lambda:GetWebFunctionEndpoint",
+        "lambda:ListWebFunctionRevisions",
+        "lambda:ListWebFunctionEndpoints",
+        "lambda:DeleteWebFunction",
+        "lambda:DeleteWebFunctionEndpoint",
+        "lambda:DeleteWebFunctionRevision",
+        "lambda:TagResource"
+      ],
+      "Resource": [
+        "arn:aws:lambda:REGION:ACCOUNT_ID:web-function/r166-*",
+        "arn:aws:lambda:REGION:ACCOUNT_ID:web-function/r166-*/*"
+      ]
+    },
+    {
+      "Sid": "ListCallsWithoutResourceLevelSupport",
+      "Effect": "Allow",
+      "Action": [
+        "lambda:ListWebFunctions",
+        "lambda:GetWebAccountSettings",
+        "logs:GetQueryResults",
+        "logs:DescribeLogGroups"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "ExecutionRoleLifecycleScopedToDemoPrefix",
+      "Effect": "Allow",
+      "Action": [
+        "iam:CreateRole",
+        "iam:GetRole",
+        "iam:DeleteRole",
+        "iam:ListAttachedRolePolicies",
+        "iam:ListRolePolicies",
+        "iam:DetachRolePolicy",
+        "iam:DeleteRolePolicy"
+      ],
+      "Resource": "arn:aws:iam::ACCOUNT_ID:role/awscli-lambdaweb-r166-*"
+    },
+    {
+      "Sid": "AttachOnlyTheBasicExecutionPolicy",
+      "Effect": "Allow",
+      "Action": "iam:AttachRolePolicy",
+      "Resource": "arn:aws:iam::ACCOUNT_ID:role/awscli-lambdaweb-r166-*",
+      "Condition": {
+        "ArnEquals": {
+          "iam:PolicyARN": "arn:aws:iam::aws:policy/service-role/AWSLambdaBasicExecutionRole"
+        }
+      }
+    },
+    {
+      "Sid": "PassTheExecutionRoleToLambdaOnly",
+      "Effect": "Allow",
+      "Action": "iam:PassRole",
+      "Resource": "arn:aws:iam::ACCOUNT_ID:role/awscli-lambdaweb-r166-*",
+      "Condition": {
+        "StringEquals": {
+          "iam:PassedToService": "lambda.amazonaws.com"
+        }
+      }
+    },
+    {
+      "Sid": "SharedDeployBucket",
+      "Effect": "Allow",
+      "Action": [
+        "s3:CreateBucket",
+        "s3:ListBucket",
+        "s3:PutBucketVersioning",
+        "s3:PutObject",
+        "s3:GetObject",
+        "s3:GetObjectVersion"
+      ],
+      "Resource": [
+        "arn:aws:s3:::awscli-lambdaweb-ACCOUNT_ID-REGION-an",
+        "arn:aws:s3:::awscli-lambdaweb-ACCOUNT_ID-REGION-an/*"
+      ]
+    },
+    {
+      "Sid": "LogsInsightsAndCleanupForTheDemoLogGroups",
+      "Effect": "Allow",
+      "Action": [
+        "logs:StartQuery",
+        "logs:DeleteLogGroup"
+      ],
+      "Resource": [
+        "arn:aws:logs:REGION:ACCOUNT_ID:log-group:/aws/lambda/web/r166-*",
+        "arn:aws:logs:REGION:ACCOUNT_ID:log-group:/aws/lambda/web/r166-*:*"
+      ]
+    }
+  ]
+}
