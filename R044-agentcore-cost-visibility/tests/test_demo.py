@@ -2,7 +2,6 @@
 # SPDX-License-Identifier: MIT-0
 from __future__ import annotations
 
-import json
 from collections.abc import Mapping, Sequence
 from dataclasses import dataclass, field
 from datetime import UTC, datetime
@@ -294,7 +293,11 @@ def test_stack_alarms_on_the_documented_metric_and_grants_no_wildcard_principal(
         s["Effect"] == "Deny" and s["Condition"] == {"Bool": {"aws:SecureTransport": "false"}}
         for s in statements
     )
-    assert "cloudwatch.amazonaws.com" in json.dumps(statements)
+    # Exact match: a substring check also passes for "evil.example/cloudwatch.amazonaws.com".
+    assert any(
+        s["Effect"] == "Allow" and s["Principal"] == {"Service": "cloudwatch.amazonaws.com"}
+        for s in statements
+    )
 
 
 # --- ownership: teardown touches only what this demo tagged

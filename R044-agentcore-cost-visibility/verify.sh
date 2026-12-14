@@ -20,10 +20,14 @@ info "Offline gates"
 ( cd "$HERE"
   for f in lib.sh setup.sh run.sh verify.sh teardown.sh; do bash -n "$f"; done
   ok "bash -n on every script"
-  uv run --quiet ruff check src cdk tests && uv run --quiet ruff format --check src cdk tests >/dev/null
+  # One command per line: set -e ignores a failure on the left of &&, so a chain would print PASS.
+  uv run --quiet ruff check src cdk tests
+  uv run --quiet ruff format --check src cdk tests >/dev/null
   ok "ruff check and ruff format --check"
-  uv run --quiet mypy --strict >/dev/null && ok "mypy --strict (src, cdk, tests)"
-  uv run --quiet pytest -q >/dev/null && ok "pytest" )
+  uv run --quiet mypy --strict >/dev/null
+  ok "mypy --strict (src, cdk, tests)"
+  uv run --quiet pytest -q >/dev/null
+  ok "pytest" )
 
 [[ "$OFFLINE" == "1" ]] && exit 0
 load_config
