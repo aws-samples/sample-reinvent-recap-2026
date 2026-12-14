@@ -98,7 +98,7 @@ impl RefundRequest {
     /// One greppable line per decision; run.sh and verify.sh read it. The model fills `order_id`
     /// and `approved_by`, so whitespace and control characters in them become `_`: a newline there
     /// could otherwise forge a second `DECISION` line.
-    pub fn decision_line(&self, session_id: &str, decision: &Decision) -> String {
+    pub fn decision_line(&self, session_tag: &str, decision: &Decision) -> String {
         let detail: String = decision
             .detail()
             .chars()
@@ -111,7 +111,7 @@ impl RefundRequest {
             self.amount,
             log_field(&self.order_id),
             log_field(self.approved_by.as_deref().unwrap_or("-")),
-            log_field(session_id),
+            log_field(session_tag),
             detail,
         )
     }
@@ -132,11 +132,11 @@ fn log_field(value: &str) -> String {
 }
 
 /// At most the first 8 characters: enough to tell two tasks apart on screen, too short to reuse.
-fn session_tag(session_id: &str) -> &str {
-    session_id
+fn short_prefix(value: &str) -> &str {
+    value
         .char_indices()
         .nth(8)
-        .map_or(session_id, |(end, _)| &session_id[..end])
+        .map_or(value, |(end, _)| &value[..end])
 }
 
 /// The gateway URL must be https; plain http is allowed only for the local stand-in on 127.0.0.1.
@@ -158,6 +158,8 @@ pub struct GatewayClient {
     region: String,
     credentials: SharedCredentialsProvider,
     session_id: String,
+    /// The first 8 characters of the session ID, fixed at creation. Output prints only this.
+    log_tag: String,
 }
 
 impl GatewayClient {
@@ -175,13 +177,15 @@ impl GatewayClient {
             .timeout(REQUEST_TIMEOUT)
             .build()
             .map_err(|e| GatewayError::Config(e.to_string()))?;
+        let fresh = uuid::Uuid::new_v4().to_string();
         Ok(Self {
             http,
             url,
             tool_name: tool_name.into(),
             region: region.into(),
             credentials,
-            session_id: uuid::Uuid::new_v4().to_string(),
+            log_tag: short_prefix(&fresh).to_owned(),
+            session_id: fresh,
         })
     }
 
@@ -190,10 +194,10 @@ impl GatewayClient {
         &self.session_id
     }
 
-    /// The first 8 characters of the session ID, for output. The full ID goes only in the
-    /// request header, so terminal output and stream recordings never carry it.
-    pub fn session_tag(&self) -> &str {
-        session_tag(&self.session_id)
+    /// The session tag for output. The full ID goes only in the request header, so terminal
+    /// output and stream recordings never carry it.
+    pub fn log_tag(&self) -> &str {
+        &self.log_tag
     }
 
     /// Calls the gateway tool once and returns the policy decision.
@@ -395,10 +399,20 @@ mod tests {
     }
 
     #[test]
-    fn session_tag_shows_only_a_prefix() {
+    fn log_tag_shows_only_a_prefix() {
         let id = "0f8fad5b-d9cb-469f-a165-70867728950e";
-        assert_eq!(session_tag(id), "0f8fad5b");
-        assert_eq!(session_tag("s-1"), "s-1");
+        assert_eq!(short_prefix(id), "0f8fad5b");
+        assert_eq!(short_prefix("s-1"), "s-1");
+    }
+
+    #[test]
+    fn client_prints_a_tag_not_its_session_id() {
+        let creds = SharedCredentialsProvider::new(aws_credential_types::Credentials::for_tests());
+        let client =
+            GatewayClient::new("https://example.com/mcp", "t", "us-west-2", creds).expect("client");
+        assert_eq!(client.log_tag().len(), 8);
+        assert!(client.session_id().starts_with(client.log_tag()));
+        assert_ne!(client.session_id(), client.log_tag());
     }
 
     #[test]
