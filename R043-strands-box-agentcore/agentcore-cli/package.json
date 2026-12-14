@@ -5,5 +5,10 @@
   "description": "Pins the AgentCore CLI and its dependency tree for the R043 demo.",
   "dependencies": {
     "@aws/agentcore": "1.6.0"
+  },
+  "overrides": {
+    "@ag-ui/core": {
+      "zod": "4.6.7"
+    }
   }
 }
