@@ -131,6 +131,14 @@ fn log_field(value: &str) -> String {
         .collect()
 }
 
+/// At most the first 8 characters: enough to tell two tasks apart on screen, too short to reuse.
+fn session_tag(session_id: &str) -> &str {
+    session_id
+        .char_indices()
+        .nth(8)
+        .map_or(session_id, |(end, _)| &session_id[..end])
+}
+
 /// The gateway URL must be https; plain http is allowed only for the local stand-in on 127.0.0.1.
 fn check_url(url: &str) -> Result<(), GatewayError> {
     let parsed = reqwest::Url::parse(url).map_err(|e| GatewayError::Config(e.to_string()))?;
@@ -177,8 +185,15 @@ impl GatewayClient {
         })
     }
 
+    #[cfg(test)]
     pub fn session_id(&self) -> &str {
         &self.session_id
+    }
+
+    /// The first 8 characters of the session ID, for output. The full ID goes only in the
+    /// request header, so terminal output and stream recordings never carry it.
+    pub fn session_tag(&self) -> &str {
+        session_tag(&self.session_id)
     }
 
     /// Calls the gateway tool once and returns the policy decision.
@@ -377,6 +392,13 @@ mod tests {
             line,
             "DECISION DENIED amount=500 order_id=A-1 approved_by=- session=s-1 | no"
         );
+    }
+
+    #[test]
+    fn session_tag_shows_only_a_prefix() {
+        let id = "0f8fad5b-d9cb-469f-a165-70867728950e";
+        assert_eq!(session_tag(id), "0f8fad5b");
+        assert_eq!(session_tag("s-1"), "s-1");
     }
 
     #[test]

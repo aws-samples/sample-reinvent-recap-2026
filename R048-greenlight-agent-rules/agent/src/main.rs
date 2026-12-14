@@ -48,7 +48,7 @@ async fn refund_and_report(
     request: &RefundRequest,
 ) -> Result<Decision, gateway::GatewayError> {
     let decision = client.issue_refund(request).await?;
-    println!("{}", request.decision_line(client.session_id(), &decision));
+    println!("{}", request.decision_line(client.session_tag(), &decision));
     Ok(decision)
 }
 
@@ -134,7 +134,7 @@ async fn run(args: &[String]) -> Result<(), String> {
             let model_id = env_or("MODEL_ID", DEFAULT_MODEL_ID);
             println!(
                 "TASK session={} model={model_id} | {task}",
-                client.session_id()
+                client.session_tag()
             );
             let mut agent = Agent::builder()
                 .model(model_id.as_str())

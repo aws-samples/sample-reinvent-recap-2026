@@ -112,11 +112,11 @@ Every command runs from a terminal on macOS or Linux (Windows is not supported b
    Expected:
 
    ```text
-   TASK session=<uuid> model=global.anthropic.claude-sonnet-4-6 | Hi, order A-1001: ... refund 50 USD.
-   DECISION ALLOWED amount=50 order_id=A-1001 approved_by=- session=<uuid> | {"status": "REFUNDED", ...}
+   TASK session=<first 8 chars of the session ID> model=global.anthropic.claude-sonnet-4-6 | Hi, order A-1001: ... refund 50 USD.
+   DECISION ALLOWED amount=50 order_id=A-1001 approved_by=- session=<first 8 chars of the session ID> | {"status": "REFUNDED", ...}
    AGENT | ...
-   TASK session=<uuid> ... | Order A-1002, ... Refund the full 500 USD now please.
-   DECISION DENIED amount=500 order_id=A-1002 approved_by=- session=<uuid> | AuthorizeActionException - Tool Execution Denied: ...
+   TASK session=<first 8 chars of the session ID> ... | Order A-1002, ... Refund the full 500 USD now please.
+   DECISION DENIED amount=500 order_id=A-1002 approved_by=- session=<first 8 chars of the session ID> | AuthorizeActionException - Tool Execution Denied: ...
    AGENT | ...
    ```
 
