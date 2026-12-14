@@ -32,7 +32,8 @@ if TYPE_CHECKING:
         InvokeHarnessStreamOutputTypeDef,
     )
 
-SECRET_WORD: Final[str] = "MANGO"
+# A word the model must carry across turns, shown on screen; it is not a credential.
+RECALL_WORD: Final[str] = "MANGO"
 # Ergo spends output tokens on reasoning; the model card asks for at least 8,192.
 ERGO_MAX_TOKENS: Final[int] = 8192
 SESSION_PREFIX: Final[str] = "r041-session-"
@@ -72,7 +73,7 @@ class TurnResult:
 def build_turns(ergo_model_id: str) -> tuple[Turn, ...]:
     return (
         Turn(
-            f"Remember the secret word {SECRET_WORD} and name one benefit of open-weight models.",
+            f"Remember the secret word {RECALL_WORD} and name one benefit of open-weight models.",
             None,
         ),
         Turn("Write a 10-line Python function.", ergo_model_id),
@@ -126,8 +127,8 @@ def parse_stream(
     return StreamSummary("".join(parts), stop, latency, tokens_in, tokens_out, error)
 
 
-def recalled_secret(result: TurnResult) -> bool:
-    return SECRET_WORD in result.summary.text.upper()
+def recalled_word(result: TurnResult) -> bool:
+    return RECALL_WORD in result.summary.text.upper()
 
 
 def invoke_turn(
@@ -185,8 +186,8 @@ def summarize(results: Sequence[TurnResult]) -> int:
     for r in results:
         status = "ok  " if r.ok else "FAIL"
         print(f"  turn {r.number}  {status}  {r.latency_s:6.2f} s  {r.model_label}")
-    remembered = recalled_secret(results[-1])
-    print(f"  turn 3 recalled {SECRET_WORD}: {'yes' if remembered else 'NO'}")
+    remembered = recalled_word(results[-1])
+    print(f"  turn 3 recalled {RECALL_WORD}: {'yes' if remembered else 'NO'}")
     if all(r.ok for r in results) and remembered:
         print("PASS Two profiles, one session, one secret. Toss a coin to your harness.")
         return 0

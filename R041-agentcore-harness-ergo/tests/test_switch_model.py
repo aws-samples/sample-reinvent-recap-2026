@@ -22,7 +22,7 @@ from switch_model import (
     new_session_id,
     parse_stream,
     printable,
-    recalled_secret,
+    recalled_word,
     summarize,
 )
 
@@ -68,8 +68,8 @@ def test_parse_stream_reports_runtime_error() -> None:
 
 
 def test_mango_assertion_is_case_insensitive_and_strict() -> None:
-    assert recalled_secret(_result("It was mango."))
-    assert not recalled_secret(_result("I do not remember."))
+    assert recalled_word(_result("It was mango."))
+    assert not recalled_word(_result("I do not remember."))
 
 
 def test_summarize_exit_codes() -> None:
