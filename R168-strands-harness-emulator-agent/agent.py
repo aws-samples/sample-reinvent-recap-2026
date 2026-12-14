@@ -477,9 +477,10 @@ Keep your commentary short: say what you are about to do in one line, then do it
 # sees), no web access, no programmatic tool caller. tests/test_build_agent.py checks this.
 BUILTIN_TOOLS: Final = ("shell", "read", "write", "edit")
 
-# Real credentials in this process's own environment. With --unsafe-host-shell the agent's shell does
-# not get them, but a same-user shell can read a parent process's environment (see README).
-PARENT_SECRET_VARS: Final = (
+# Names (never values) of AWS credential variables in this process's own environment. With
+# --unsafe-host-shell the agent's shell does not get them, but a same-user shell can read a parent
+# process's environment (see README).
+PARENT_AWS_ENV_NAMES: Final = (
     "AWS_ACCESS_KEY_ID",
     "AWS_SECRET_ACCESS_KEY",
     "AWS_SESSION_TOKEN",
@@ -590,7 +591,7 @@ def main() -> int:
             "It can read your files by absolute path and this process's environment.",
             file=sys.stderr,
         )
-        held = [v for v in PARENT_SECRET_VARS if os.environ.get(v)]
+        held = [v for v in PARENT_AWS_ENV_NAMES if os.environ.get(v)]
         if held:
             print(
                 f"NOTE: {', '.join(held)} is set in this process. A same-user process can read another one's "
