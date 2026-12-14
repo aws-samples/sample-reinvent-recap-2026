@@ -9,6 +9,9 @@
   "overrides": {
     "@ag-ui/core": {
       "zod": "4.6.7"
+    },
+    "@opentelemetry/otlp-transformer": {
+      "@opentelemetry/core": "2.12.1"
     }
   }
 }
