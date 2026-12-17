@@ -1,0 +1,23 @@
+{
+  "name": "r168-strands-harness-emulator-agent-ts",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT-0",
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "@strands-agents/harness": "0.8.0",
+    "@strands-agents/sdk": "1.29.0"
+  },
+  "devDependencies": {
+    "@types/node": "22.20.8",
+    "tsx": "4.23.16",
+    "typescript": "7.0.2"
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "node --import tsx --test --test-reporter=spec test/*.test.ts"
+  }
+}

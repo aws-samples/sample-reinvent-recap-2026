@@ -37,6 +37,12 @@ This demo gives a Strands harness agent a plain-English task: set up a small ord
 
 `agent.py` starts the container (image `amazon/aws-cli:2.43.7`; override with `export R168_SHELL_IMAGE=YOUR_IMAGE`) before the agent runs, and removes it afterwards, also on Ctrl+C or an error. If Docker is not running, it stops with `ERROR: Docker is not running.` and does not fall back to your machine. `./run.sh --unsafe-host-shell` runs the shell on your machine instead (`EmulatorShell`: the same Emulator settings, an environment allowlist and the file fence, but no container). The safety hook stays on in both modes.
 
+The same agent also exists in TypeScript (`typescript/`) and Rust (`rust/`). All three agents start the same container. `tests/contract.json` (the contract file) holds what they must agree on: the guard's reasons and test cases, the `docker run` arguments, the environment each command gets, and the tool set. Every language's tests read it. Each language builds its shell a little differently:
+
+* **Python:** `ContainerShell` on the SDK's `DockerSandbox`.
+* **TypeScript:** the SDK's `DockerSandbox` only runs `docker exec`, so the agent starts the container itself (`typescript/src/container-shell.ts`).
+* **Rust:** the SDK has no `DockerSandbox`, so an inner type runs `docker exec` and an outer type fences the file paths (`rust/src/container_shell.rs`).
+
 `tests/test_container_isolation.py` proves the isolation live. From inside the container, your real `~/.aws` cannot be listed or read, `HOME` is the work folder, a marker variable set on the parent process is absent, and there is no Docker socket and no root user.
 
 ## Run it in 5 minutes
@@ -44,8 +50,18 @@ This demo gives a Strands harness agent a plain-English task: set up a small ord
 You need:
 
 * Docker Desktop running **and signed in** (`docker ps` prints a table). The Emulator and the agent's shell both run in containers.
-* Python 3.10 or newer, and the AWS CLI v2.
+* The AWS CLI v2, and the toolchain for the language you pick (table below).
 * An AWS sign-in that can call a Claude model on Amazon Bedrock. The model is the only part that uses your account.
+
+Pick the language you want to watch the agent in. The container, the Emulator and `verify.sh` are the same for all three.
+
+| Language | Run | Needs |
+|---|---|---|
+| Python (the default) | `./run.sh --profile "$AWS_PROFILE" --region "$AWS_REGION"` | Python 3.10 or newer |
+| TypeScript | `./run.sh --lang typescript --profile "$AWS_PROFILE" --region "$AWS_REGION"` | Node 22 or newer (the first run runs `npm ci`) |
+| Rust | `./run.sh --lang rust --profile "$AWS_PROFILE" --region "$AWS_REGION"` | Rust 1.96 or newer |
+
+The first Rust build took 4 min 19 s on 2026-12-17. Run `./run.sh --lang rust --setup-only` once before you need it, and later runs start right away.
 
 ```bash
 export AWS_PROFILE=YOUR_PROFILE    # or however you sign in; the agent's model needs it
@@ -127,6 +143,10 @@ Flags `--model`, `--profile`, `--region` and `--config` override the file. Edit 
 * **The safety hook.** The hook in `agent.py` refuses commands that look like leaving the Emulator. It matches text, so another spelling gets through. It is a visible speed bump in the demo; the container is the boundary.
 * **`--unsafe-host-shell`.** Without the container, the shell runs as your user on your machine. It can open your real `~/.aws` by absolute path and read the environment of the Python process that runs the agent, which holds your AWS sign-in (and `AWS_BEARER_TOKEN_BEDROCK` if you set it). `agent.py` prints a warning in this mode. Use it only when Docker is not an option.
 * **The Emulator runs in Docker for this demo.** `run.sh` sets `EMULATOR_MODE=docker`, because the shell container joins the Emulator container's network. A native Emulator (the Linux package) works only with `--unsafe-host-shell`.
+* **Two extra tools in Python and TypeScript.** Next to shell, read, write and edit, those two harnesses add `manage_background_task` (lists or cancels the agent's own background tasks) and `retrieve_context` (reads back the agent's own earlier conversation). Neither opens a file or runs a command, and the guard sees both. The Rust harness adds none.
+* **Startup commands in TypeScript and Rust.** Before the first tool call, those two harnesses run five commands inside the container to learn about it: `echo "${PSEdition}"`, `uname -s`, `echo "$PWD"`, a read of `AGENTS.md` and a listing of the work folder. The guard is not involved, but the commands still run inside the container and the file fence.
+* **npm warns about blocked install scripts.** The first TypeScript run may print a warning that install scripts were blocked (for `esbuild` and `fsevents`). That warning is expected, and the agent runs without them.
+* **SDK versions.** Python uses `strands-harness` 0.7.0 (Beta on PyPI, read 2026-12-17). TypeScript uses `@strands-agents/harness` 0.8.0 with `@strands-agents/sdk` 1.29.0 (regular releases, not marked as previews on GitHub, read 2026-12-17). Rust uses `strands-harness` 0.1.0 with `strands` 0.1.0 (developer preview, read 2026-12-17).
 * **The tool log.** `out/tool-calls.log` records every tool input in full, including anything the model typed or read. Check it before you share the folder.
 * **Model routing.** The default `global.` inference profile can serve requests from any supported Region. For data residency, use a geographic profile such as `us.` or `eu.` in `model`.
 * **macOS and Linux.** `agent.py` runs the container as your uid and uses `sh` inside it; on Windows use WSL.
@@ -140,11 +160,14 @@ Flags `--model`, `--profile`, `--region` and `--config` override the file. Edit 
 | File | What it does |
 |---|---|
 | `agent.py` | Starts the shell container, creates the harness agent with `create_harness(...)` and the `ContainerShell` sandbox, runs the task, prints token usage, removes the container |
+| `typescript/` | The same agent in TypeScript: `src/agent.ts`, `src/container-shell.ts`, `src/guard.ts`, and its tests in `test/` |
+| `rust/` | The same agent in Rust: the `r168-agent` and `r168-isolation` binaries in `src/bin/`, and its tests in `tests/` |
 | `task.md` | The plain-English task the agent gets |
-| `run.sh` | Python environment, sign-in check, Emulator, shell image, agent, verification |
+| `run.sh` | The chosen language's setup (`--lang`), sign-in check, Emulator, shell image, agent, verification |
 | `verify.sh` | Independent check of what the agent built |
 | `teardown.sh` | Stops the Emulator, removes any leftover `r168-shell-*` container and clears `out/work/`; `--remove-venv` removes the Python environment; `--check` reports what exists; `--all` removes everything |
 | `demo-script.md` | Presenter guide |
+| `tests/contract.json` | What all three agents must agree on, read by every language's tests |
 | `tests/` | Offline checks, and the live container isolation test (`--docker`) |
 
 ## Tests
@@ -155,6 +178,10 @@ tests/run-tests.sh           # offline: no Docker, no model calls; ends with "Al
 tests/run-tests.sh --docker  # adds the live container isolation test (Docker and the Emulator running)
 ./teardown.sh
 ```
+
+The full form is `tests/run-tests.sh [--docker] [--lang python|typescript|rust]`. Python is the default. Run `./run.sh --lang typescript --setup-only` or `./run.sh --lang rust --setup-only` once before testing those languages. TypeScript runs `npm run typecheck` and `npm test`. Rust runs `cargo fmt --check`, `cargo clippy` and `cargo test`.
+
+Try this: add a tenth reason to `guard.reasons` in `tests/contract.json`, then run the tests for each language. All three suites fail until each language's guard catches up.
 
 The offline checks cover:
 

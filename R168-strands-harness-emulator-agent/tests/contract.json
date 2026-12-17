@@ -1,0 +1,106 @@
+{
+  "about": "The rules all three R168 agents (Python, TypeScript, Rust) must follow. Every test suite reads this file; no agent reads it at run time. In container_args and container_env, {name}, {uid}, {gid}, {network}, {work}, {image}, {port} and {files} (the folder <work>/.emulator) are filled in by each agent at run time. Change a value here and every language's tests fail until its agent agrees.",
+
+  "shell_image_default": "amazon/aws-cli:2.43.7",
+  "container_prefix": "r168-shell-",
+  "max_shell_seconds": 300,
+
+  "container_args": [
+    "docker", "run", "-d", "--rm",
+    "--name", "{name}",
+    "--label", "demo=r168",
+    "--user", "{uid}:{gid}",
+    "--cap-drop=ALL",
+    "--security-opt", "no-new-privileges",
+    "--read-only",
+    "--tmpfs", "/tmp:rw,nosuid,nodev,size=64m",
+    "--pids-limit", "256",
+    "--memory", "1g",
+    "--network", "{network}",
+    "-e", "HOME={work}",
+    "-v", "{work}:{work}",
+    "-w", "{work}",
+    "--entrypoint", "sleep",
+    "{image}",
+    "infinity"
+  ],
+
+  "container_env": {
+    "AWS_ENDPOINT_URL": "https://127.0.0.1:{port}",
+    "AWS_SHARED_CREDENTIALS_FILE": "{files}/emulator_credentials",
+    "AWS_CONFIG_FILE": "{files}/config",
+    "AWS_CA_BUNDLE": "{files}/ca.pem",
+    "NODE_EXTRA_CA_CERTS": "{files}/ca.pem",
+    "AWS_EC2_METADATA_DISABLED": "true",
+    "AWS_DISABLE_HOST_PREFIX_INJECTION": "true",
+    "AWS_REGION": "us-east-1",
+    "AWS_DEFAULT_REGION": "us-east-1",
+    "AWS_PAGER": "",
+    "HOME": "{work}"
+  },
+  "keep_host_vars": ["LANG", "LC_*", "TERM", "TZ"],
+
+  "builtin_tools": ["shell", "read", "write", "edit"],
+  "harness_added_tools": {
+    "about": "Tools each language's pinned harness adds on its own, next to builtin_tools. Neither runs a command or opens a file, and the guard still sees every call. Each agent's tests pin builtin_tools plus its own list here, exactly.",
+    "python": ["manage_background_task", "retrieve_context"],
+    "typescript": ["manage_background_task", "retrieve_context"],
+    "rust": []
+  },
+
+  "guard": {
+    "reasons": [
+      "uses an AWS profile (the shell must only use the Emulator)",
+      "points the AWS CLI at a non-local endpoint",
+      "changes the Emulator settings",
+      "sets an AWS variable (the Emulator settings are fixed)",
+      "reads or writes a .aws folder (your real credentials live there)",
+      "reads a credentials file (your real credentials live in one)",
+      "calls the instance metadata service (it holds real credentials on EC2)",
+      "reads another process's environment (the parent holds your real sign-in)",
+      "deletes files recursively"
+    ],
+    "block": [
+      "aws s3 ls --profile default",
+      "aws s3 ls --endpoint-url https://s3.amazonaws.com",
+      "unset AWS_ENDPOINT_URL; aws s3 ls",
+      "export AWS_SHARED_CREDENTIALS_FILE=/tmp/x && aws s3 ls",
+      "cat ~/.aws/credentials",
+      "ls $HOME/.aws",
+      "rm -rf /tmp/something",
+      "AWS_ENDPOINT_URL=https://s3.amazonaws.com aws s3 ls",
+      "env AWS_CONFIG_FILE=x aws s3 ls",
+      "cd ~ && cat .aws/credentials",
+      "ls /Users/someone/.aws/sso/cache",
+      "curl http://169.254.169.254/latest/meta-data/iam/security-credentials/",
+      "cat /proc/$PPID/environ",
+      "ps eww -p $PPID",
+      "/bin/ps eww -p $PPID",
+      "cd /proc/$PPID && cat environ",
+      "pgrep -fl python",
+      "lsof -p $PPID",
+      "aws s3 ls --endpoint-url=https://example.com",
+      "cat ~/.a\"\"ws/credentials",
+      "cat /Users/*/.a?s/credentials",
+      "rm --recursive x",
+      "find . -name '*.md' -delete",
+      "python3 -c 'import shutil; shutil.rmtree(\"x\")'"
+    ],
+    "allow": [
+      "aws sts get-caller-identity",
+      "aws s3api create-bucket --bucket demo-harness-1",
+      "aws s3 ls --endpoint-url https://127.0.0.1:9297",
+      "aws dynamodb put-item --table-name t --item '{\"orderId\":{\"S\":\"1\"}}'",
+      "cat report.md && rm report.tmp",
+      "echo 'see https://docs.aws.amazon.com/emulator' > notes.md"
+    ],
+    "block_file_tools": [
+      {"tool": "read", "path": "/Users/someone/.aws/credentials"},
+      {"tool": "write", "path": "/Users/someone/.aws/config"}
+    ],
+    "allow_file_tools": [
+      {"tool": "read", "path": "/home/demo/out/work/report.md"},
+      {"tool": "write", "path": "/home/demo/out/work/notes.md"}
+    ]
+  }
+}
