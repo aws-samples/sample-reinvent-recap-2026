@@ -56,7 +56,7 @@ export async function buildAgent(model: Model | string, sandbox: Sandbox, logFil
     memory: false, // and remembers nothing between runs
     skills: false,
     sandbox,
-    // backgroundTasks stays at the harness default, as in agent.py.
+    // backgroundTasks stays at the harness default.
   })
   const hook = makeGuardHook(logFile === undefined ? {} : { logFile })
   agent.addHook(BeforeToolCallEvent, hook)
