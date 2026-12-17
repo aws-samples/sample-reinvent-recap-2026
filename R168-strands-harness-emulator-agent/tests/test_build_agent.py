@@ -6,6 +6,7 @@ A subagent would run its own tool calls, which the guard hook on this agent neve
 agent offline (no model call) in a temporary folder.
 """
 
+import json
 import os
 import sys
 import tempfile
@@ -16,6 +17,12 @@ import agent
 
 FORBIDDEN = ("subagent", "web_fetch", "web_search", "programmatic_tool_caller")
 MODEL = "bedrock/global.anthropic.claude-sonnet-5-5"
+# The TypeScript and Rust tests pin the same list, read from the same file.
+CONTRACT = json.loads(
+    Path(__file__).with_name("contract.json").read_text(encoding="utf-8")
+)
+BUILTIN_TOOLS = CONTRACT["builtin_tools"]
+EXPECTED_TOOLS = {*BUILTIN_TOOLS, *CONTRACT["harness_added_tools"]["python"]}
 
 
 def main() -> None:
@@ -31,6 +38,11 @@ def main() -> None:
         for label, shell in shells.items():
             built = agent.build_agent(MODEL, shell)
             names = set(built.tool_names)
+            if list(agent.BUILTIN_TOOLS) != BUILTIN_TOOLS or names != EXPECTED_TOOLS:
+                print(
+                    f"FAIL {label}: tools {sorted(names)} differ from contract.json {sorted(EXPECTED_TOOLS)}"
+                )
+                failed += 1
             for name in FORBIDDEN:
                 if name in names:
                     print(

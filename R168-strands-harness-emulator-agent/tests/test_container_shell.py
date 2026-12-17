@@ -7,6 +7,8 @@ temporary folders.
 """
 
 import asyncio
+import fnmatch
+import json
 import os
 import stat
 import sys
@@ -15,6 +17,17 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import agent
+
+CONTRACT = json.loads(
+    Path(__file__).with_name("contract.json").read_text(encoding="utf-8")
+)
+
+
+def fill(template: str, values: dict[str, str]) -> str:
+    """Replace each ``{key}`` in ``template``, the way every port fills the contract."""
+    for key, value in values.items():
+        template = template.replace("{" + key + "}", value)
+    return template
 
 
 def fence(shell: agent.ContainerShell, path: str) -> str:
@@ -37,6 +50,26 @@ def main() -> None:
         work = Path(tmp).resolve()
         args = agent.docker_run_args(
             "r168-shell-test", work, "container:aws-emulator-9399"
+        )
+        run_values = {
+            "name": "r168-shell-test",
+            "uid": str(os.getuid()),
+            "gid": str(os.getgid()),
+            "network": "container:aws-emulator-9399",
+            "work": str(work),
+            "image": agent.SHELL_IMAGE,
+        }
+        expected_args = [fill(a, run_values) for a in CONTRACT["container_args"]]
+        check("docker run args equal contract.json", args == expected_args, args)
+        check(
+            "image default and timeout cap equal contract.json",
+            agent.DEFAULT_SHELL_IMAGE == CONTRACT["shell_image_default"]
+            and agent.MAX_SHELL_SECONDS == CONTRACT["max_shell_seconds"]
+            and agent.CONTAINER_PREFIX == CONTRACT["container_prefix"],
+        )
+        check(
+            "kept host variables equal contract.json",
+            list(agent.CONTAINER_KEEP_HOST_VARS) == CONTRACT["keep_host_vars"],
         )
         joined = " ".join(args)
         mounts = [args[i + 1] for i, a in enumerate(args) if a == "-v"]
@@ -67,6 +100,25 @@ def main() -> None:
         os.environ["R168_PARENT_MARKER"] = "visible-in-parent"
         shell = agent.ContainerShell(9399, work, "r168-shell-test")
         env = shell.shell_env({"FROM_MODEL": "1"})
+        env_values = {
+            "port": "9399",
+            "files": str(work / ".emulator"),
+            "work": str(work),
+        }
+        kept = {
+            k: v
+            for k, v in os.environ.items()
+            if any(fnmatch.fnmatchcase(k, p) for p in CONTRACT["keep_host_vars"])
+        }
+        expected_env = {
+            **kept,
+            **{k: fill(v, env_values) for k, v in CONTRACT["container_env"].items()},
+        }
+        check(
+            "command environment equals contract.json (plus kept host variables)",
+            shell.shell_env() == expected_env,
+            sorted(set(shell.shell_env().items()) ^ set(expected_env.items())),
+        )
         check("parent AWS_PROFILE not passed", "AWS_PROFILE" not in env, sorted(env))
         check("parent marker not passed", "R168_PARENT_MARKER" not in env, sorted(env))
         check(
