@@ -2,7 +2,7 @@
 
 This is sample code, for non-production usage. You should work with your security and legal teams to meet your organizational security, regulatory and compliance requirements before deployment.
 
-<a href="video/r106-ebs-trim.mp4"><img src="video/r106-ebs-trim-poster.jpg" alt="Play the R106 video: Amazon EBS TRIM: deleted data stays out of the next snapshot (63 s, no sound)" width="480"></a>
+<p align="center"><a href="video/r106-ebs-trim.mp4"><img src="video/r106-ebs-trim-poster.jpg" alt="Play the R106 video: Amazon EBS TRIM: deleted data stays out of the next snapshot (63 s, no sound)" width="480"></a></p>
 
 **Video:** [r106-ebs-trim.mp4](video/r106-ebs-trim.mp4), 63 seconds, no sound. GitHub offers it as a download; open it in any video player. Scenes and sources: [video/README.md](video/README.md).
 
