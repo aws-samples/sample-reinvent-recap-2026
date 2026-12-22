@@ -2,7 +2,7 @@
 
 **Status: Verified in AWS (us-west-2), 8 December 2026.** `./verify.sh` passed: `./run_gate.sh good` exited 0 with `Passed`, and `./run_gate.sh bad` exited 1 with 10 regressed cases named. Everything was then deleted with `./teardown.sh`, which printed a GONE line for each resource.
 
-<a href="video/r075-omni-agent-experiments.mp4"><img src="video/r075-omni-agent-experiments-poster.jpg" alt="Play the R075 video: CloudWatch Omni agent experiments: a pass/fail gate for your agent in CI (67 s, no sound)" width="480"></a>
+<p align="center"><a href="video/r075-omni-agent-experiments.mp4"><img src="video/r075-omni-agent-experiments-poster.jpg" alt="Play the R075 video: CloudWatch Omni agent experiments: a pass/fail gate for your agent in CI (67 s, no sound)" width="480"></a></p>
 
 **Video:** [r075-omni-agent-experiments.mp4](video/r075-omni-agent-experiments.mp4), 67 seconds, no sound. GitHub offers it as a download; open it in any video player. Scenes and sources: [video/README.md](video/README.md).
 
