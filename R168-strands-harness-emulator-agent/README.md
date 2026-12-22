@@ -2,6 +2,10 @@
 
 This is sample code, for non-production usage. You should work with your security and legal teams to meet your organizational security, regulatory and compliance requirements before deployment.
 
+<a href="video/r168-strands-harness-emulator-agent.mp4"><img src="video/r168-strands-harness-emulator-agent-poster.jpg" alt="Play the R168 video: Strands harness: an assembled agent that builds AWS resources, on AWS Emulator (66 s, no sound)" width="480"></a>
+
+**Video:** [r168-strands-harness-emulator-agent.mp4](video/r168-strands-harness-emulator-agent.mp4), 66 seconds, no sound. GitHub offers it as a download; open it in any video player. Scenes and sources: [video/README.md](video/README.md).
+
 > **Quick start**
 >
 > * **Shows:** a Strands harness agent (`create_harness()`) builds an S3 bucket, a DynamoDB table and an SQS queue from a plain-English task, every command going to AWS Emulator inside a locked-down container, then `verify.sh` checks the result.
