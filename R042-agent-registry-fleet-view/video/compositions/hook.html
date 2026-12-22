@@ -1,0 +1,79 @@
+<template>
+  <style>
+    @font-face { font-family: "Ember Display"; src: url("assets/fonts/AmazonEmberDisplay_Lt.woff2") format("woff2"); font-weight: 300; }
+    @font-face { font-family: "Ember Display"; src: url("assets/fonts/AmazonEmberDisplay_Rg.woff2") format("woff2"); font-weight: 400; }
+    @font-face { font-family: "Ember Display"; src: url("assets/fonts/AmazonEmberDisplay_He.woff2") format("woff2"); font-weight: 800; }
+    @font-face { font-family: "Ember Mono"; src: url("assets/fonts/AmazonEmberMono_Rg.woff2") format("woff2"); font-weight: 400; }
+
+    #root { position: absolute; inset: 0; overflow: hidden; font-family: "Ember Display", sans-serif; color: #fff; }
+    .scene { position: absolute; inset: 0; }
+    .panel { position: absolute; left: 100px; top: 222px; width: 1720px; height: 720px; border-radius: 44px;
+      background: linear-gradient(135deg, rgba(255,255,255,0.075), rgba(255,255,255,0.02));
+      border: 2px solid rgba(255,255,255,0.10); }
+    .frame { position: absolute; left: 137px; top: 252px; width: 1036px; height: 660px; border-radius: 28px;
+      border: 3px solid #FF6200; background: #0A0B10; overflow: hidden; }
+    .col { position: absolute; left: 1230px; top: 252px; width: 540px; height: 660px; display: flex; flex-direction: column; justify-content: center; }
+    .stack { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; }
+    h1.hd { font-weight: 800; font-size: 64px; line-height: 1.08; letter-spacing: -0.015em; margin: 0; }
+    p.sub { font-weight: 400; font-size: 31px; line-height: 1.32; color: rgba(255,255,255,0.80); margin: 26px 0 0; }
+    .mono { font-family: "Ember Mono", monospace; text-transform: uppercase; letter-spacing: 0.06em; }
+    .tag { display: inline-block; align-self: flex-start; margin-top: 30px; padding: 10px 18px; border: 2px solid #FF6200; border-radius: 10px;
+      font-family: "Ember Mono", monospace; font-size: 28px; letter-spacing: 0.06em; text-transform: uppercase; color: #FF6200; }
+    .tag.g { border-color: #80DF67; color: #80DF67; }
+    .cap { position: absolute; font-family: "Ember Mono", monospace; font-size: 28px; letter-spacing: 0.08em; text-transform: uppercase; color: rgba(255,255,255,0.62); white-space: nowrap; }
+    .row { position: absolute; left: 36px; width: 964px; height: 64px; border-radius: 12px; border: 2px solid rgba(255,255,255,0.22); }
+    .row .c { position: absolute; top: 0; line-height: 60px; font-family: "Ember Mono", monospace; font-size: 28px; letter-spacing: 0.08em; text-transform: uppercase; white-space: nowrap; }
+    .row .n { left: 24px; color: #fff; }
+    .row .t { left: 340px; color: rgba(255,255,255,0.62); }
+    .row .s { left: 500px; opacity: 0; }
+    .row .s.on { opacity: 1; }
+    .st-d { color: rgba(255,255,255,0.62); }
+    .st-p { color: #FF6200; }
+    .st-a { color: #80DF67; }
+    .st-x { color: rgba(255,255,255,0.5); text-decoration: line-through; }
+    .chip { position: absolute; height: 56px; padding: 0 20px; line-height: 52px; border-radius: 10px; border: 2px solid #80DF67; color: #80DF67;
+      font-family: "Ember Mono", monospace; font-size: 28px; letter-spacing: 0.08em; text-transform: uppercase; white-space: nowrap; }
+
+  </style>
+  <div id="root" data-composition-id="hook" data-width="1920" data-height="1080">
+    <div class="scene">
+      <div class="panel"></div>
+      <div id="hook-frame" class="frame">
+      <div id="hook-c1" class="cap" style="left:36px; top:46px">Agents built by many teams</div>
+      <div id="hook-c2" class="cap" style="left:36px; top:46px; opacity:0; color:#FF6200">One registry</div>
+      <div id="hook-k0" class="row" style="top:150px; width:620px"><span class="c n">billing-agent</span><span id="hook-q0" class="c" style="left:560px; color:#FF6200">?</span></div>
+      <div id="hook-k1" class="row" style="top:290px; width:620px"><span class="c n">support-agent</span><span id="hook-q1" class="c" style="left:560px; color:#FF6200">?</span></div>
+      <div id="hook-k2" class="row" style="top:430px; width:620px"><span class="c n">rogue-agent</span><span id="hook-q2" class="c" style="left:560px; color:#FF6200">?</span></div>
+      </div>
+      <div class="col">
+        <div id="hook-t1" class="stack">
+          <h1 id="hook-h1" class="hd" style="opacity:0">Teams keep building agents.</h1>
+          <h1 id="hook-h2" class="hd" style="opacity:0; margin-top:28px">Which ones are approved?</h1>
+        </div>
+        <div id="hook-t2" class="stack" style="opacity:0">
+          <h1 class="hd">One catalog for every agent.</h1>
+          <p class="sub">Builders find only approved ones.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo(".scene", { opacity: 0 }, { opacity: 1, duration: 0.4, ease: "power2.out" }, 0);
+    tl.to(".scene", { opacity: 0, duration: 0.4, ease: "power2.in" }, 9.0);
+    tl.fromTo("#hook-frame", { x: -30 }, { x: 0, duration: 0.7, ease: "power3.out" }, 0.1);
+    tl.set("#hook-k0", { x: 120, y: -60, rotation: -4 }, 0);
+    tl.set("#hook-k1", { x: 280, y: -30, rotation: 3 }, 0);
+    tl.set("#hook-k2", { x: 60, y: 10, rotation: -2 }, 0);
+    tl.fromTo("#hook-k0, #hook-k1, #hook-k2", { opacity: 0 }, { opacity: 1, duration: 0.5, stagger: 0.2 }, 0.4);
+    tl.fromTo("#hook-h1", { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: 0.6, ease: "power3.out" }, 0.5);
+    tl.fromTo("#hook-h2", { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: 0.6, ease: "power3.out" }, 1.9);
+    tl.to("#hook-t1", { opacity: 0, duration: 0.4 }, 4.2);
+    tl.to("#hook-c1", { opacity: 0, duration: 0.3 }, 4.4);
+    tl.to("#hook-k0, #hook-k1, #hook-k2", { x: 0, y: 0, rotation: 0, duration: 0.8, ease: "power3.inOut" }, 4.5);
+    tl.to("#hook-q0, #hook-q1, #hook-q2", { opacity: 0, duration: 0.4 }, 4.5);
+    tl.fromTo("#hook-c2", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 4.9);
+    tl.fromTo("#hook-t2", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" }, 4.7);
+    window.__timelines["hook"] = tl;
+  </script>
+</template>

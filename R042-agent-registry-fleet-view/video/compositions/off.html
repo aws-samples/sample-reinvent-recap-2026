@@ -1,0 +1,85 @@
+<template>
+  <style>
+    @font-face { font-family: "Ember Display"; src: url("assets/fonts/AmazonEmberDisplay_Lt.woff2") format("woff2"); font-weight: 300; }
+    @font-face { font-family: "Ember Display"; src: url("assets/fonts/AmazonEmberDisplay_Rg.woff2") format("woff2"); font-weight: 400; }
+    @font-face { font-family: "Ember Display"; src: url("assets/fonts/AmazonEmberDisplay_He.woff2") format("woff2"); font-weight: 800; }
+    @font-face { font-family: "Ember Mono"; src: url("assets/fonts/AmazonEmberMono_Rg.woff2") format("woff2"); font-weight: 400; }
+
+    #root { position: absolute; inset: 0; overflow: hidden; font-family: "Ember Display", sans-serif; color: #fff; }
+    .scene { position: absolute; inset: 0; }
+    .panel { position: absolute; left: 100px; top: 222px; width: 1720px; height: 720px; border-radius: 44px;
+      background: linear-gradient(135deg, rgba(255,255,255,0.075), rgba(255,255,255,0.02));
+      border: 2px solid rgba(255,255,255,0.10); }
+    .frame { position: absolute; left: 137px; top: 252px; width: 1036px; height: 660px; border-radius: 28px;
+      border: 3px solid #FF6200; background: #0A0B10; overflow: hidden; }
+    .col { position: absolute; left: 1230px; top: 252px; width: 540px; height: 660px; display: flex; flex-direction: column; justify-content: center; }
+    .stack { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; }
+    h1.hd { font-weight: 800; font-size: 64px; line-height: 1.08; letter-spacing: -0.015em; margin: 0; }
+    p.sub { font-weight: 400; font-size: 31px; line-height: 1.32; color: rgba(255,255,255,0.80); margin: 26px 0 0; }
+    .mono { font-family: "Ember Mono", monospace; text-transform: uppercase; letter-spacing: 0.06em; }
+    .tag { display: inline-block; align-self: flex-start; margin-top: 30px; padding: 10px 18px; border: 2px solid #FF6200; border-radius: 10px;
+      font-family: "Ember Mono", monospace; font-size: 28px; letter-spacing: 0.06em; text-transform: uppercase; color: #FF6200; }
+    .tag.g { border-color: #80DF67; color: #80DF67; }
+    .cap { position: absolute; font-family: "Ember Mono", monospace; font-size: 28px; letter-spacing: 0.08em; text-transform: uppercase; color: rgba(255,255,255,0.62); white-space: nowrap; }
+    .row { position: absolute; left: 36px; width: 964px; height: 64px; border-radius: 12px; border: 2px solid rgba(255,255,255,0.22); }
+    .row .c { position: absolute; top: 0; line-height: 60px; font-family: "Ember Mono", monospace; font-size: 28px; letter-spacing: 0.08em; text-transform: uppercase; white-space: nowrap; }
+    .row .n { left: 24px; color: #fff; }
+    .row .t { left: 340px; color: rgba(255,255,255,0.62); }
+    .row .s { left: 500px; opacity: 0; }
+    .row .s.on { opacity: 1; }
+    .st-d { color: rgba(255,255,255,0.62); }
+    .st-p { color: #FF6200; }
+    .st-a { color: #80DF67; }
+    .st-x { color: rgba(255,255,255,0.5); text-decoration: line-through; }
+    .chip { position: absolute; height: 56px; padding: 0 20px; line-height: 52px; border-radius: 10px; border: 2px solid #80DF67; color: #80DF67;
+      font-family: "Ember Mono", monospace; font-size: 28px; letter-spacing: 0.08em; text-transform: uppercase; white-space: nowrap; }
+
+  </style>
+  <div id="root" data-composition-id="off" data-width="1920" data-height="1080">
+    <div class="scene">
+      <div class="panel"></div>
+      <div id="off-frame" class="frame">
+      <div class="cap" style="left:36px; top:34px">One status change</div>
+      <div class="cap" style="left:60px; top:78px; font-size:28px">Name</div>
+      <div class="cap" style="left:376px; top:78px; font-size:28px">Type</div>
+      <div class="cap" style="left:536px; top:78px; font-size:28px">Status</div>
+      <div id="off-r0" class="row" style="top:130px"><span class="c n">billing-agent</span><span class="c t">AGENT</span><span id="off-s0D" data-layout-allow-overlap class="c s st-d">DRAFT</span><span id="off-s0P" data-layout-allow-overlap class="c s st-p">PENDING_APPROVAL</span><span id="off-s0A" data-layout-allow-overlap class="c s st-a on">APPROVED</span><span id="off-s0X" data-layout-allow-overlap class="c s st-x">DEPRECATED</span></div>
+      <div id="off-r1" class="row" style="top:210px"><span class="c n">support-agent</span><span class="c t">AGENT</span><span id="off-s1D" data-layout-allow-overlap class="c s st-d">DRAFT</span><span id="off-s1P" data-layout-allow-overlap class="c s st-p">PENDING_APPROVAL</span><span id="off-s1A" data-layout-allow-overlap class="c s st-a on">APPROVED</span><span id="off-s1X" data-layout-allow-overlap class="c s st-x">DEPRECATED</span></div>
+      <div id="off-r2" class="row" style="top:290px"><span class="c n">rogue-agent</span><span class="c t">AGENT</span><span id="off-s2D" data-layout-allow-overlap class="c s st-d">DRAFT</span><span id="off-s2P" data-layout-allow-overlap class="c s st-p">PENDING_APPROVAL</span><span id="off-s2A" data-layout-allow-overlap class="c s st-a on">APPROVED</span><span id="off-s2X" data-layout-allow-overlap class="c s st-x">DEPRECATED</span></div>
+      <div id="off-cap0" class="cap" style="left:36px; top:410px; opacity:0">Found by builders</div>
+      <div id="off-n3" class="cap" style="left:700px; top:410px; color:#fff; opacity:0">3 agents</div>
+      <div id="off-n2" class="cap" style="left:700px; top:410px; color:#FF6200; opacity:0">2 agents</div>
+      <div id="off-k0" class="chip" style="left:36px; top:470px; opacity:0">billing-agent</div>
+      <div id="off-k1" class="chip" style="left:334px; top:470px; opacity:0">support-agent</div>
+      <div id="off-k2" class="chip" style="left:632px; top:470px; opacity:0">rogue-agent</div>
+      <div id="off-b1" class="cap" style="left:36px; top:570px; color:#FF6200; opacity:0">rogue-agent leaves discovery</div>
+      </div>
+      <div class="col">
+        <div class="stack">
+          <h1 id="off-h" class="hd" style="opacity:0">Take an agent offline in one call.</h1>
+          <p id="off-p" class="sub" style="opacity:0">Set a record to deprecated and it drops out of search. For agents on AgentCore Runtime, quarantine also blocks new invocations.</p>
+          <div id="off-tag" class="tag" style="opacity:0">Status: deprecated</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo(".scene", { opacity: 0 }, { opacity: 1, duration: 0.4, ease: "power2.out" }, 0);
+    tl.to(".scene", { opacity: 0, duration: 0.4, ease: "power2.in" }, 10.6);
+    tl.fromTo("#off-frame", { x: -30 }, { x: 0, duration: 0.7, ease: "power3.out" }, 0.1);
+    tl.fromTo("#off-h", { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: 0.6, ease: "power3.out" }, 0.5);
+    tl.fromTo("#off-p", { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: 0.6, ease: "power3.out" }, 1.0);
+    tl.fromTo("#off-tag", { opacity: 0 }, { opacity: 1, duration: 0.5 }, 1.6);
+    tl.fromTo("#off-r0, #off-r1, #off-r2", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.5, stagger: 0.12 }, 1.2);
+    tl.fromTo("#off-cap0, #off-k0, #off-k1, #off-k2", { opacity: 0 }, { opacity: 1, duration: 0.5, stagger: 0.1 }, 1.8);
+    tl.fromTo("#off-n3", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 1.8);
+    tl.to("#off-s2A", { opacity: 0, duration: 0.4 }, 4.0);
+    tl.to("#off-s2X", { opacity: 1, duration: 0.4 }, 4.0);
+    tl.to("#off-k2", { opacity: 0.18, duration: 0.5 }, 4.4);
+    tl.to("#off-n3", { opacity: 0, duration: 0.3 }, 4.4);
+    tl.fromTo("#off-n2", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 4.6);
+    tl.fromTo("#off-b1", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 5.6);
+    window.__timelines["off"] = tl;
+  </script>
+</template>

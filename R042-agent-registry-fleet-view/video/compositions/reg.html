@@ -1,0 +1,76 @@
+<template>
+  <style>
+    @font-face { font-family: "Ember Display"; src: url("assets/fonts/AmazonEmberDisplay_Lt.woff2") format("woff2"); font-weight: 300; }
+    @font-face { font-family: "Ember Display"; src: url("assets/fonts/AmazonEmberDisplay_Rg.woff2") format("woff2"); font-weight: 400; }
+    @font-face { font-family: "Ember Display"; src: url("assets/fonts/AmazonEmberDisplay_He.woff2") format("woff2"); font-weight: 800; }
+    @font-face { font-family: "Ember Mono"; src: url("assets/fonts/AmazonEmberMono_Rg.woff2") format("woff2"); font-weight: 400; }
+
+    #root { position: absolute; inset: 0; overflow: hidden; font-family: "Ember Display", sans-serif; color: #fff; }
+    .scene { position: absolute; inset: 0; }
+    .panel { position: absolute; left: 100px; top: 222px; width: 1720px; height: 720px; border-radius: 44px;
+      background: linear-gradient(135deg, rgba(255,255,255,0.075), rgba(255,255,255,0.02));
+      border: 2px solid rgba(255,255,255,0.10); }
+    .frame { position: absolute; left: 137px; top: 252px; width: 1036px; height: 660px; border-radius: 28px;
+      border: 3px solid #FF6200; background: #0A0B10; overflow: hidden; }
+    .col { position: absolute; left: 1230px; top: 252px; width: 540px; height: 660px; display: flex; flex-direction: column; justify-content: center; }
+    .stack { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; }
+    h1.hd { font-weight: 800; font-size: 64px; line-height: 1.08; letter-spacing: -0.015em; margin: 0; }
+    p.sub { font-weight: 400; font-size: 31px; line-height: 1.32; color: rgba(255,255,255,0.80); margin: 26px 0 0; }
+    .mono { font-family: "Ember Mono", monospace; text-transform: uppercase; letter-spacing: 0.06em; }
+    .tag { display: inline-block; align-self: flex-start; margin-top: 30px; padding: 10px 18px; border: 2px solid #FF6200; border-radius: 10px;
+      font-family: "Ember Mono", monospace; font-size: 28px; letter-spacing: 0.06em; text-transform: uppercase; color: #FF6200; }
+    .tag.g { border-color: #80DF67; color: #80DF67; }
+    .cap { position: absolute; font-family: "Ember Mono", monospace; font-size: 28px; letter-spacing: 0.08em; text-transform: uppercase; color: rgba(255,255,255,0.62); white-space: nowrap; }
+    .row { position: absolute; left: 36px; width: 964px; height: 64px; border-radius: 12px; border: 2px solid rgba(255,255,255,0.22); }
+    .row .c { position: absolute; top: 0; line-height: 60px; font-family: "Ember Mono", monospace; font-size: 28px; letter-spacing: 0.08em; text-transform: uppercase; white-space: nowrap; }
+    .row .n { left: 24px; color: #fff; }
+    .row .t { left: 340px; color: rgba(255,255,255,0.62); }
+    .row .s { left: 500px; opacity: 0; }
+    .row .s.on { opacity: 1; }
+    .st-d { color: rgba(255,255,255,0.62); }
+    .st-p { color: #FF6200; }
+    .st-a { color: #80DF67; }
+    .st-x { color: rgba(255,255,255,0.5); text-decoration: line-through; }
+    .chip { position: absolute; height: 56px; padding: 0 20px; line-height: 52px; border-radius: 10px; border: 2px solid #80DF67; color: #80DF67;
+      font-family: "Ember Mono", monospace; font-size: 28px; letter-spacing: 0.08em; text-transform: uppercase; white-space: nowrap; }
+
+  </style>
+  <div id="root" data-composition-id="reg" data-width="1920" data-height="1080">
+    <div class="scene">
+      <div class="panel"></div>
+      <div id="reg-frame" class="frame">
+      <div class="cap" style="left:36px; top:34px">Fleet view</div>
+      <div class="cap" style="left:60px; top:78px; font-size:28px">Name</div>
+      <div class="cap" style="left:376px; top:78px; font-size:28px">Type</div>
+      <div class="cap" style="left:536px; top:78px; font-size:28px">Status</div>
+      <div id="reg-r0" class="row" style="top:130px"><span class="c n">billing-agent</span><span class="c t">AGENT</span><span id="reg-s0D" data-layout-allow-overlap class="c s st-d on">DRAFT</span><span id="reg-s0P" data-layout-allow-overlap class="c s st-p">PENDING_APPROVAL</span><span id="reg-s0A" data-layout-allow-overlap class="c s st-a">APPROVED</span><span id="reg-s0X" data-layout-allow-overlap class="c s st-x">DEPRECATED</span></div>
+      <div id="reg-r1" class="row" style="top:210px"><span class="c n">support-agent</span><span class="c t">AGENT</span><span id="reg-s1D" data-layout-allow-overlap class="c s st-d on">DRAFT</span><span id="reg-s1P" data-layout-allow-overlap class="c s st-p">PENDING_APPROVAL</span><span id="reg-s1A" data-layout-allow-overlap class="c s st-a">APPROVED</span><span id="reg-s1X" data-layout-allow-overlap class="c s st-x">DEPRECATED</span></div>
+      <div id="reg-r2" class="row" style="top:290px"><span class="c n">rogue-agent</span><span class="c t">AGENT</span><span id="reg-s2D" data-layout-allow-overlap class="c s st-d on">DRAFT</span><span id="reg-s2P" data-layout-allow-overlap class="c s st-p">PENDING_APPROVAL</span><span id="reg-s2A" data-layout-allow-overlap class="c s st-a">APPROVED</span><span id="reg-s2X" data-layout-allow-overlap class="c s st-x">DEPRECATED</span></div>
+      <div id="reg-b0" class="cap" style="left:36px; top:430px; color:#fff; opacity:0">3 agents registered</div>
+      <div id="reg-b1" class="cap" style="left:36px; top:490px; color:#FF6200; opacity:0">All start as drafts</div>
+      </div>
+      <div class="col">
+        <div class="stack">
+          <h1 id="reg-h" class="hd" style="opacity:0">Each agent becomes one record.</h1>
+          <p id="reg-p" class="sub" style="opacity:0">Billing, support and a third agent are registered. One list shows each name, type and approval status.</p>
+          <div id="reg-tag" class="tag" style="opacity:0">3 agent records</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo(".scene", { opacity: 0 }, { opacity: 1, duration: 0.4, ease: "power2.out" }, 0);
+    tl.to(".scene", { opacity: 0, duration: 0.4, ease: "power2.in" }, 10.6);
+    tl.fromTo("#reg-frame", { x: -30 }, { x: 0, duration: 0.7, ease: "power3.out" }, 0.1);
+    tl.fromTo("#reg-h", { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: 0.6, ease: "power3.out" }, 0.5);
+    tl.fromTo("#reg-p", { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: 0.6, ease: "power3.out" }, 1.0);
+    tl.fromTo("#reg-tag", { opacity: 0 }, { opacity: 1, duration: 0.5 }, 1.6);
+    tl.fromTo("#reg-r0", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 1.4);
+    tl.fromTo("#reg-r1", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 1.9);
+    tl.fromTo("#reg-r2", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 2.4);
+    tl.fromTo("#reg-b0", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 3.4);
+    tl.fromTo("#reg-b1", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 3.9);
+    window.__timelines["reg"] = tl;
+  </script>
+</template>
