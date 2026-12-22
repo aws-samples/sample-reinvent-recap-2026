@@ -1,0 +1,84 @@
+<template>
+  <style>
+    @font-face { font-family: "Ember Display"; src: url("assets/fonts/AmazonEmberDisplay_Lt.woff2") format("woff2"); font-weight: 300; }
+    @font-face { font-family: "Ember Display"; src: url("assets/fonts/AmazonEmberDisplay_Rg.woff2") format("woff2"); font-weight: 400; }
+    @font-face { font-family: "Ember Display"; src: url("assets/fonts/AmazonEmberDisplay_He.woff2") format("woff2"); font-weight: 800; }
+    @font-face { font-family: "Ember Mono"; src: url("assets/fonts/AmazonEmberMono_Rg.woff2") format("woff2"); font-weight: 400; }
+
+    #root { position: absolute; inset: 0; overflow: hidden; font-family: "Ember Display", sans-serif; color: #fff; }
+    .scene { position: absolute; inset: 0; }
+    .panel { position: absolute; left: 100px; top: 222px; width: 1720px; height: 720px; border-radius: 44px;
+      background: linear-gradient(135deg, rgba(255,255,255,0.075), rgba(255,255,255,0.02));
+      border: 2px solid rgba(255,255,255,0.10); }
+    .frame { position: absolute; left: 137px; top: 252px; width: 1036px; height: 660px; border-radius: 28px;
+      border: 3px solid #FF6200; background: #0A0B10; overflow: hidden; }
+    .col { position: absolute; left: 1230px; top: 252px; width: 540px; height: 660px; display: flex; flex-direction: column; justify-content: center; }
+    .stack { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; }
+    h1.hd { font-weight: 800; font-size: 64px; line-height: 1.08; letter-spacing: -0.015em; margin: 0; }
+    p.sub { font-weight: 400; font-size: 31px; line-height: 1.32; color: rgba(255,255,255,0.80); margin: 26px 0 0; }
+    .tag { display: inline-block; align-self: flex-start; margin-top: 30px; padding: 10px 18px; border: 2px solid #FF6200; border-radius: 10px;
+      font-family: "Ember Mono", monospace; font-size: 28px; letter-spacing: 0.06em; text-transform: uppercase; color: #FF6200; }
+    .tag.g { border-color: #80DF67; color: #80DF67; }
+    .cap { position: absolute; font-family: "Ember Mono", monospace; font-size: 28px; letter-spacing: 0.08em; text-transform: uppercase; color: rgba(255,255,255,0.62); white-space: nowrap; }
+    .cell { position: absolute; width: 110px; height: 130px; border-radius: 14px; border: 3px dashed rgba(255,255,255,0.28); }
+    .cell i { position: absolute; inset: -3px; border-radius: 14px; background: #FCFCFD; opacity: 0; }
+    .cell.org i { background: #FF6200; }
+    .row { position: absolute; left: 36px; width: 958px; height: 104px; border-radius: 14px; border: 3px dashed rgba(255,255,255,0.28); }
+    .row i { position: absolute; inset: -3px; border-radius: 14px; border: 3px solid #FCFCFD; background: rgba(255,255,255,0.06); opacity: 0; }
+    .row .rt { position: absolute; left: 28px; top: 34px; font-family: "Ember Mono", monospace; font-size: 28px; line-height: 36px; letter-spacing: 0.06em; text-transform: uppercase; color: #fff; white-space: nowrap; }
+    .chip { position: absolute; right: 24px; top: 26px; padding: 6px 14px; border-radius: 8px; border: 2px solid #FF6200; color: #FF6200;
+      font-family: "Ember Mono", monospace; font-size: 28px; line-height: 36px; letter-spacing: 0.06em; text-transform: uppercase; white-space: nowrap; }
+    .chip.g { border-color: #80DF67; color: #80DF67; }
+
+    #fix-frame .row { height: 92px; }
+    #fix-frame .row .rt { top: 25px; }
+    #fix-frame .chip { top: 18px; }
+    .loop { position: absolute; top: 486px; width: 300px; height: 136px; border-radius: 14px; border: 3px dashed rgba(255,255,255,0.28); }
+    .loop i { position: absolute; inset: -3px; border-radius: 14px; border: 3px solid #FF6200; background: rgba(255,98,0,0.10); opacity: 0; }
+    .loop.g i { border-color: #80DF67; background: rgba(128,223,103,0.10); }
+    .loop b { position: absolute; left: 22px; top: 20px; font-family: "Ember Mono", monospace; font-weight: 400; font-size: 28px; letter-spacing: 0.06em; text-transform: uppercase; color: rgba(255,255,255,0.75); white-space: nowrap; opacity: 0; }
+    .loop span { position: absolute; left: 22px; top: 66px; font-weight: 800; font-size: 44px; line-height: 50px; white-space: nowrap; opacity: 0; }
+    
+  </style>
+  <div id="root" data-composition-id="fix" data-width="1920" data-height="1080">
+    <div class="scene">
+      <div class="panel"></div>
+      <div id="fix-frame" class="frame">
+      <div class="cap" style="left:36px; top:40px">Tasks · ranked by priority</div>
+      <div class="cap" style="right:36px; top:40px">Illustration</div>
+      <div id="fix-r0" class="row" style="top:88px"><i></i><div id="fix-t0" class="rt">Task · NET-1 · security group</div><div id="fix-c0" class="chip g" style="opacity:0">Closed</div></div>
+      <div id="fix-r1" class="row" style="top:196px"><i></i><div id="fix-t1" class="rt">Task · LOG-1 · S3 bucket</div><div id="fix-c1" class="chip" style="opacity:0">Open</div></div>
+      <div id="fix-r2" class="row" style="top:304px"><i></i><div id="fix-t2" class="rt">Task · ENC-1 · SNS topic</div><div id="fix-c2" class="chip" style="opacity:0">Open</div></div>
+      <div id="fix-cmd" class="cap" style="left:36px; top:424px; color:#fff; opacity:0">CDK fix: HTTPS from the VPC only</div>
+      <div id="fix-l0" class="loop" style="left:36px"><i></i><b id="fix-lb0">Assessment 1</b><span id="fix-ln0">3 open</span></div>
+      <div id="fix-l1" class="loop g" style="left:365px"><i></i><b id="fix-lb1">Assessment 2</b><span id="fix-ln1">2 open</span></div>
+      <div id="fix-l2" class="loop g" style="left:694px"><i></i><b id="fix-lb2">Assessment 3</b><span id="fix-ln2">2 open</span></div>
+      </div>
+      <div class="col">
+        <div class="stack">
+          <h1 id="fix-h" class="hd" style="opacity:0">Every gap becomes a task.</h1>
+          <p id="fix-p" class="sub" style="opacity:0">Each task names the resource and how to fix it. Fix it in code, and the next assessment closes the task.</p>
+          <div id="fix-tag" class="tag" style="opacity:0">Daily by default</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo(".scene", { opacity: 0 }, { opacity: 1, duration: 0.4, ease: "power2.out" }, 0);
+    tl.to(".scene", { opacity: 0, duration: 0.4, ease: "power2.in" }, 10.6);
+    tl.fromTo("#fix-frame", { x: -30 }, { x: 0, duration: 0.7, ease: "power3.out" }, 0.1);
+    tl.fromTo("#fix-h", { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: 0.6, ease: "power3.out" }, 0.5);
+    tl.fromTo("#fix-p", { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: 0.6, ease: "power3.out" }, 1.0);
+    tl.fromTo("#fix-tag", { opacity: 0 }, { opacity: 1, duration: 0.5 }, 1.6);
+    tl.fromTo("#fix-r0 i, #fix-r1 i, #fix-r2 i", { opacity: 0 }, { opacity: 1, duration: 0.4, stagger: 0.3 }, 1.0);
+    tl.fromTo("#fix-c1, #fix-c2", { opacity: 0 }, { opacity: 1, duration: 0.35, stagger: 0.2 }, 2.0);
+    tl.fromTo("#fix-l0 i, #fix-lb0, #fix-ln0", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 2.4);
+    tl.fromTo("#fix-cmd", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.4 }, 3.2);
+    tl.fromTo("#fix-l1 i, #fix-lb1, #fix-ln1", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 4.2);
+    tl.fromTo("#fix-c0", { opacity: 0, scale: 0.9 }, { opacity: 1, scale: 1, duration: 0.4 }, 4.4);
+    tl.to("#fix-r0", { opacity: 0.55, duration: 0.5 }, 4.8);
+    tl.fromTo("#fix-l2 i, #fix-lb2, #fix-ln2", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 5.6);
+    window.__timelines["fix"] = tl;
+  </script>
+</template>

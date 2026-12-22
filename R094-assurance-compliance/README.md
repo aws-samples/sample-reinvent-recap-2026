@@ -6,6 +6,10 @@
 
 **Status: Built, live run blocked: AWS credentials for the build account were not available (the sign-in had expired) on 8 December 2026, so nothing was created in AWS.** The offline checks pass: ruff, `mypy --strict`, 53 pytest tests (the AWS Assurance calls are checked against the botocore 1.44.20 model with a stubbed client), `bash -n`, and `cdk synth` for both the gap and the fixed stack. The AWS Emulator isn't used.
 
+<a href="video/r094-assurance-compliance.mp4"><img src="video/r094-assurance-compliance-poster.jpg" alt="Play the R094 video: AWS Assurance: from sample resources with gaps to ranked findings (65 s, no sound)" width="480"></a>
+
+**Video:** [r094-assurance-compliance.mp4](video/r094-assurance-compliance.mp4), 65 seconds, no sound. GitHub offers it as a download; open it in any video player. Scenes and sources: [video/README.md](video/README.md).
+
 > **Quick start**
 >
 > * **Shows:** AWS Assurance assessing three sample resources against a three-control custom framework, ranking the findings, and closing one finding after a CDK fix.
