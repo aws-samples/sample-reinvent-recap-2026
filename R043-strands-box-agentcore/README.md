@@ -2,7 +2,7 @@
 
 This is sample code, for non-production usage. You should work with your security and legal teams to meet your organizational security, regulatory and compliance requirements before deployment.
 
-<a href="video/r043-strands-box-agentcore.mp4"><img src="video/r043-strands-box-agentcore-poster.jpg" alt="Play the R043 video: Amazon Bedrock AgentCore: Strands Box support (66 s, no sound)" width="480"></a>
+<p align="center"><a href="video/r043-strands-box-agentcore.mp4"><img src="video/r043-strands-box-agentcore-poster.jpg" alt="Play the R043 video: Amazon Bedrock AgentCore: Strands Box support (66 s, no sound)" width="480"></a></p>
 
 **Video:** [r043-strands-box-agentcore.mp4](video/r043-strands-box-agentcore.mp4), 66 seconds, no sound. GitHub offers it as a download; open it in any video player. Scenes and sources: [video/README.md](video/README.md).
 
