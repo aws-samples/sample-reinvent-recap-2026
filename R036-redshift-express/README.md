@@ -126,7 +126,7 @@ The classic workgroup lives for one query, so the demo keeps Redshift defaults: 
 
 ## How it is built
 
-* `cdk/` is a CDK v2 app in Python (the brief suggested TypeScript; Python keeps the demo on one toolchain, `uv`, and the same `mypy --strict` gate). Two stacks:
+* `cdk/` is a CDK v2 app in Python, so the demo stays on one toolchain (`uv`) and the same `mypy --strict` gate. Two stacks:
   * `r036-data`: an S3 bucket with block public access on, SSE-S3, a bucket policy that requires TLS 1.2 or later, bucket-owner-enforced ownership and server access logging (prefix `data-bucket/`) to a second bucket with the same settings (its logs expire after 7 days), which accepts log writes from `logging.s3.amazonaws.com` for that one source bucket only; Glue database `r036_express_db` and table `contracts` (Parquet SerDe, location `s3://<bucket>/contracts/`). No custom resources, so no Lambda and no IAM role.
   * `r036-baseline` (only with the classic path): `AWS::RedshiftServerless::Namespace` with `ManageAdminPassword: true` (Redshift creates and owns the admin secret) and `AWS::RedshiftServerless::Workgroup` with base capacity 4, `PubliclyAccessible: false`, the default VPC's default subnets and its default security group. No security group or ingress rule is created.
 * `setup.sh` generates the Parquet file with pyarrow (`src/make_parquet.py`, seeded, so every machine gets the same totals), deploys `r036-data`, uploads the file and calls `GetExpressConfiguration` once.

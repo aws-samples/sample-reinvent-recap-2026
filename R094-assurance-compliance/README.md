@@ -112,7 +112,6 @@ Action names are from [Actions defined by AWS Assurance](https://docs.aws.amazon
 * The security group's gap rule is SSH only, from `10.0.0.0/8`, not `0.0.0.0/0`: this repo does not create internet-open or all-ports rules, and the group is attached to nothing. The `NET-1` requirement checks for an SSH rule from any source, so it still applies.
 * The SNS topic denies publishes that do not use TLS (`enforce_ssl`). That is encryption in transit; `ENC-1` checks encryption at rest with a KMS key, so that gap is unchanged.
 * `cdk list` lists the stacks the app defines, deployed or not, so it is never empty. The teardown proves the stack is gone with `describe-stacks` instead.
-* The brief suggested a TypeScript CDK app and `scripts/assurance.ts`. This demo uses Python for both (CDK v2 Python and boto3), like the other demos in this repo, with the same one-command setup, run and teardown.
 
 UNVERIFIED (not seen live, because nothing ran in AWS):
 

@@ -58,8 +58,6 @@ gcc <version> / <version>; AMI ami-... / ami-...
 
 `bench/stream.c` implements the four STREAM kernels from scratch. It is not the official STREAM program, so the numbers are for this side-by-side comparison, not for publishing as STREAM results. The arrays (2.4 GB) are far larger than either L3 cache, so the test measures DRAM bandwidth rather than cache. Both instances compile the same source with the same flags (`-O3`, no `-mcpu`).
 
-The build prompt asked for TypeScript CDK and `bench/compare.ts`. This demo uses boto3 calls and `compare.py` instead, the same pattern as R106, because there is no stack worth keeping and the rules for this repo set Python for the harness. `test/verify.sh` is `verify.sh` at the demo root, like the other demos.
-
 ## Infrastructure (created by `run.sh`, deleted by `teardown.sh`)
 
 Everything is tagged `demo=R061` and named with the prefix `r061-`. Reuse, teardown and the sweep match both the tag and the exact names for the configured `namePrefix`, so another prefix's run (or anything else tagged `demo=R061`) is not touched.
