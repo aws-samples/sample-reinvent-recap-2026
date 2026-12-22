@@ -7,7 +7,7 @@ This is sample code, for non-production usage. You should work with your securit
 
 <p align="center"><a href="video/r040-ergo-bedrock.mp4"><img src="video/r040-ergo-bedrock-poster.jpg" alt="Play the R040 video: Amazon Ergo on Amazon Bedrock: an open-weight model fixes a failing test (66 s, no sound)" width="480"></a></p>
 
-**Video:** [r040-ergo-bedrock.mp4](video/r040-ergo-bedrock.mp4), 66 seconds, no sound. GitHub offers it as a download; open it in any video player. Scenes and sources: [video/README.md](video/README.md).
+**Video:** [r040-ergo-bedrock.mp4](video/r040-ergo-bedrock.mp4), 66 seconds, no sound. GitHub offers it as a download; open it in any video player.
 
 > **Quick start**
 >
