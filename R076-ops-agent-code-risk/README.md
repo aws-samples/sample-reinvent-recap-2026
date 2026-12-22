@@ -6,7 +6,7 @@ This is sample code, for non-production usage. You should work with your securit
 
 <p align="center"><a href="video/r076-ops-agent-code-risk.mp4"><img src="video/r076-ops-agent-code-risk-poster.jpg" alt="Play the R076 video: AWS Ops Agent code change risk analysis: catch a risky IAM change in a pull request (67 s, no sound)" width="480"></a></p>
 
-**Video:** [r076-ops-agent-code-risk.mp4](video/r076-ops-agent-code-risk.mp4), 67 seconds, no sound. GitHub offers it as a download; open it in any video player. Scenes and sources: [video/README.md](video/README.md).
+**Video:** [r076-ops-agent-code-risk.mp4](video/r076-ops-agent-code-risk.mp4), 67 seconds, no sound. GitHub offers it as a download; open it in any video player.
 
 > **Quick start**
 >
