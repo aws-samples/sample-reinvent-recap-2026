@@ -1,0 +1,62 @@
+<template>
+  <style>
+    @font-face { font-family: "Ember Display"; src: url("assets/fonts/AmazonEmberDisplay_Lt.woff2") format("woff2"); font-weight: 300; }
+    @font-face { font-family: "Ember Display"; src: url("assets/fonts/AmazonEmberDisplay_Rg.woff2") format("woff2"); font-weight: 400; }
+    @font-face { font-family: "Ember Display"; src: url("assets/fonts/AmazonEmberDisplay_He.woff2") format("woff2"); font-weight: 800; }
+    @font-face { font-family: "Ember Mono"; src: url("assets/fonts/AmazonEmberMono_Rg.woff2") format("woff2"); font-weight: 400; }
+
+    #root { position: absolute; inset: 0; overflow: hidden; font-family: "Ember Display", sans-serif; color: #fff; }
+    .scene { position: absolute; inset: 0; }
+    .panel { position: absolute; left: 100px; top: 222px; width: 1720px; height: 720px; border-radius: 44px;
+      background: linear-gradient(135deg, rgba(255,255,255,0.075), rgba(255,255,255,0.02));
+      border: 2px solid rgba(255,255,255,0.10); }
+    .frame { position: absolute; left: 137px; top: 252px; width: 1036px; height: 660px; border-radius: 28px;
+      border: 3px solid #FF6200; background: #0A0B10; overflow: hidden; }
+    .col { position: absolute; left: 1230px; top: 252px; width: 540px; height: 660px; display: flex; flex-direction: column; justify-content: center; }
+    .stack { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; }
+    h1.hd { font-weight: 800; font-size: 64px; line-height: 1.08; letter-spacing: -0.015em; margin: 0; }
+    p.sub { font-weight: 400; font-size: 31px; line-height: 1.32; color: rgba(255,255,255,0.80); margin: 26px 0 0; }
+    .mono { font-family: "Ember Mono", monospace; text-transform: uppercase; letter-spacing: 0.06em; }
+    .tag { display: inline-block; align-self: flex-start; margin-top: 30px; padding: 10px 18px; border: 2px solid #FF6200; border-radius: 10px;
+      font-family: "Ember Mono", monospace; font-size: 28px; letter-spacing: 0.06em; text-transform: uppercase; color: #FF6200; }
+    .tag.g { border-color: #80DF67; color: #80DF67; }
+    .cap { position: absolute; font-family: "Ember Mono", monospace; font-size: 28px; letter-spacing: 0.08em; text-transform: uppercase; color: rgba(255,255,255,0.62); white-space: nowrap; }
+    .cell { position: absolute; width: 110px; height: 130px; border-radius: 14px; border: 3px dashed rgba(255,255,255,0.28); }
+    .cell i { position: absolute; inset: -3px; border-radius: 14px; background: #FCFCFD; opacity: 0; }
+    .cell.on i { opacity: 1; }
+    .cell.org i { background: #FF6200; }
+
+    #la-eyebrow { position: absolute; left: 160px; top: 282px; font-weight: 800; font-size: 30px; letter-spacing: 0.22em; text-transform: uppercase; color: #FF6200; }
+    #la-head { position: absolute; left: 160px; top: 340px; width: 1000px; font-weight: 800; font-size: 104px; line-height: 112px; letter-spacing: -0.02em; }
+    #la-repo { position: absolute; left: 160px; top: 600px; font-family: "Ember Mono", monospace; font-size: 34px; letter-spacing: 0.02em; color: rgba(255,255,255,0.92); }
+    #la-repo2 { position: absolute; left: 160px; top: 652px; font-family: "Ember Mono", monospace; font-size: 34px; letter-spacing: 0.02em; color: #FF6200; }
+    #la-logo { position: absolute; left: 160px; top: 740px; width: 150px; height: 94px; }
+    #la-qr { position: absolute; left: 1250px; top: 290px; width: 500px; height: 500px; padding: 40px; border-radius: 36px; background: #FCFCFD; box-sizing: border-box; }
+    #la-qr svg { width: 100%; height: 100%; display: block; }
+    #la-scan { position: absolute; left: 1250px; top: 818px; width: 500px; text-align: center; font-family: "Ember Mono", monospace; font-size: 28px; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(255,255,255,0.7); }
+    
+  </style>
+  <div id="root" data-composition-id="land" data-width="1920" data-height="1080">
+    <div class="scene">
+      <div id="la-eyebrow">Available now</div>
+      <div id="la-head">Try it in the<br>re:Cap samples</div>
+      <div id="la-repo">aws-samples/sample-reinvent-recap-2026</div>
+      <div id="la-repo2">R093-private-ca-service-affiliated</div>
+      <img id="la-logo" src="assets/aws-logo.svg" alt="AWS" />
+      <div id="la-qr"><svg viewBox="0 0 41 41" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges"><path fill="#06080A" d="M2 2h7v1h-7zM10 2h1v1h-1zM13 2h3v1h-3zM19 2h1v1h-1zM21 2h1v1h-1zM23 2h2v1h-2zM27 2h2v1h-2zM32 2h7v1h-7zM2 3h1v1h-1zM8 3h1v1h-1zM11 3h2v1h-2zM16 3h1v1h-1zM18 3h4v1h-4zM27 3h2v1h-2zM30 3h1v1h-1zM32 3h1v1h-1zM38 3h1v1h-1zM2 4h1v1h-1zM4 4h3v1h-3zM8 4h1v1h-1zM12 4h1v1h-1zM14 4h2v1h-2zM17 4h1v1h-1zM20 4h1v1h-1zM22 4h2v1h-2zM25 4h4v1h-4zM30 4h1v1h-1zM32 4h1v1h-1zM34 4h3v1h-3zM38 4h1v1h-1zM2 5h1v1h-1zM4 5h3v1h-3zM8 5h1v1h-1zM14 5h2v1h-2zM18 5h6v1h-6zM26 5h2v1h-2zM32 5h1v1h-1zM34 5h3v1h-3zM38 5h1v1h-1zM2 6h1v1h-1zM4 6h3v1h-3zM8 6h1v1h-1zM11 6h1v1h-1zM13 6h1v1h-1zM18 6h2v1h-2zM21 6h4v1h-4zM27 6h2v1h-2zM30 6h1v1h-1zM32 6h1v1h-1zM34 6h3v1h-3zM38 6h1v1h-1zM2 7h1v1h-1zM8 7h1v1h-1zM12 7h1v1h-1zM14 7h3v1h-3zM19 7h2v1h-2zM24 7h2v1h-2zM28 7h1v1h-1zM32 7h1v1h-1zM38 7h1v1h-1zM2 8h7v1h-7zM10 8h1v1h-1zM12 8h1v1h-1zM14 8h1v1h-1zM16 8h1v1h-1zM18 8h1v1h-1zM20 8h1v1h-1zM22 8h1v1h-1zM24 8h1v1h-1zM26 8h1v1h-1zM28 8h1v1h-1zM30 8h1v1h-1zM32 8h7v1h-7zM10 9h1v1h-1zM12 9h2v1h-2zM15 9h3v1h-3zM20 9h1v1h-1zM27 9h1v1h-1zM29 9h2v1h-2zM2 10h2v1h-2zM5 10h2v1h-2zM8 10h1v1h-1zM11 10h4v1h-4zM16 10h2v1h-2zM19 10h2v1h-2zM24 10h1v1h-1zM26 10h1v1h-1zM28 10h1v1h-1zM30 10h1v1h-1zM32 10h1v1h-1zM38 10h1v1h-1zM2 11h1v1h-1zM5 11h1v1h-1zM9 11h1v1h-1zM14 11h4v1h-4zM19 11h1v1h-1zM21 11h1v1h-1zM23 11h3v1h-3zM29 11h2v1h-2zM34 11h1v1h-1zM37 11h1v1h-1zM2 12h1v1h-1zM4 12h2v1h-2zM7 12h2v1h-2zM13 12h2v1h-2zM16 12h5v1h-5zM23 12h4v1h-4zM28 12h3v1h-3zM33 12h6v1h-6zM3 13h1v1h-1zM6 13h2v1h-2zM9 13h2v1h-2zM12 13h2v1h-2zM16 13h1v1h-1zM19 13h1v1h-1zM26 13h1v1h-1zM29 13h2v1h-2zM33 13h2v1h-2zM36 13h1v1h-1zM5 14h7v1h-7zM13 14h2v1h-2zM18 14h1v1h-1zM20 14h1v1h-1zM22 14h1v1h-1zM24 14h2v1h-2zM29 14h1v1h-1zM32 14h2v1h-2zM35 14h1v1h-1zM37 14h2v1h-2zM4 15h2v1h-2zM7 15h1v1h-1zM13 15h1v1h-1zM15 15h3v1h-3zM24 15h2v1h-2zM28 15h3v1h-3zM34 15h4v1h-4zM3 16h2v1h-2zM7 16h6v1h-6zM17 16h1v1h-1zM19 16h4v1h-4zM24 16h1v1h-1zM27 16h3v1h-3zM32 16h1v1h-1zM34 16h1v1h-1zM37 16h2v1h-2zM3 17h1v1h-1zM5 17h1v1h-1zM7 17h1v1h-1zM11 17h1v1h-1zM18 17h1v1h-1zM22 17h1v1h-1zM24 17h1v1h-1zM28 17h1v1h-1zM31 17h3v1h-3zM36 17h1v1h-1zM38 17h1v1h-1zM4 18h2v1h-2zM7 18h2v1h-2zM13 18h3v1h-3zM17 18h1v1h-1zM20 18h1v1h-1zM22 18h1v1h-1zM26 18h2v1h-2zM29 18h1v1h-1zM32 18h1v1h-1zM35 18h4v1h-4zM3 19h1v1h-1zM5 19h1v1h-1zM7 19h1v1h-1zM10 19h3v1h-3zM17 19h1v1h-1zM20 19h3v1h-3zM26 19h1v1h-1zM29 19h1v1h-1zM33 19h1v1h-1zM35 19h1v1h-1zM8 20h2v1h-2zM11 20h5v1h-5zM17 20h1v1h-1zM19 20h1v1h-1zM21 20h1v1h-1zM23 20h5v1h-5zM29 20h2v1h-2zM32 20h1v1h-1zM38 20h1v1h-1zM2 21h3v1h-3zM6 21h1v1h-1zM9 21h2v1h-2zM12 21h1v1h-1zM15 21h1v1h-1zM17 21h1v1h-1zM21 21h1v1h-1zM27 21h1v1h-1zM30 21h2v1h-2zM33 21h3v1h-3zM38 21h1v1h-1zM2 22h10v1h-10zM17 22h3v1h-3zM24 22h1v1h-1zM30 22h6v1h-6zM37 22h2v1h-2zM3 23h2v1h-2zM9 23h1v1h-1zM11 23h1v1h-1zM13 23h1v1h-1zM15 23h3v1h-3zM21 23h1v1h-1zM25 23h1v1h-1zM27 23h3v1h-3zM31 23h1v1h-1zM33 23h5v1h-5zM2 24h1v1h-1zM5 24h6v1h-6zM12 24h2v1h-2zM17 24h4v1h-4zM25 24h2v1h-2zM29 24h1v1h-1zM31 24h2v1h-2zM36 24h1v1h-1zM38 24h1v1h-1zM3 25h1v1h-1zM5 25h1v1h-1zM7 25h1v1h-1zM9 25h6v1h-6zM16 25h1v1h-1zM19 25h4v1h-4zM24 25h1v1h-1zM28 25h1v1h-1zM30 25h1v1h-1zM33 25h6v1h-6zM2 26h1v1h-1zM4 26h1v1h-1zM6 26h1v1h-1zM8 26h2v1h-2zM11 26h4v1h-4zM18 26h1v1h-1zM22 26h1v1h-1zM24 26h1v1h-1zM26 26h1v1h-1zM29 26h1v1h-1zM31 26h3v1h-3zM35 26h1v1h-1zM38 26h1v1h-1zM2 27h1v1h-1zM9 27h1v1h-1zM13 27h1v1h-1zM15 27h3v1h-3zM22 27h1v1h-1zM24 27h2v1h-2zM27 27h1v1h-1zM29 27h2v1h-2zM33 27h2v1h-2zM36 27h2v1h-2zM2 28h7v1h-7zM12 28h1v1h-1zM15 28h1v1h-1zM17 28h1v1h-1zM19 28h4v1h-4zM29 28h1v1h-1zM31 28h1v1h-1zM33 28h2v1h-2zM36 28h3v1h-3zM2 29h1v1h-1zM4 29h1v1h-1zM6 29h2v1h-2zM11 29h2v1h-2zM14 29h1v1h-1zM20 29h1v1h-1zM24 29h1v1h-1zM28 29h1v1h-1zM31 29h2v1h-2zM34 29h3v1h-3zM38 29h1v1h-1zM2 30h3v1h-3zM7 30h6v1h-6zM14 30h2v1h-2zM17 30h1v1h-1zM22 30h1v1h-1zM25 30h3v1h-3zM30 30h5v1h-5zM36 30h2v1h-2zM10 31h2v1h-2zM17 31h1v1h-1zM20 31h5v1h-5zM30 31h1v1h-1zM34 31h4v1h-4zM2 32h7v1h-7zM11 32h1v1h-1zM13 32h2v1h-2zM17 32h5v1h-5zM25 32h3v1h-3zM30 32h1v1h-1zM32 32h1v1h-1zM34 32h3v1h-3zM38 32h1v1h-1zM2 33h1v1h-1zM8 33h1v1h-1zM11 33h1v1h-1zM15 33h2v1h-2zM18 33h1v1h-1zM21 33h1v1h-1zM24 33h2v1h-2zM27 33h1v1h-1zM29 33h2v1h-2zM34 33h2v1h-2zM2 34h1v1h-1zM4 34h3v1h-3zM8 34h1v1h-1zM10 34h5v1h-5zM16 34h2v1h-2zM19 34h1v1h-1zM21 34h1v1h-1zM28 34h8v1h-8zM37 34h2v1h-2zM2 35h1v1h-1zM4 35h3v1h-3zM8 35h1v1h-1zM10 35h1v1h-1zM13 35h1v1h-1zM16 35h2v1h-2zM21 35h1v1h-1zM25 35h1v1h-1zM27 35h6v1h-6zM2 36h1v1h-1zM4 36h3v1h-3zM8 36h1v1h-1zM12 36h2v1h-2zM15 36h1v1h-1zM17 36h2v1h-2zM22 36h5v1h-5zM28 36h2v1h-2zM33 36h3v1h-3zM38 36h1v1h-1zM2 37h1v1h-1zM8 37h1v1h-1zM10 37h1v1h-1zM12 37h3v1h-3zM18 37h4v1h-4zM24 37h1v1h-1zM28 37h1v1h-1zM31 37h3v1h-3zM35 37h4v1h-4zM2 38h7v1h-7zM10 38h3v1h-3zM14 38h1v1h-1zM17 38h2v1h-2zM21 38h1v1h-1zM26 38h1v1h-1zM30 38h1v1h-1zM34 38h1v1h-1zM38 38h1v1h-1z"/></svg></div>
+      <div id="la-scan">Scan to open the repo</div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo(".scene", { opacity: 0 }, { opacity: 1, duration: 0.4, ease: "power2.out" }, 0);
+    tl.to(".scene", { opacity: 0, duration: 0.4, ease: "power2.in" }, 7.4);
+    tl.fromTo("#la-eyebrow", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 0.3);
+    tl.fromTo("#la-head", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.7, ease: "power3.out" }, 0.5);
+    tl.fromTo("#la-qr", { opacity: 0, scale: 0.94 }, { opacity: 1, scale: 1, duration: 0.7, ease: "power3.out" }, 0.9);
+    tl.fromTo("#la-scan", { opacity: 0 }, { opacity: 1, duration: 0.5 }, 1.5);
+    tl.fromTo("#la-repo, #la-repo2", { opacity: 0 }, { opacity: 1, duration: 0.5, stagger: 0.15 }, 1.4);
+    tl.fromTo("#la-logo", { opacity: 0 }, { opacity: 1, duration: 0.5 }, 2.2);
+    window.__timelines["land"] = tl;
+  </script>
+</template>
