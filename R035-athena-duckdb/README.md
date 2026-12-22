@@ -4,7 +4,7 @@ This is sample code, for non-production usage. You should work with your securit
 
 <p align="center"><a href="video/r035-athena-duckdb.mp4"><img src="video/r035-athena-duckdb-poster.jpg" alt="Play the R035 video: Amazon Athena powered by DuckDB: one query, two engines (55 s, no sound)" width="480"></a></p>
 
-**Video:** [r035-athena-duckdb.mp4](video/r035-athena-duckdb.mp4), 55 seconds, no sound. GitHub offers it as a download; open it in any video player. Scenes and sources: [video/README.md](video/README.md).
+**Video:** [r035-athena-duckdb.mp4](video/r035-athena-duckdb.mp4), 55 seconds, no sound. GitHub offers it as a download; open it in any video player.
 
 > **Quick start**
 >
