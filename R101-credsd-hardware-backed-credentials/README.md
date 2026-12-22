@@ -4,7 +4,7 @@ This is sample code, for non-production usage. You should work with your securit
 
 <p align="center"><a href="video/r101-credsd-hardware-backed-credentials.mp4"><img src="video/r101-credsd-hardware-backed-credentials-poster.jpg" alt="Play the R101 video: AWS Credential Daemon (credsd): AWS credentials sealed by your machine's hardware keystore (65 s, no sound)" width="480"></a></p>
 
-**Video:** [r101-credsd-hardware-backed-credentials.mp4](video/r101-credsd-hardware-backed-credentials.mp4), 65 seconds, no sound. GitHub offers it as a download; open it in any video player. Scenes and sources: [video/README.md](video/README.md).
+**Video:** [r101-credsd-hardware-backed-credentials.mp4](video/r101-credsd-hardware-backed-credentials.mp4), 65 seconds, no sound. GitHub offers it as a download; open it in any video player.
 
 > **Quick start**
 >
