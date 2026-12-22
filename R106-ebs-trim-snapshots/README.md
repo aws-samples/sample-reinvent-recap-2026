@@ -2,6 +2,10 @@
 
 This is sample code, for non-production usage. You should work with your security and legal teams to meet your organizational security, regulatory and compliance requirements before deployment.
 
+<a href="video/r106-ebs-trim.mp4"><img src="video/r106-ebs-trim-poster.jpg" alt="Play the R106 video: Amazon EBS TRIM: deleted data stays out of the next snapshot (63 s, no sound)" width="480"></a>
+
+**Video:** [r106-ebs-trim.mp4](video/r106-ebs-trim.mp4), 63 seconds, no sound. GitHub offers it as a download; open it in any video player. Scenes and sources: [video/README.md](video/README.md).
+
 > **Quick start**
 >
 > * **Shows:** Amazon EBS TRIM: two gp3 volumes that differ only in `TrimOnAttach`; after a delete and `fstrim`, the next snapshot of the TRIM volume leaves the deleted 2 GiB out, counted block by block with the EBS direct APIs.
