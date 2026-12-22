@@ -7,6 +7,7 @@
 #   ./teardown.sh            stop an Emulator left running by './run.sh --emulator --keep' (only
 #                            that one) and delete leftover sandbox copies (r040-* folders it marked)
 #   ./teardown.sh --venv     also delete the demo's .venv
+#   ./teardown.sh --all      same as --venv (--yes is accepted; this script never prompts)
 set -euo pipefail
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 SHARED="$HERE/../_shared"
@@ -16,7 +17,9 @@ source "$SHARED/lib/common.sh"
 VENV=0
 while [[ $# -gt 0 ]]; do
   case "$1" in
-    --venv) VENV=1 ;;
+    --venv|--all) VENV=1 ;;
+    --yes) ;;
+    --check) die "This teardown has no read-only --check mode. Nothing was deleted." ;;
     -h|--help) sed -n '4,10p' "${BASH_SOURCE[0]}" | sed 's/^# \{0,1\}//'; exit 0 ;;
     *) die "Unknown option '$1'." ;;
   esac

@@ -6,14 +6,21 @@
 # r044-agentcore-cost-visibility) or what belongs to the tagged harness; anything else is left
 # alone and reported. Then sweeps for leftovers.
 #
-#   ./teardown.sh [--yes]
+#   ./teardown.sh [--yes]   (--all --yes does the same, for scripts)
 set -euo pipefail
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 # shellcheck source=lib.sh
 source "$HERE/lib.sh"
 
 YES=0
-[[ "${1:-}" == "--yes" ]] && YES=1
+while [[ $# -gt 0 ]]; do
+  case "$1" in
+    --yes|--all) YES=1 ;;   # --all --yes: full cleanup with no prompt, for scripts
+    --check) echo "This teardown has no read-only --check mode. Nothing was deleted." >&2; exit 2 ;;
+    -h|--help) sed -n '4,9p' "${BASH_SOURCE[0]}" | sed 's/^# \{0,1\}//'; exit 0 ;;
+    *) echo "Unknown option '$1'. Nothing was deleted. Try --help." >&2; exit 2 ;;
+  esac; shift
+done
 load_config
 ACCOUNT="$(account_id)"
 info "Account $(masked "$ACCOUNT")   Region $R044_REGION"

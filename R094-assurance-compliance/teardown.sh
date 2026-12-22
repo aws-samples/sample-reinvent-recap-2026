@@ -2,13 +2,20 @@
 # Copyright Amazon.com, Inc. or its affiliates. All Rights Reserved.
 # SPDX-License-Identifier: MIT-0
 # Remove everything R094 created, in reverse order. Idempotent; safe to run twice.
-#   ./teardown.sh [--yes]
+#   ./teardown.sh [--yes]   (--all --yes does the same, for scripts)
 # Assurance framework -> project -> environment -> CDK stack -> service-linked role (only if the demo
 # created it and no environment is left) -> sweep that proves nothing is left.
 set -euo pipefail
 source "$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/lib.sh"
 YES=0
-[[ "${1:-}" == "--yes" ]] && YES=1
+while [[ $# -gt 0 ]]; do
+  case "$1" in
+    --yes|--all) YES=1 ;;   # --all --yes: full cleanup with no prompt, for scripts
+    --check) echo "This teardown has no read-only --check mode. Nothing was deleted." >&2; exit 2 ;;
+    -h|--help) sed -n '4,7p' "${BASH_SOURCE[0]}" | sed 's/^# \{0,1\}//'; exit 0 ;;
+    *) echo "Unknown option '$1'. Nothing was deleted. Try --help." >&2; exit 2 ;;
+  esac; shift
+done
 require_cmd aws uv node
 aws_env
 if [[ "$YES" != "1" ]]; then

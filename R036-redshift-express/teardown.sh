@@ -4,12 +4,21 @@
 # Remove everything the demo created, then prove it is gone.
 #
 #   ./teardown.sh          asks before deleting
-#   ./teardown.sh --yes    no question
+#   ./teardown.sh --yes    no question (--all --yes does the same, for scripts)
 #
 # Deletes: stack r036-baseline (namespace + workgroup), the objects in both buckets, stack r036-data
 # (data bucket, access-log bucket, Glue database and table), and out/. The express activation has no delete call and no
 # idle cost, so it stays (see README).
 set -euo pipefail
+YES=0
+while [[ $# -gt 0 ]]; do
+  case "$1" in
+    --yes|--all) YES=1 ;;   # --all --yes: full cleanup with no prompt, for scripts
+    --check) echo "This teardown has no read-only --check mode. Nothing was deleted." >&2; exit 2 ;;
+    -h|--help) sed -n '4,7p' "${BASH_SOURCE[0]}" | sed 's/^# \{0,1\}//'; exit 0 ;;
+    *) echo "Unknown option '$1'. Nothing was deleted. Try --help." >&2; exit 2 ;;
+  esac; shift
+done
 source "$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/lib.sh"
 require_cmd aws uv
 aws_env
@@ -17,7 +26,7 @@ aws_env
 # demo=$PREFIX is not this sample's, and neither are its buckets.
 assert_stack_ours "$BASELINE_STACK"; assert_stack_ours "$DATA_STACK"
 
-if [[ "${1:-}" != "--yes" ]]; then
+if [[ "$YES" != "1" ]]; then
   read -r -p "Delete stacks $BASELINE_STACK and $DATA_STACK and their data in $REGION? (may install the CDK CLI $CDK_CLI_VERSION into $CDK_CLI_DIR) [y/N] " a
   [[ "$a" == "y" || "$a" == "Y" ]] || die "Stopped, nothing deleted."
 fi

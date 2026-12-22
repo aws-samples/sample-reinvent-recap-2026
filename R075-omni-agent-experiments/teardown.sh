@@ -4,7 +4,7 @@
 # Remove everything the demo created, then prove it is gone.
 #
 #   ./teardown.sh          asks before deleting
-#   ./teardown.sh --yes    no question (for scripts)
+#   ./teardown.sh --yes    no question (for scripts; --all --yes does the same)
 #
 # Deletes: every run of the experiment and the experiment itself, the results log group, the
 # AgentCore evaluation results log group (only together with this demo's experiment), the IAM role and its inline policy,
@@ -15,13 +15,22 @@
 # demo=<name_prefix> that setup.sh puts on them. An experiment is deleted only when it targets this
 # demo's service and runs as this demo's role. Anything else is reported as SKIP and not touched.
 set -euo pipefail
+YES=0
+while [[ $# -gt 0 ]]; do
+  case "$1" in
+    --yes|--all) YES=1 ;;   # --all --yes: full cleanup with no prompt, for scripts
+    --check) echo "This teardown has no read-only --check mode. Nothing was deleted." >&2; exit 2 ;;
+    -h|--help) sed -n '4,16p' "${BASH_SOURCE[0]}" | sed 's/^# \{0,1\}//'; exit 0 ;;
+    *) echo "Unknown option '$1'. Nothing was deleted. Try --help." >&2; exit 2 ;;
+  esac; shift
+done
 source "$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/lib.sh"
 require_cmd aws uv
 aws_env
 
 ACCOUNT="$(account_id)" || die "No AWS credentials. Sign in and export AWS_PROFILE."
 info "Teardown in account $ACCOUNT, $REGION"
-if [[ "${1:-}" != "--yes" ]]; then
+if [[ "$YES" != "1" ]]; then
   read -r -p "Delete experiment $EXPERIMENT, role $ROLE_NAME and log group $RESULTS_LOG_GROUP in account $ACCOUNT, $REGION? [y/N] " a
   [[ "$a" == "y" || "$a" == "Y" ]] || die "Stopped, nothing deleted."
 fi
