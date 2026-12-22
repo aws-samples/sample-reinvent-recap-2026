@@ -2,7 +2,7 @@
 
 This is sample code, for non-production usage. You should work with your security and legal teams to meet your organizational security, regulatory and compliance requirements before deployment.
 
-<a href="video/r045-claude-managed-agents.mp4"><img src="video/r045-claude-managed-agents-poster.jpg" alt="Play the R045 video: Claude Managed Agents for Amazon Bedrock: a long-running agent in your account (66 s, no sound)" width="480"></a>
+<p align="center"><a href="video/r045-claude-managed-agents.mp4"><img src="video/r045-claude-managed-agents-poster.jpg" alt="Play the R045 video: Claude Managed Agents for Amazon Bedrock: a long-running agent in your account (66 s, no sound)" width="480"></a></p>
 
 **Video:** [r045-claude-managed-agents.mp4](video/r045-claude-managed-agents.mp4), 66 seconds, no sound. GitHub offers it as a download; open it in any video player. Scenes and sources: [video/README.md](video/README.md).
 
