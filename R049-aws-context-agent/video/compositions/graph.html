@@ -1,0 +1,88 @@
+<template>
+  <style>
+    @font-face { font-family: "Ember Display"; src: url("assets/fonts/AmazonEmberDisplay_Lt.woff2") format("woff2"); font-weight: 300; }
+    @font-face { font-family: "Ember Display"; src: url("assets/fonts/AmazonEmberDisplay_Rg.woff2") format("woff2"); font-weight: 400; }
+    @font-face { font-family: "Ember Display"; src: url("assets/fonts/AmazonEmberDisplay_He.woff2") format("woff2"); font-weight: 800; }
+    @font-face { font-family: "Ember Mono"; src: url("assets/fonts/AmazonEmberMono_Rg.woff2") format("woff2"); font-weight: 400; }
+
+    #root { position: absolute; inset: 0; overflow: hidden; font-family: "Ember Display", sans-serif; color: #fff; }
+    .scene { position: absolute; inset: 0; }
+    .panel { position: absolute; left: 100px; top: 222px; width: 1720px; height: 720px; border-radius: 44px;
+      background: linear-gradient(135deg, rgba(255,255,255,0.075), rgba(255,255,255,0.02));
+      border: 2px solid rgba(255,255,255,0.10); }
+    .frame { position: absolute; left: 137px; top: 252px; width: 1036px; height: 660px; border-radius: 28px;
+      border: 3px solid #FF6200; background: #0A0B10; overflow: hidden; }
+    .col { position: absolute; left: 1230px; top: 252px; width: 540px; height: 660px; display: flex; flex-direction: column; justify-content: center; }
+    .stack { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; }
+    h1.hd { font-weight: 800; font-size: 64px; line-height: 1.08; letter-spacing: -0.015em; margin: 0; }
+    p.sub { font-weight: 400; font-size: 31px; line-height: 1.32; color: rgba(255,255,255,0.80); margin: 26px 0 0; }
+    .tag { display: inline-block; align-self: flex-start; margin-top: 30px; padding: 10px 18px; border: 2px solid #FF6200; border-radius: 10px;
+      font-family: "Ember Mono", monospace; font-size: 28px; letter-spacing: 0.06em; text-transform: uppercase; color: #FF6200; }
+    .tag.g { border-color: #80DF67; color: #80DF67; }
+    .cap { position: absolute; font-family: "Ember Mono", monospace; font-size: 28px; letter-spacing: 0.08em; text-transform: uppercase; color: rgba(255,255,255,0.62); white-space: nowrap; }
+    .box { position: absolute; border-radius: 18px; border: 2px solid rgba(255,255,255,0.30); background: #12131A; padding: 22px 26px; }
+    .box.o { border-color: #FF6200; }
+    .box.g { border-color: #80DF67; }
+    .bt { font-weight: 800; font-size: 34px; line-height: 1.15; white-space: nowrap; }
+    .bs { font-weight: 400; font-size: 30px; line-height: 1.3; color: rgba(255,255,255,0.78); white-space: nowrap; margin-top: 6px; }
+    .fn { font-family: "Ember Mono", monospace; letter-spacing: 0; }
+    .wire { position: absolute; left: 0; top: 0; width: 1036px; height: 660px; }
+
+    .pill { position: absolute; height: 64px; padding: 0 26px; border-radius: 32px; border: 2px solid rgba(255,255,255,0.45); background: #12131A;
+      font-weight: 400; font-size: 30px; line-height: 60px; white-space: nowrap; }
+    #graph-core { background: #FF6200; border-color: #FF6200; color: #06080A; font-weight: 800; }
+    
+  </style>
+  <div id="root" data-composition-id="graph" data-width="1920" data-height="1080">
+    <div class="scene">
+      <div class="panel"></div>
+      <div id="graph-frame" class="frame">
+        <svg class="wire" viewBox="0 0 1036 660" data-layout-ignore>
+          <path id="graph-e0" d="M476 175 L590 290" stroke="rgba(255,255,255,0.5)" stroke-width="3" fill="none" />
+          <path id="graph-e1" d="M476 395 L590 310" stroke="rgba(255,255,255,0.5)" stroke-width="3" fill="none" />
+          <path id="graph-e2" d="M770 268 L770 174" stroke="#FF6200" stroke-width="3" fill="none" />
+          <path id="graph-e3" d="M700 332 L697 414" stroke="#FF6200" stroke-width="3" fill="none" />
+          <path id="graph-e4" d="M830 332 L850 504" stroke="#FF6200" stroke-width="3" fill="none" />
+        </svg>
+        <div class="cap" style="left:36px; top:40px">Your sources</div>
+        <div class="cap" style="left:590px; top:40px">Agent Context</div>
+        <div id="graph-s0" class="box" style="left:36px; top:100px; width:440px; opacity:0">
+          <div class="bt">AWS Glue tables</div>
+          <div class="bs fn">orders, customers</div>
+        </div>
+        <div id="graph-s1" class="box" style="left:36px; top:320px; width:440px; opacity:0">
+          <div class="bt">Knowledge base</div>
+          <div class="bs fn" style="font-size:28px">metric_definitions.md</div>
+        </div>
+        <div id="graph-core" class="pill" style="left:590px; top:268px; opacity:0">Agent Context</div>
+        <div id="graph-n0" class="pill" style="left:650px; top:110px; opacity:0">Fiscal quarter</div>
+        <div id="graph-n1" class="pill" style="left:560px; top:414px; opacity:0">Active customer</div>
+        <div id="graph-n2" class="pill" style="left:740px; top:504px; opacity:0">Net revenue</div>
+        <div id="graph-b" class="cap" style="left:36px; top:600px; color:#FF6200; opacity:0">Your data stays where it is</div>
+      </div>
+      <div class="col">
+        <div class="stack">
+          <h1 id="graph-h" class="hd" style="opacity:0">One graph of your business terms.</h1>
+          <p id="graph-p" class="sub" style="opacity:0">AWS Context reads table metadata from AWS Glue and your documents from an Amazon Bedrock knowledge base, then links them.</p>
+          <div id="graph-tag" class="tag" style="opacity:0">Agent Context</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo(".scene", { opacity: 0 }, { opacity: 1, duration: 0.4, ease: "power2.out" }, 0);
+    tl.to(".scene", { opacity: 0, duration: 0.4, ease: "power2.in" }, 10.6);
+    tl.fromTo("#graph-frame", { x: -30 }, { x: 0, duration: 0.7, ease: "power3.out" }, 0.1);
+    tl.fromTo("#graph-h", { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: 0.6, ease: "power3.out" }, 0.5);
+    tl.fromTo("#graph-p", { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: 0.6, ease: "power3.out" }, 1.0);
+    tl.fromTo("#graph-tag", { opacity: 0 }, { opacity: 1, duration: 0.5 }, 1.6);
+    tl.fromTo("#graph-s0, #graph-s1", { opacity: 0, x: -20 }, { opacity: 1, x: 0, duration: 0.5, stagger: 0.3, ease: "power3.out" }, 1.0);
+    tl.fromTo("#graph-e0, #graph-e1", { strokeDasharray: 200, strokeDashoffset: 200 }, { strokeDashoffset: 0, duration: 0.6, stagger: 0.15, ease: "power2.out" }, 2.0);
+    tl.fromTo("#graph-core", { opacity: 0, scale: 0.85 }, { opacity: 1, scale: 1, duration: 0.5, ease: "back.out(1.6)" }, 2.6);
+    tl.fromTo("#graph-e2, #graph-e3, #graph-e4", { strokeDasharray: 200, strokeDashoffset: 200 }, { strokeDashoffset: 0, duration: 0.4, stagger: 0.25, ease: "power2.out" }, 3.2);
+    tl.fromTo("#graph-n0, #graph-n1, #graph-n2", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.4, stagger: 0.25, ease: "power3.out" }, 3.4);
+    tl.fromTo("#graph-b", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 4.6);
+    window.__timelines["graph"] = tl;
+  </script>
+</template>
