@@ -4,7 +4,7 @@ This is sample code, for non-production usage. You should work with your securit
 
 **Status: Built, partly run on real AWS; not verified.** Offline gates, `cdk synth`, and the Strands Rust agent against a local stand-in gateway pass (8 December 2026). On 8 December 2026 in us-west-2 the stack deployed, the Rust agent called the real gateway with SigV4 and a per-task policy session ID, and both refunds (50 and 500 USD) went through while the engine was in `LOG_ONLY`. The Greenlight session did not produce a policy set, so no policy was approved or applied, and `./verify.sh` stopped at "engine is not enforcing". Teardown removed everything. The remaining step is the human-run Greenlight session in `prompts.md`.
 
-<a href="video/r048-greenlight-agent-rules.mp4"><img src="video/r048-greenlight-agent-rules-poster.jpg" alt="Play the R048 video: AWS Greenlight: generate, review and enforce rules for an agent (65 s, no sound)" width="480"></a>
+<p align="center"><a href="video/r048-greenlight-agent-rules.mp4"><img src="video/r048-greenlight-agent-rules-poster.jpg" alt="Play the R048 video: AWS Greenlight: generate, review and enforce rules for an agent (65 s, no sound)" width="480"></a></p>
 
 **Video:** [r048-greenlight-agent-rules.mp4](video/r048-greenlight-agent-rules.mp4), 65 seconds, no sound. GitHub offers it as a download; open it in any video player. Scenes and sources: [video/README.md](video/README.md).
 
