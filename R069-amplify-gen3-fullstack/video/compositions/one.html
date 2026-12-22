@@ -1,0 +1,68 @@
+<template>
+  <style>
+    @font-face { font-family: "Ember Display"; src: url("assets/fonts/AmazonEmberDisplay_Lt.woff2") format("woff2"); font-weight: 300; }
+    @font-face { font-family: "Ember Display"; src: url("assets/fonts/AmazonEmberDisplay_Rg.woff2") format("woff2"); font-weight: 400; }
+    @font-face { font-family: "Ember Display"; src: url("assets/fonts/AmazonEmberDisplay_He.woff2") format("woff2"); font-weight: 800; }
+    @font-face { font-family: "Ember Mono"; src: url("assets/fonts/AmazonEmberMono_Rg.woff2") format("woff2"); font-weight: 400; }
+
+    #root { position: absolute; inset: 0; overflow: hidden; font-family: "Ember Display", sans-serif; color: #fff; }
+    .scene { position: absolute; inset: 0; }
+    .panel { position: absolute; left: 100px; top: 222px; width: 1720px; height: 720px; border-radius: 44px;
+      background: linear-gradient(135deg, rgba(255,255,255,0.075), rgba(255,255,255,0.02));
+      border: 2px solid rgba(255,255,255,0.10); }
+    .frame { position: absolute; left: 137px; top: 252px; width: 1036px; height: 660px; border-radius: 28px;
+      border: 3px solid #FF6200; background: #0A0B10; overflow: hidden; }
+    .col { position: absolute; left: 1230px; top: 252px; width: 540px; height: 660px; display: flex; flex-direction: column; justify-content: center; }
+    .stack { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; }
+    h1.hd { font-weight: 800; font-size: 64px; line-height: 1.08; letter-spacing: -0.015em; margin: 0; }
+    p.sub { font-weight: 400; font-size: 31px; line-height: 1.32; color: rgba(255,255,255,0.80); margin: 26px 0 0; }
+    .mono { font-family: "Ember Mono", monospace; text-transform: uppercase; letter-spacing: 0.06em; }
+    .tag { display: inline-block; align-self: flex-start; margin-top: 30px; padding: 10px 18px; border: 2px solid #FF6200; border-radius: 10px;
+      font-family: "Ember Mono", monospace; font-size: 28px; letter-spacing: 0.06em; text-transform: uppercase; color: #FF6200; }
+    .tag.g { border-color: #80DF67; color: #80DF67; }
+    .cap { position: absolute; font-family: "Ember Mono", monospace; font-size: 28px; letter-spacing: 0.08em; text-transform: uppercase; color: rgba(255,255,255,0.62); white-space: nowrap; }
+    .cell { position: absolute; width: 110px; height: 130px; border-radius: 14px; border: 3px dashed rgba(255,255,255,0.28); }
+    .cell i { position: absolute; inset: -3px; border-radius: 14px; background: #FCFCFD; opacity: 0; }
+    .cell.on i { opacity: 1; }
+    .cell.org i { background: #FF6200; }
+
+    .tile { position: absolute; border-radius: 18px; border: 3px solid rgba(255,255,255,0.35); background: rgba(255,255,255,0.06); opacity: 0; }
+    .tile b { position: absolute; left: 24px; top: 22px; font-weight: 800; font-size: 38px; line-height: 44px; letter-spacing: -0.01em; white-space: nowrap; }
+    .tile span { position: absolute; left: 24px; font-family: "Ember Mono", monospace; font-size: 28px; letter-spacing: 0.04em; color: #FF6200; white-space: nowrap; }
+    .code { position: absolute; left: 36px; font-family: "Ember Mono", monospace; font-size: 30px; letter-spacing: 0.02em; color: #fff; white-space: nowrap; opacity: 0; }
+    .code em { font-style: normal; color: #FF6200; }
+
+  </style>
+  <div id="root" data-composition-id="one" data-width="1920" data-height="1080">
+    <div class="scene">
+      <div class="panel"></div>
+      <div id="one-frame" class="frame">
+      <div class="cap" style="left:36px; top:46px">Your Amplify project</div>
+      <div id="one-a" class="tile" style="left:36px; top:100px; width:470px; height:170px"><b>Hosting</b><span style="top:92px">your web app</span></div>
+      <div id="one-b" class="tile" style="left:530px; top:100px; width:470px; height:170px"><b>PostgreSQL</b><span style="top:92px">your database</span></div>
+      <div id="one-c" class="tile" style="left:36px; top:300px; width:470px; height:170px"><b>Sign-in</b><span style="top:92px">/auth</span></div>
+      <div id="one-d" class="tile" style="left:530px; top:300px; width:470px; height:170px"><b>Data API</b><span style="top:92px">/rest/notes</span></div>
+      <div id="one-cap" class="cap" style="left:36px; top:586px; color:#FF6200; opacity:0">One service · one config file</div>
+      </div>
+      <div class="col">
+        <div class="stack">
+          <h1 id="one-h" class="hd" style="opacity:0">One service runs the app and its backend.</h1>
+          <p id="one-p" class="sub" style="opacity:0">Hosting for the site, a PostgreSQL database, sign-in, and a Data API that Amplify generates for your tables.</p>
+          <div id="one-tag" class="tag" style="opacity:0">ONE CONFIG FILE</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo(".scene", { opacity: 0 }, { opacity: 1, duration: 0.4, ease: "power2.out" }, 0);
+    tl.to(".scene", { opacity: 0, duration: 0.4, ease: "power2.in" }, 10.6);
+    tl.fromTo("#one-frame", { x: -30 }, { x: 0, duration: 0.7, ease: "power3.out" }, 0.1);
+    tl.fromTo("#one-h", { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: 0.6, ease: "power3.out" }, 0.5);
+    tl.fromTo("#one-p", { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: 0.6, ease: "power3.out" }, 1.0);
+    tl.fromTo("#one-tag", { opacity: 0 }, { opacity: 1, duration: 0.5 }, 1.6);
+    tl.fromTo("#one-a, #one-b, #one-c, #one-d", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out", stagger: 0.35 }, 1.2);
+    tl.fromTo("#one-cap", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 3.4);
+    window.__timelines["one"] = tl;
+  </script>
+</template>

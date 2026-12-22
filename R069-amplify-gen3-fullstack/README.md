@@ -2,6 +2,10 @@
 
 This is sample code, for non-production usage. You should work with your security and legal teams to meet your organizational security, regulatory and compliance requirements before deployment.
 
+<a href="video/r069-amplify-gen3-fullstack.mp4"><img src="video/r069-amplify-gen3-fullstack-poster.jpg" alt="Play the R069 video: The new AWS Amplify: hosting, a PostgreSQL database and sign-in, in one service (66 s, no sound)" width="480"></a>
+
+**Video:** [r069-amplify-gen3-fullstack.mp4](video/r069-amplify-gen3-fullstack.mp4), 66 seconds, no sound. GitHub offers it as a download; open it in any video player. Scenes and sources: [video/README.md](video/README.md).
+
 > **Quick start**
 >
 > * **Shows:** the new AWS Amplify (`aws amplifygen3`) running hosting, PostgreSQL and sign-in locally; the audience sees Alice and Bob send the same Data API request and each get only their own notes, while an anonymous caller gets `42501`.
