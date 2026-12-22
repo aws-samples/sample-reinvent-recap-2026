@@ -1,0 +1,82 @@
+<template>
+  <style>
+    @font-face { font-family: "Ember Display"; src: url("assets/fonts/AmazonEmberDisplay_Lt.woff2") format("woff2"); font-weight: 300; }
+    @font-face { font-family: "Ember Display"; src: url("assets/fonts/AmazonEmberDisplay_Rg.woff2") format("woff2"); font-weight: 400; }
+    @font-face { font-family: "Ember Display"; src: url("assets/fonts/AmazonEmberDisplay_He.woff2") format("woff2"); font-weight: 800; }
+    @font-face { font-family: "Ember Mono"; src: url("assets/fonts/AmazonEmberMono_Rg.woff2") format("woff2"); font-weight: 400; }
+
+    #root { position: absolute; inset: 0; overflow: hidden; font-family: "Ember Display", sans-serif; color: #fff; }
+    .scene { position: absolute; inset: 0; }
+    .panel { position: absolute; left: 100px; top: 222px; width: 1720px; height: 720px; border-radius: 44px;
+      background: linear-gradient(135deg, rgba(255,255,255,0.075), rgba(255,255,255,0.02));
+      border: 2px solid rgba(255,255,255,0.10); }
+    .frame { position: absolute; left: 137px; top: 252px; width: 1036px; height: 660px; border-radius: 28px;
+      border: 3px solid #FF6200; background: #0A0B10; overflow: hidden; }
+    .col { position: absolute; left: 1230px; top: 252px; width: 540px; height: 660px; display: flex; flex-direction: column; justify-content: center; }
+    .stack { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; }
+    h1.hd { font-weight: 800; font-size: 64px; line-height: 1.08; letter-spacing: -0.015em; margin: 0; }
+    p.sub { font-weight: 400; font-size: 31px; line-height: 1.32; color: rgba(255,255,255,0.80); margin: 26px 0 0; }
+    .tag { display: inline-block; align-self: flex-start; margin-top: 30px; padding: 10px 18px; border: 2px solid #FF6200; border-radius: 10px;
+      font-family: "Ember Mono", monospace; font-size: 28px; letter-spacing: 0.06em; text-transform: uppercase; color: #FF6200; }
+    .tag.g { border-color: #80DF67; color: #80DF67; }
+    .cap { position: absolute; font-family: "Ember Mono", monospace; font-size: 28px; letter-spacing: 0.08em; text-transform: uppercase; color: rgba(255,255,255,0.62); white-space: nowrap; }
+    .cell { position: absolute; width: 110px; height: 130px; border-radius: 14px; border: 3px dashed rgba(255,255,255,0.28); }
+    .cell i { position: absolute; inset: -3px; border-radius: 14px; background: #FCFCFD; opacity: 0; }
+    .cell.on i { opacity: 1; }
+    .cell.org i { background: #FF6200; }
+    .box { position: absolute; border-radius: 16px; border: 3px solid rgba(255,255,255,0.55); background: rgba(255,255,255,0.04);
+      font-family: "Ember Mono", monospace; font-size: 28px; letter-spacing: 0.06em; text-transform: uppercase; color: #fff;
+      display: flex; align-items: center; justify-content: center; white-space: nowrap; }
+    .box.o { border-color: #FF6200; color: #FF6200; }
+    .box.g { border-color: #80DF67; color: #80DF67; }
+    .col-chip { position: absolute; left: 36px; width: 420px; height: 52px; border-radius: 10px; border: 2px solid rgba(255,255,255,0.35);
+      font-family: "Ember Mono", monospace; font-size: 28px; line-height: 48px; padding-left: 18px; color: #fff; white-space: nowrap; }
+    .line { position: absolute; background: rgba(255,255,255,0.45); transform-origin: 0 0; }
+
+  </style>
+  <div id="root" data-composition-id="nest" data-width="1920" data-height="1080">
+    <div class="scene">
+      <div class="panel"></div>
+      <div id="nest-frame" class="frame">
+      <div id="nest-p" class="box g" style="left:60px; top:80px; width:300px; height:96px">Parent</div>
+      <div id="nest-l1" class="line" style="left:208px; top:176px; width:3px; height:84px"></div>
+      <div id="nest-b" class="box o" style="left:60px; top:260px; width:300px; height:96px; opacity:0">pr-123</div>
+      <div id="nest-l2" class="line" style="left:208px; top:356px; width:3px; height:84px"></div>
+      <div id="nest-f" class="box o" style="left:60px; top:440px; width:300px; height:96px; opacity:0">pr-123-fix</div>
+      <div id="nest-c1" class="cap" style="left:400px; top:292px; opacity:0">Broken by the migration</div>
+      <div id="nest-c2" class="cap" style="left:400px; top:472px; opacity:0">Try a fix on top</div>
+      <div id="nest-del" class="cap" style="left:400px; top:382px; color:#FF6200; opacity:0">TTL ended: Aurora deleted both</div>
+      <div class="cap" style="left:60px; top:574px">Time to live</div>
+      <div style="position:absolute; left:300px; top:584px; width:690px; height:14px; border-radius:7px; background:rgba(255,255,255,0.17); overflow:hidden">
+        <div id="nest-ttl" style="position:absolute; inset:0; background:#FF6200; transform-origin:0 50%"></div>
+      </div>
+      </div>
+      <div class="col">
+        <div class="stack">
+          <h1 id="nest-h" class="hd" style="opacity:0">Branch the branch. Let it expire.</h1>
+          <p id="nest-p" class="sub" style="opacity:0">One child level to try a fix. Every branch has a required time to live, then Aurora deletes it.</p>
+          <div id="nest-tag" class="tag" style="opacity:0">1 hour to 90 days</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo(".scene", { opacity: 0 }, { opacity: 1, duration: 0.4, ease: "power2.out" }, 0);
+    tl.to(".scene", { opacity: 0, duration: 0.4, ease: "power2.in" }, 11.1);
+    tl.fromTo("#nest-frame", { x: -30 }, { x: 0, duration: 0.7, ease: "power3.out" }, 0.1);
+    tl.fromTo("#nest-h", { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: 0.6, ease: "power3.out" }, 0.5);
+    tl.fromTo("#nest-p", { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: 0.6, ease: "power3.out" }, 1.0);
+    tl.fromTo("#nest-tag", { opacity: 0 }, { opacity: 1, duration: 0.5 }, 1.6);
+    tl.fromTo("#nest-l1", { scaleY: 0 }, { scaleY: 1, duration: 0.4 }, 1.2);
+    tl.fromTo("#nest-b", { opacity: 0, y: -16 }, { opacity: 1, y: 0, duration: 0.4 }, 1.5);
+    tl.fromTo("#nest-c1", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 1.9);
+    tl.fromTo("#nest-l2", { scaleY: 0 }, { scaleY: 1, duration: 0.4 }, 2.6);
+    tl.fromTo("#nest-f", { opacity: 0, y: -16 }, { opacity: 1, y: 0, duration: 0.4 }, 2.9);
+    tl.fromTo("#nest-c2", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 3.3);
+    tl.fromTo("#nest-ttl", { scaleX: 1 }, { scaleX: 0.02, duration: 2.4, ease: "none" }, 3.4);
+    tl.to("#nest-b, #nest-f, #nest-l1, #nest-l2, #nest-c1, #nest-c2", { opacity: 0.18, duration: 0.5 }, 5.8);
+    tl.fromTo("#nest-del", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 6.2);
+    window.__timelines["nest"] = tl;
+  </script>
+</template>

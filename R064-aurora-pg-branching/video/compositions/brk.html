@@ -1,0 +1,87 @@
+<template>
+  <style>
+    @font-face { font-family: "Ember Display"; src: url("assets/fonts/AmazonEmberDisplay_Lt.woff2") format("woff2"); font-weight: 300; }
+    @font-face { font-family: "Ember Display"; src: url("assets/fonts/AmazonEmberDisplay_Rg.woff2") format("woff2"); font-weight: 400; }
+    @font-face { font-family: "Ember Display"; src: url("assets/fonts/AmazonEmberDisplay_He.woff2") format("woff2"); font-weight: 800; }
+    @font-face { font-family: "Ember Mono"; src: url("assets/fonts/AmazonEmberMono_Rg.woff2") format("woff2"); font-weight: 400; }
+
+    #root { position: absolute; inset: 0; overflow: hidden; font-family: "Ember Display", sans-serif; color: #fff; }
+    .scene { position: absolute; inset: 0; }
+    .panel { position: absolute; left: 100px; top: 222px; width: 1720px; height: 720px; border-radius: 44px;
+      background: linear-gradient(135deg, rgba(255,255,255,0.075), rgba(255,255,255,0.02));
+      border: 2px solid rgba(255,255,255,0.10); }
+    .frame { position: absolute; left: 137px; top: 252px; width: 1036px; height: 660px; border-radius: 28px;
+      border: 3px solid #FF6200; background: #0A0B10; overflow: hidden; }
+    .col { position: absolute; left: 1230px; top: 252px; width: 540px; height: 660px; display: flex; flex-direction: column; justify-content: center; }
+    .stack { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; }
+    h1.hd { font-weight: 800; font-size: 64px; line-height: 1.08; letter-spacing: -0.015em; margin: 0; }
+    p.sub { font-weight: 400; font-size: 31px; line-height: 1.32; color: rgba(255,255,255,0.80); margin: 26px 0 0; }
+    .tag { display: inline-block; align-self: flex-start; margin-top: 30px; padding: 10px 18px; border: 2px solid #FF6200; border-radius: 10px;
+      font-family: "Ember Mono", monospace; font-size: 28px; letter-spacing: 0.06em; text-transform: uppercase; color: #FF6200; }
+    .tag.g { border-color: #80DF67; color: #80DF67; }
+    .cap { position: absolute; font-family: "Ember Mono", monospace; font-size: 28px; letter-spacing: 0.08em; text-transform: uppercase; color: rgba(255,255,255,0.62); white-space: nowrap; }
+    .cell { position: absolute; width: 110px; height: 130px; border-radius: 14px; border: 3px dashed rgba(255,255,255,0.28); }
+    .cell i { position: absolute; inset: -3px; border-radius: 14px; background: #FCFCFD; opacity: 0; }
+    .cell.on i { opacity: 1; }
+    .cell.org i { background: #FF6200; }
+    .box { position: absolute; border-radius: 16px; border: 3px solid rgba(255,255,255,0.55); background: rgba(255,255,255,0.04);
+      font-family: "Ember Mono", monospace; font-size: 28px; letter-spacing: 0.06em; text-transform: uppercase; color: #fff;
+      display: flex; align-items: center; justify-content: center; white-space: nowrap; }
+    .box.o { border-color: #FF6200; color: #FF6200; }
+    .box.g { border-color: #80DF67; color: #80DF67; }
+    .col-chip { position: absolute; left: 36px; width: 420px; height: 52px; border-radius: 10px; border: 2px solid rgba(255,255,255,0.35);
+      font-family: "Ember Mono", monospace; font-size: 28px; line-height: 48px; padding-left: 18px; color: #fff; white-space: nowrap; }
+    .line { position: absolute; background: rgba(255,255,255,0.45); transform-origin: 0 0; }
+
+  </style>
+  <div id="root" data-composition-id="brk" data-width="1920" data-height="1080">
+    <div class="scene">
+      <div class="panel"></div>
+      <div id="brk-frame" class="frame">
+      <div class="cap" style="left:36px; top:46px; color:#80DF67">Parent</div>
+      <div class="cap" style="left:560px; top:46px; color:#FF6200">Branch pr-123</div>
+      <div class="col-chip" style="top:110px">id</div>
+      <div class="col-chip" style="top:172px">customer_id</div>
+      <div class="col-chip" style="top:234px">status</div>
+      <div class="col-chip" style="top:296px">amount</div>
+      <div class="col-chip" style="top:358px">legacy_code</div>
+      <div class="col-chip" style="top:420px">created_at</div>
+      <div id="brk-b0" class="col-chip" style="left:560px; top:110px">id</div>
+      <div id="brk-b1" class="col-chip" style="left:560px; top:172px">customer_id</div>
+      <div id="brk-b2" class="col-chip" style="left:560px; top:234px">status</div>
+      <div id="brk-b3" class="col-chip" style="left:560px; top:296px">amount</div>
+      <div id="brk-b4" class="col-chip" style="left:560px; top:358px">legacy_code</div>
+      <div id="brk-b5" class="col-chip" style="left:560px; top:420px">created_at</div>
+      <div class="cap" style="left:36px; top:500px; color:#fff">200,000 rows</div>
+      <div id="brk-r0" class="cap" style="left:560px; top:500px; color:#fff">200,000 rows</div>
+      <div id="brk-sql" class="cap" style="left:560px; top:560px; color:#FF6200; opacity:0; text-transform:none">DROP COLUMN legacy_code</div>
+      <div id="brk-st" class="cap" style="left:560px; top:500px; color:#FF6200; opacity:0; text-transform:none">status: cancelled</div>
+      <div id="brk-ok" class="cap" style="left:36px; top:560px; color:#80DF67; opacity:0">Unchanged</div>
+      </div>
+      <div class="col">
+        <div class="stack">
+          <h1 id="brk-h" class="hd" style="opacity:0">Break the branch. The parent stays the same.</h1>
+          <p id="brk-p" class="sub" style="opacity:0">Each branch has its own serverless compute and endpoint. A destructive migration on it never reaches the parent.</p>
+          <div id="brk-tag" class="tag" style="opacity:0">Its own endpoint</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo(".scene", { opacity: 0 }, { opacity: 1, duration: 0.4, ease: "power2.out" }, 0);
+    tl.to(".scene", { opacity: 0, duration: 0.4, ease: "power2.in" }, 11.1);
+    tl.fromTo("#brk-frame", { x: -30 }, { x: 0, duration: 0.7, ease: "power3.out" }, 0.1);
+    tl.fromTo("#brk-h", { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: 0.6, ease: "power3.out" }, 0.5);
+    tl.fromTo("#brk-p", { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: 0.6, ease: "power3.out" }, 1.0);
+    tl.fromTo("#brk-tag", { opacity: 0 }, { opacity: 1, duration: 0.5 }, 1.6);
+    tl.fromTo("#brk-sql", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.4 }, 1.6);
+    tl.to("#brk-b4", { opacity: 0, x: 40, duration: 0.5 }, 2.4);
+    tl.to("#brk-b5", { y: -62, duration: 0.5, ease: "power2.inOut" }, 2.9);
+    tl.to("#brk-b2", { borderColor: "#FF6200", color: "#FF6200", duration: 0.4 }, 3.6);
+    tl.to("#brk-r0", { opacity: 0, duration: 0.3 }, 3.6);
+    tl.fromTo("#brk-st", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 3.9);
+    tl.fromTo("#brk-ok", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 4.8);
+    window.__timelines["brk"] = tl;
+  </script>
+</template>
