@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { margin: 0; width: 1920px; height: 1080px; overflow: hidden; background: #000; }
+      #root { width: 100%; height: 100%; position: relative; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="66.7" data-width="1920" data-height="1080">
+      <div id="chrome" data-composition-id="chrome" data-composition-src="compositions/chrome.html"
+        data-start="0" data-duration="66.7" data-track-index="0" data-track-kind="graphics"
+        data-width="1920" data-height="1080" style="z-index: 0"></div>
+      <div id="title" data-composition-id="title" data-composition-src="compositions/title.html"
+        data-start="2.6" data-duration="4.4" data-track-index="1" data-track-kind="graphics"
+        data-width="1920" data-height="1080" style="z-index: 1"></div>
+      <div id="hook" data-composition-id="hook" data-composition-src="compositions/hook.html"
+        data-start="7.0" data-duration="9.4" data-track-index="2" data-track-kind="graphics"
+        data-width="1920" data-height="1080" style="z-index: 2"></div>
+      <div id="cases" data-composition-id="cases" data-composition-src="compositions/cases.html"
+        data-start="16.4" data-duration="11.0" data-track-index="1" data-track-kind="graphics"
+        data-width="1920" data-height="1080" style="z-index: 3"></div>
+      <div id="score" data-composition-id="score" data-composition-src="compositions/score.html"
+        data-start="27.4" data-duration="11.0" data-track-index="2" data-track-kind="graphics"
+        data-width="1920" data-height="1080" style="z-index: 4"></div>
+      <div id="gate" data-composition-id="gate" data-composition-src="compositions/gate.html"
+        data-start="38.4" data-duration="11.5" data-track-index="1" data-track-kind="graphics"
+        data-width="1920" data-height="1080" style="z-index: 5"></div>
+      <div id="click" data-composition-id="click" data-composition-src="compositions/click.html"
+        data-start="49.9" data-duration="9.0" data-track-index="2" data-track-kind="graphics"
+        data-width="1920" data-height="1080" style="z-index: 6"></div>
+      <div id="land" data-composition-id="land" data-composition-src="compositions/land.html"
+        data-start="58.9" data-duration="7.8" data-track-index="1" data-track-kind="graphics"
+        data-width="1920" data-height="1080" style="z-index: 7"></div>
+      <div id="open" data-composition-id="open" data-composition-src="compositions/open.html"
+        data-start="0" data-duration="2.6" data-track-index="3" data-track-kind="graphics"
+        data-width="1920" data-height="1080" style="z-index: 20"></div>
+    </div>
+    <script>
+      window.__timelines["main"] = gsap.timeline({ paused: true });
+    </script>
+  </body>
+</html>
