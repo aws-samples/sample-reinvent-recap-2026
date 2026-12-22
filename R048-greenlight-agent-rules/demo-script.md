@@ -39,7 +39,7 @@ Left: terminal in the demo folder, font 18+. Right: the browser with Greenlight'
 | 1:30 | The proposal | "Greenlight read this and the agent's calls, and wrote policies. Here's what it couldn't decide alone." | browser: Clarifications, then Requirements tab | The `approved_by` item marked Trusts the agent; the rule "In v1" |
 | 3:00 | Ask it | "Before I trust it, I ask." | in Kiro: `check: can the agent ever issue a refund over 100 USD without a manager's approval?` | **Verified** |
 | 4:00 | Run | "Two customers. Same agent. Watch the second one." | `./run.sh` | `DECISION ALLOWED amount=50 ...` then `DECISION DENIED amount=500 ... AuthorizeActionException` |
-| 5:30 | The click | "The model asked for it. The gateway said no. The Lambda never ran." | `aws logs tail /aws/lambda/r048-issue-refund --since 5m` | Only the 50 USD `refund_issued` line |
+| 5:30 | The click | "The model asked for it. The gateway said no. The Lambda never ran." | `aws logs tail --region us-west-2 /aws/lambda/r048-issue-refund --since 5m` | Only the 50 USD `refund_issued` line |
 | 6:30 | Proof | "The pass/fail test." | `./verify.sh` | `ENFORCE`, `pb_...` policies, two PASS lines |
 | 7:30 | Land small | "The agent never saw the rule. It just met it." Now you try: change the SOP limit to 200 and say `learn policies from ... ./docs/sop.md`. | | |
 

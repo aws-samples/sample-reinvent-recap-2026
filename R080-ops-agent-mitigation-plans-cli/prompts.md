@@ -35,7 +35,7 @@ After each stage, choose **Run next stage**.
 
 ## 3b. The same fix as single directed actions (scripted, no web app)
 
-If you run the manual step yourself (`aws lambda update-function-configuration ... PAYMENT_MODE=live`), you
+If you run the manual step yourself (`aws lambda update-function-configuration --region us-east-1 ... PAYMENT_MODE=live`), you
 can ask for the redrive in a script chat and approve it from the terminal:
 
 > I already set PAYMENT_MODE=live on r080-orders-consumer myself. Now redrive the messages from the

@@ -85,11 +85,11 @@ The Athena count, the `ssn`-free select, row 1001 and the status table are the s
 The integration call, with the tutorial's data rules (they apply in order: the prefix and exclude-all, then include `testdb`, then exclude `ssn` everywhere):
 
 ```bash
-aws rds create-integration --integration-name r067-s3tables \
+aws rds create-integration --region us-east-1 --integration-name r067-s3tables \
   --source-arn arn:aws:rds:us-east-1:<account>:cluster:r067-cluster \
   --target-arn arn:aws:s3tables:us-east-1:<account>:bucket/r067-tables \
   --data-rules '[{"Database":"*","Schema":"*","Table":"*","Properties":{"TargetPrefix":"demo","ExcludeColumns":["*"]}},{"Database":"testdb","Schema":"*","Table":"*","Properties":{"IncludeColumns":["*"]}},{"Database":"*","Schema":"*","Table":"*","Properties":{"ExcludeColumns":["ssn"]}}]'
-aws rds describe-integrations --query "Integrations[?IntegrationName=='r067-s3tables'].[IntegrationName,IntegrationArn,Status]" --output table
+aws rds describe-integrations --region us-east-1 --query "Integrations[?IntegrationName=='r067-s3tables'].[IntegrationName,IntegrationArn,Status]" --output table
 ```
 
 ## Things to know

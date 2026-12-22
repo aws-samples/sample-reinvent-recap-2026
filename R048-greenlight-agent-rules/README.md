@@ -122,7 +122,7 @@ Every command runs from a terminal on macOS or Linux (Windows is not supported b
 
    `./run.sh --direct` sends the same two refunds without the model.
 
-9. **See where decisions are logged.** `run.sh` prints the list: `~/.cache/sample-reinvent-recap-2026/r048/decisions.log` (one line per call), the gateway's application logs (`aws logs tail /aws/vendedlogs/bedrock-agentcore/gateway/APPLICATION_LOGS/r048-refund-gateway --since 15m`), the `PolicyBuilder-<gateway-id>` CloudWatch dashboard, and in Kiro `what did it deny?`.
+9. **See where decisions are logged.** `run.sh` prints the list: `~/.cache/sample-reinvent-recap-2026/r048/decisions.log` (one line per call), the gateway's application logs (`aws logs tail --region us-west-2 /aws/vendedlogs/bedrock-agentcore/gateway/APPLICATION_LOGS/r048-refund-gateway --since 15m`), the `PolicyBuilder-<gateway-id>` CloudWatch dashboard, and in Kiro `what did it deny?`.
 
 10. **Verify** (the pass/fail check):
 

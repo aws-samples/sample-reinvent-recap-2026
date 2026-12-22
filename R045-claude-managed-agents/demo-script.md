@@ -14,7 +14,7 @@ Claude Managed Agents for Amazon Bedrock runs the agent loop for you, and the ag
 |---|---|---|
 | Docker running (setup only) | `docker info` | Server section prints, no error |
 | AWS signed in with a ROLE session | `aws sts get-caller-identity --query Arn --output text` | `...:assumed-role/...` (not a user, not root) |
-| Preview Region | `aws configure get region` or `config.yaml` | one of the 14 preview Regions, e.g. `us-east-1` |
+| Preview Region | `grep '^region' config.yaml` (no file means us-east-1; the scripts ignore the profile's Region) | one of the 14 preview Regions, e.g. `us-east-1` |
 | Claude model access | `aws bedrock list-inference-profiles --region us-east-1 --query "inferenceProfileSummaries[?contains(inferenceProfileId,'haiku-5-5')].inferenceProfileId"` | `us.anthropic.claude-haiku-5-5` |
 | Access to the preview API | `./run.sh` (or one signed `GET /anthropic/v1/agents`) | HTTP 200 with `{"data":[]}` |
 | Tools | `aws --version`, `python3 --version` | AWS CLI v2, Python 3.9+ |

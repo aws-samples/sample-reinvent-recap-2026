@@ -24,7 +24,7 @@ No Docker and no `psql` are needed, and there is no Emulator mode for this relea
 
 1. `cd R067-aurora-pg-s3-tables && ./setup.sh`. It takes about 20 minutes and ends with `PASS Integration r067-s3tables is active`.
 2. Dry run: `./run.sh --real-aws`. It should end with `PASS Demo done.` Then `./run.sh --reset` so row 1001 is not there yet.
-3. To save money overnight: `aws rds stop-db-cluster --db-cluster-identifier r067-cluster`. Start it again an hour before (`aws rds start-db-cluster ...`, or just run `./run.sh --reset`, which starts it).
+3. To save money overnight: `aws rds stop-db-cluster --region us-east-1 --db-cluster-identifier r067-cluster`. Start it again an hour before (`aws rds start-db-cluster --region us-east-1 ...`, or just run `./run.sh --reset`, which starts it).
 
 ### Screen layout
 
@@ -73,8 +73,8 @@ Cost if left running: about USD 0.06 to 0.24 per hour for the cluster (about USD
 |---|---|---|
 | `run.sh` stops after step 2 and prints "Integration of S3 table buckets with AWS analytics services is OFF" | The account-wide setting is off | Turn it on (S3 console, or the printed `aws glue create-catalog` command), then rerun |
 | Athena says the catalog or table is not found | Setting just turned on, or wrong bucket name in the query | Wait a minute; the name is `"s3tablescatalog/r067-tables"."demo_testdb"."public_demo_customers"` |
-| Row 1001 is not there after 5 minutes | Replication lag, or the cluster was stopped | `aws rds describe-integrations` should say `active`; the status table (step 5) gives the reason. Keep waiting; the script waits up to 15 minutes |
-| `SHOW rds.logical_replication` returns `off` | The reboot did not happen | `aws rds reboot-db-instance --db-instance-identifier r067-writer`, wait, rerun |
+| Row 1001 is not there after 5 minutes | Replication lag, or the cluster was stopped | `aws rds describe-integrations --region us-east-1` should say `active`; the status table (step 5) gives the reason. Keep waiting; the script waits up to 15 minutes |
+| `SHOW rds.logical_replication` returns `off` | The reboot did not happen | `aws rds reboot-db-instance --region us-east-1 --db-instance-identifier r067-writer`, wait, rerun |
 | `create-integration` fails | Parameters not on, table bucket policy missing, or an unsupported engine version | Troubleshooting page "I cannot create an integration with Amazon S3 Tables" |
 
 ## Questions you may get

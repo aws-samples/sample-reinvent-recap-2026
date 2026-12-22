@@ -29,8 +29,8 @@ Athena now has a second SQL engine, DuckDB, in public preview. You choose it per
 |---|---|---|---|---|
 | 0:00 | Frame | "Same SQL, two engines, one account." | | |
 | 0:30 | Engines | "Athena lists DuckDB next to engine version 3." | `aws athena list-engine-versions --region us-east-1 --query 'EngineVersions[].SelectedEngineVersion'` | `Athena engine version 3`, `DuckDB`, ... |
-| 1:30 | Workgroup | "A DuckDB workgroup is one setting." | `aws athena get-work-group --work-group r035-duckdb --query WorkGroup.Configuration.EngineVersion` | `EffectiveEngineVersion: DuckDB` |
-| 2:30 | Override | "Or one flag on one query." | `aws athena start-query-execution --work-group r035-v3 --engine-version DuckDB --query-string "SELECT 1"` | A query execution ID |
+| 1:30 | Workgroup | "A DuckDB workgroup is one setting." | `aws athena get-work-group --region us-east-1 --work-group r035-duckdb --query WorkGroup.Configuration.EngineVersion` | `EffectiveEngineVersion: DuckDB` |
+| 2:30 | Override | "Or one flag on one query." | `aws athena start-query-execution --region us-east-1 --work-group r035-v3 --engine-version DuckDB --query-string "SELECT 1"` | A query execution ID |
 | 3:00 | Compare | "Now the real comparison on 20 million rows." | `./run.sh --real-aws --yes` (you confirmed the account in prep) | The table below |
 | 5:00 | Read it | Point at `EffectiveEngineVersion` rows, times, bytes scanned, equal checksums | | Both engines scan 330496011 bytes; DuckDB 2.2 s, v3 3.3 to 4.3 s in the verified run; identical checksums |
 | 6:00 | Close | Use cases below | | |

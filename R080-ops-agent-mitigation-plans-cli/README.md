@@ -35,7 +35,7 @@ scripts/inject_fault.sh                     # breaks the consumer, sends 12 orde
 scripts/run_agent.sh investigate            # starts the investigation, waits for the root cause and plan (5-8 min), prints the stages
 scripts/run_agent.sh webapp                 # the web app URL; run the plan stage by stage there (Allow, Mark as done)
 #   or, scripted: do the manual step yourself, then ask for the redrive and approve it from the terminal
-aws lambda update-function-configuration --function-name r080-orders-consumer --environment 'Variables={PAYMENT_MODE=live}'
+aws lambda update-function-configuration --region us-east-1 --function-name r080-orders-consumer --environment 'Variables={PAYMENT_MODE=live}'   # your region: from config.yaml
 scripts/run_agent.sh chat "I already set PAYMENT_MODE=live on r080-orders-consumer. Redrive r080-orders-dlq back to r080-orders with sqs:StartMessageMoveTask. Ask for my approval first. Keep it short."
 scripts/run_agent.sh approve                # approves exactly the operation and queue ARNs the agent asked for, single use
 scripts/run_agent.sh chat "Confirm the fix in one or two sentences."
