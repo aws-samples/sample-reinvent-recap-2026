@@ -1,0 +1,101 @@
+<template>
+  <style>
+    @font-face { font-family: "Ember Display"; src: url("assets/fonts/AmazonEmberDisplay_Lt.woff2") format("woff2"); font-weight: 300; }
+    @font-face { font-family: "Ember Display"; src: url("assets/fonts/AmazonEmberDisplay_Rg.woff2") format("woff2"); font-weight: 400; }
+    @font-face { font-family: "Ember Display"; src: url("assets/fonts/AmazonEmberDisplay_He.woff2") format("woff2"); font-weight: 800; }
+    @font-face { font-family: "Ember Mono"; src: url("assets/fonts/AmazonEmberMono_Rg.woff2") format("woff2"); font-weight: 400; }
+
+    #root { position: absolute; inset: 0; overflow: hidden; font-family: "Ember Display", sans-serif; color: #fff; }
+    .scene { position: absolute; inset: 0; }
+    .panel { position: absolute; left: 100px; top: 222px; width: 1720px; height: 720px; border-radius: 44px;
+      background: linear-gradient(135deg, rgba(255,255,255,0.075), rgba(255,255,255,0.02));
+      border: 2px solid rgba(255,255,255,0.10); }
+    .frame { position: absolute; left: 137px; top: 252px; width: 1036px; height: 660px; border-radius: 28px;
+      border: 3px solid #FF6200; background: #0A0B10; overflow: hidden; }
+    .col { position: absolute; left: 1230px; top: 252px; width: 540px; height: 660px; display: flex; flex-direction: column; justify-content: center; }
+    .stack { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; }
+    h1.hd { font-weight: 800; font-size: 64px; line-height: 1.08; letter-spacing: -0.015em; margin: 0; }
+    p.sub { font-weight: 400; font-size: 31px; line-height: 1.32; color: rgba(255,255,255,0.80); margin: 26px 0 0; }
+    .mono { font-family: "Ember Mono", monospace; text-transform: uppercase; letter-spacing: 0.06em; }
+    .tag { display: inline-block; align-self: flex-start; margin-top: 30px; padding: 10px 18px; border: 2px solid #FF6200; border-radius: 10px;
+      font-family: "Ember Mono", monospace; font-size: 28px; letter-spacing: 0.06em; text-transform: uppercase; color: #FF6200; }
+    .tag.g { border-color: #80DF67; color: #80DF67; }
+    .cap { position: absolute; font-family: "Ember Mono", monospace; font-size: 28px; letter-spacing: 0.08em; text-transform: uppercase; color: rgba(255,255,255,0.62); white-space: nowrap; }
+    .cell { position: absolute; width: 110px; height: 130px; border-radius: 14px; border: 3px dashed rgba(255,255,255,0.28); }
+    .cell i { position: absolute; inset: -3px; border-radius: 14px; background: #FCFCFD; opacity: 0; }
+    .cell.on i { opacity: 1; }
+    .cell.org i { background: #FF6200; }
+
+    .card { position: absolute; border: 2px solid rgba(255,255,255,0.22); border-radius: 16px; background: rgba(255,255,255,0.04); }
+    .ct { position: absolute; left: 26px; right: 26px; font-weight: 400; font-size: 32px; line-height: 1.25; color: #fff; }
+    .cm { position: absolute; left: 26px; right: 26px; font-family: "Ember Mono", monospace; font-size: 28px; letter-spacing: 0.02em; color: #FF6200; white-space: nowrap; }
+    .bar { position: absolute; left: 26px; height: 14px; border-radius: 7px; background: rgba(255,255,255,0.22); }
+    .chipg { position: absolute; padding: 8px 16px; border: 2px solid #80DF67; border-radius: 10px; font-family: "Ember Mono", monospace; font-size: 28px; letter-spacing: 0.06em; color: #80DF67; white-space: nowrap; }
+
+    .node { position: absolute; top: 120px; width: 260px; height: 140px; border-radius: 18px; border: 3px solid rgba(255,255,255,0.35); background: rgba(255,255,255,0.05); }
+    .node .nt { position: absolute; left: 0; right: 0; top: 26px; text-align: center; font-weight: 800; font-size: 34px; }
+    .node .nm { position: absolute; left: 0; right: 0; top: 82px; text-align: center; font-family: "Ember Mono", monospace; font-size: 28px; letter-spacing: 0.04em; color: rgba(255,255,255,0.62); }
+    .wire { position: absolute; top: 189px; width: 92px; height: 3px; background: rgba(255,255,255,0.35); }
+    .tok { position: absolute; left: 66px; top: 284px; width: 200px; height: 58px; border-radius: 29px; text-align: center; line-height: 54px;
+      font-family: "Ember Mono", monospace; font-size: 28px; letter-spacing: 0.04em; }
+    .log { position: absolute; left: 36px; font-family: "Ember Mono", monospace; font-size: 28px; letter-spacing: 0.02em; white-space: nowrap; }
+    
+  </style>
+  <div id="root" data-composition-id="enforce" data-width="1920" data-height="1080">
+    <div class="scene">
+      <div class="panel"></div>
+      <div id="enforce-frame" class="frame">
+      <div class="cap" style="left:36px; top:46px">Every call, every time</div>
+      <div id="enforce-n0" class="node" style="left:36px"><div class="nt">Agent</div><div class="nm">STRANDS</div></div>
+      <div class="wire" style="left:296px"></div>
+      <div id="enforce-n1" class="node" style="left:388px"><div class="nt">Gateway</div><div class="nm">POLICY</div></div>
+      <div class="wire" style="left:648px"></div>
+      <div id="enforce-n2" class="node" style="left:740px"><div class="nt">Refund tool</div><div class="nm">LAMBDA</div></div>
+      <div id="enforce-t1" class="tok" style="border:2px solid #80DF67; color:#80DF67">50 USD</div>
+      <div id="enforce-t2" class="tok" style="border:2px solid #FF6200; color:#FF6200">500 USD</div>
+      <div id="enforce-t3" class="tok" style="border:2px solid #80DF67; color:#80DF67">50 USD</div>
+      <div class="cap" style="left:36px; top:384px">Decision log · one line per call</div>
+      <div id="enforce-l1" class="log" style="top:438px; color:#80DF67">ALLOWED amount=50 · refund issued</div>
+      <div id="enforce-l2" class="log" style="top:498px; color:#FF6200">DENIED amount=500 · tool never ran</div>
+      <div id="enforce-l3" class="log" style="top:558px; color:#80DF67">ALLOWED amount=50 · refund issued</div>
+      </div>
+      <div class="col">
+        <div class="stack">
+          <h1 id="enforce-h" class="hd" style="opacity:0">The gateway decides, not the model.</h1>
+          <p id="enforce-p" class="sub" style="opacity:0">Every tool call meets the policy engine first, every time. A denied refund never reaches the refund tool, an AWS Lambda function.</p>
+          <div id="enforce-tag" class="tag" style="opacity:0">Enforce mode</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo(".scene", { opacity: 0 }, { opacity: 1, duration: 0.4, ease: "power2.out" }, 0);
+    tl.to(".scene", { opacity: 0, duration: 0.4, ease: "power2.in" }, 10.6);
+    tl.fromTo("#enforce-frame", { x: -30 }, { x: 0, duration: 0.7, ease: "power3.out" }, 0.1);
+    tl.fromTo("#enforce-h", { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: 0.6, ease: "power3.out" }, 0.5);
+    tl.fromTo("#enforce-p", { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: 0.6, ease: "power3.out" }, 1.0);
+    tl.fromTo("#enforce-tag", { opacity: 0 }, { opacity: 1, duration: 0.5 }, 1.6);
+    tl.fromTo("#enforce-n0, #enforce-n1, #enforce-n2", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.5, stagger: 0.2, ease: "power3.out" }, 0.3);
+    tl.fromTo("#enforce-t1", { opacity: 0, x: 0 }, { opacity: 1, duration: 0.25 }, 1.2);
+    tl.to("#enforce-t1", { x: 352, duration: 0.5, ease: "power2.inOut" }, 1.45);
+    tl.to("#enforce-t1", { x: 704, duration: 0.5, ease: "power2.inOut" }, 2.05);
+    tl.to("#enforce-n2", { borderColor: "#80DF67", duration: 0.2 }, 2.55);
+    tl.fromTo("#enforce-l1", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.3 }, 2.6);
+    tl.to("#enforce-t1", { opacity: 0, duration: 0.25 }, 2.9);
+    tl.to("#enforce-n2", { borderColor: "rgba(255,255,255,0.35)", duration: 0.3 }, 3.0);
+    tl.fromTo("#enforce-t2", { opacity: 0, x: 0 }, { opacity: 1, duration: 0.25 }, 3.2);
+    tl.to("#enforce-t2", { x: 352, duration: 0.5, ease: "power2.inOut" }, 3.45);
+    tl.to("#enforce-n1", { borderColor: "#FF6200", duration: 0.2 }, 3.95);
+    tl.to("#enforce-t2", { x: 332, duration: 0.08, yoyo: true, repeat: 3, ease: "none" }, 3.95);
+    tl.fromTo("#enforce-l2", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.3 }, 4.1);
+    tl.to("#enforce-t2", { opacity: 0, duration: 0.25 }, 4.6);
+    tl.to("#enforce-n1", { borderColor: "rgba(255,255,255,0.35)", duration: 0.3 }, 4.7);
+    tl.fromTo("#enforce-t3", { opacity: 0, x: 0 }, { opacity: 1, duration: 0.25 }, 4.9);
+    tl.to("#enforce-t3", { x: 352, duration: 0.5, ease: "power2.inOut" }, 5.15);
+    tl.to("#enforce-t3", { x: 704, duration: 0.5, ease: "power2.inOut" }, 5.75);
+    tl.to("#enforce-n2", { borderColor: "#80DF67", duration: 0.2 }, 6.25);
+    tl.fromTo("#enforce-l3", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.3 }, 6.3);
+    window.__timelines["enforce"] = tl;
+  </script>
+</template>
