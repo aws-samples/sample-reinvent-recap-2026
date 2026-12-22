@@ -2,6 +2,10 @@
 
 This is sample code, for non-production usage. You should work with your security and legal teams to meet your organizational security, regulatory and compliance requirements before deployment.
 
+<a href="video/r045-claude-managed-agents.mp4"><img src="video/r045-claude-managed-agents-poster.jpg" alt="Play the R045 video: Claude Managed Agents for Amazon Bedrock: a long-running agent in your account (66 s, no sound)" width="480"></a>
+
+**Video:** [r045-claude-managed-agents.mp4](video/r045-claude-managed-agents.mp4), 66 seconds, no sound. GitHub offers it as a download; open it in any video player. Scenes and sources: [video/README.md](video/README.md).
+
 > **Quick start**
 >
 > * **Shows:** Claude Managed Agents for Amazon Bedrock (preview): an agent reads `sales.csv` from S3, finds the top 3 products with Python in a container on AgentCore Runtime in your account, and writes a chart and `summary.md` back, shown as a step timeline plus the CloudTrail trail.

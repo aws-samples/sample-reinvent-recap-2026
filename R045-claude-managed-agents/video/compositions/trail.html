@@ -1,0 +1,79 @@
+<template>
+  <style>
+    @font-face { font-family: "Ember Display"; src: url("assets/fonts/AmazonEmberDisplay_Lt.woff2") format("woff2"); font-weight: 300; }
+    @font-face { font-family: "Ember Display"; src: url("assets/fonts/AmazonEmberDisplay_Rg.woff2") format("woff2"); font-weight: 400; }
+    @font-face { font-family: "Ember Display"; src: url("assets/fonts/AmazonEmberDisplay_He.woff2") format("woff2"); font-weight: 800; }
+    @font-face { font-family: "Ember Mono"; src: url("assets/fonts/AmazonEmberMono_Rg.woff2") format("woff2"); font-weight: 400; }
+
+    #root { position: absolute; inset: 0; overflow: hidden; font-family: "Ember Display", sans-serif; color: #fff; }
+    .scene { position: absolute; inset: 0; }
+    .panel { position: absolute; left: 100px; top: 222px; width: 1720px; height: 720px; border-radius: 44px;
+      background: linear-gradient(135deg, rgba(255,255,255,0.075), rgba(255,255,255,0.02));
+      border: 2px solid rgba(255,255,255,0.10); }
+    .frame { position: absolute; left: 137px; top: 252px; width: 1036px; height: 660px; border-radius: 28px;
+      border: 3px solid #FF6200; background: #0A0B10; overflow: hidden; }
+    .col { position: absolute; left: 1230px; top: 252px; width: 540px; height: 660px; display: flex; flex-direction: column; justify-content: center; }
+    .stack { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; }
+    h1.hd { font-weight: 800; font-size: 64px; line-height: 1.08; letter-spacing: -0.015em; margin: 0; }
+    p.sub { font-weight: 400; font-size: 31px; line-height: 1.32; color: rgba(255,255,255,0.80); margin: 26px 0 0; }
+    .mono { font-family: "Ember Mono", monospace; text-transform: uppercase; letter-spacing: 0.06em; }
+    .tag { display: inline-block; align-self: flex-start; margin-top: 30px; padding: 10px 18px; border: 2px solid #FF6200; border-radius: 10px;
+      font-family: "Ember Mono", monospace; font-size: 28px; letter-spacing: 0.06em; text-transform: uppercase; color: #FF6200; }
+    .tag.g { border-color: #80DF67; color: #80DF67; }
+    .cap { position: absolute; font-family: "Ember Mono", monospace; font-size: 28px; letter-spacing: 0.08em; text-transform: uppercase; color: rgba(255,255,255,0.62); white-space: nowrap; }
+    .cell { position: absolute; width: 110px; height: 130px; border-radius: 14px; border: 3px dashed rgba(255,255,255,0.28); }
+    .cell i { position: absolute; inset: -3px; border-radius: 14px; background: #FCFCFD; opacity: 0; }
+    .cell.on i { opacity: 1; }
+    .cell.org i { background: #FF6200; }
+
+    .row { position: absolute; left: 36px; width: 964px; height: 66px; border-radius: 14px; border: 3px dashed rgba(255,255,255,0.28);
+      font-family: "Ember Mono", monospace; font-size: 28px; line-height: 60px; letter-spacing: 0.02em; color: #fff; white-space: nowrap; }
+    .row span { position: absolute; left: 24px; top: 0; }
+    .row b { position: absolute; right: 22px; top: 11px; line-height: 38px; padding: 0 12px; border: 2px solid #80DF67; border-radius: 8px;
+      font-weight: 400; font-size: 28px; letter-spacing: 0.06em; color: #80DF67; }
+    .box { position: absolute; left: 36px; width: 964px; border-radius: 18px; border: 3px solid rgba(255,255,255,0.28); }
+    .ln { position: absolute; left: 28px; font-family: "Ember Mono", monospace; font-size: 28px; line-height: 40px; letter-spacing: 0.02em; color: #fff; white-space: nowrap; }
+    .ln em { white-space: pre; font-style: normal; color: rgba(255,255,255,0.62); }
+    .ln.o em { color: #FF6200; }
+    .ln.g em { color: #80DF67; }
+    .step { position: absolute; top: 400px; width: 250px; height: 110px; border-radius: 16px; border: 3px solid rgba(255,255,255,0.28);
+      font-family: "Ember Mono", monospace; font-size: 30px; line-height: 104px; letter-spacing: 0.08em; text-align: center; color: #fff; }
+    .step i { position: absolute; inset: -3px; border-radius: 16px; background: #FF6200; opacity: 0; }
+    .step span { position: relative; }
+    .arw { position: absolute; top: 400px; width: 107px; text-align: center; font-size: 48px; line-height: 110px; color: rgba(255,255,255,0.62); }
+
+  </style>
+  <div id="root" data-composition-id="trail" data-width="1920" data-height="1080">
+    <div class="scene">
+      <div class="panel"></div>
+      <div id="trail-frame" class="frame">
+      <div class="cap" style="left:36px; top:40px">AWS CloudTrail · event history</div>
+      <div id="tr-e0" class="box" style="top:96px; height:98px; opacity:0"><div class="ln" style="top:8px">CreateAnthropicSession</div><div class="ln" style="top:46px"><em>by your role session</em></div></div>
+      <div id="tr-e1" class="box" style="top:208px; height:98px; opacity:0"><div class="ln" style="top:8px">AssumeRole · ClaudeManagedAgentsSessionRole</div><div class="ln" style="top:46px"><em>by bedrock.amazonaws.com</em></div></div>
+      <div id="tr-e2" class="box" style="top:320px; height:98px; opacity:0"><div class="ln" style="top:8px">AssumeRole · CmaToolRunnerRuntimeRole</div><div class="ln" style="top:46px"><em>by bedrock-agentcore.amazonaws.com</em></div></div>
+      <div id="tr-e3" class="box" style="top:432px; height:98px; opacity:0"><div class="ln" style="top:8px">CreateAnthropicSessionConnection</div><div class="ln" style="top:46px"><em>as CmaToolRunnerRuntimeRole</em></div></div>
+      <div id="tr-end" class="cap" style="left:36px; top:560px; color:#80DF67; opacity:0">Every call attributed to your roles</div>
+      </div>
+      <div class="col">
+        <div class="stack">
+          <h1 id="trail-h" class="hd" style="opacity:0">Every step runs as your roles.</h1>
+          <p id="trail-p" class="sub" style="opacity:0">AWS CloudTrail shows the service taking on your session role, and the container working as your tool runner role.</p>
+          <div id="trail-tag" class="tag g" style="opacity:0">AWS CloudTrail</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo(".scene", { opacity: 0 }, { opacity: 1, duration: 0.4, ease: "power2.out" }, 0);
+    tl.to(".scene", { opacity: 0, duration: 0.4, ease: "power2.in" }, 10.6);
+    tl.fromTo("#trail-frame", { x: -30 }, { x: 0, duration: 0.7, ease: "power3.out" }, 0.1);
+    tl.fromTo("#trail-h", { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: 0.6, ease: "power3.out" }, 0.5);
+    tl.fromTo("#trail-p", { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: 0.6, ease: "power3.out" }, 1.0);
+    tl.fromTo("#trail-tag", { opacity: 0 }, { opacity: 1, duration: 0.5 }, 1.6);
+    tl.fromTo("#tr-e0, #tr-e1, #tr-e2, #tr-e3", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.4, stagger: 0.7 }, 1.4);
+    tl.to("#tr-e1, #tr-e2", { borderColor: "#80DF67", duration: 0.4 }, 4.4);
+    tl.fromTo("#tr-end", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 4.8);
+    window.__timelines["trail"] = tl;
+  </script>
+</template>
