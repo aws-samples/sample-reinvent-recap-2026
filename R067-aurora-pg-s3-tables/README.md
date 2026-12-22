@@ -4,7 +4,7 @@ This is sample code, for non-production usage. You should work with your securit
 
 <p align="center"><a href="video/r067-aurora-pg-s3-tables.mp4"><img src="video/r067-aurora-pg-s3-tables-poster.jpg" alt="Play the R067 video: Aurora PostgreSQL to S3 Tables integration (public preview) (64 s, no sound)" width="480"></a></p>
 
-**Video:** [r067-aurora-pg-s3-tables.mp4](video/r067-aurora-pg-s3-tables.mp4), 64 seconds, no sound. GitHub offers it as a download; open it in any video player. Scenes and sources: [video/README.md](video/README.md).
+**Video:** [r067-aurora-pg-s3-tables.mp4](video/r067-aurora-pg-s3-tables.mp4), 64 seconds, no sound. GitHub offers it as a download; open it in any video player.
 
 > **Quick start**
 >
