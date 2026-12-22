@@ -112,6 +112,7 @@ Demos are for learning and events, not for production.
 | R064 | [Aurora PostgreSQL: database branching (preview)](R064-aurora-pg-branching/) | Your AWS account; partial Emulator mode | Verified in us-east-2; Emulator has no branch APIs yet |
 | R067 | [Aurora PostgreSQL to S3 Tables: operational rows queryable in Athena with no pipeline](R067-aurora-pg-s3-tables/) | Your AWS account (Aurora Serverless v2, S3 Tables, Athena; preview) | Integration verified active (us-east-1); Athena step needs the S3 Tables analytics integration turned on |
 | R069 | [The new AWS Amplify: hosting, a PostgreSQL database and sign-in, in one service](R069-amplify-gen3-fullstack/) | Local Docker stack (no account) | Local run verified once; rerun pending |
+| R074 | [AI cost governance: a daily AI budget that alerts within minutes](R074-ai-cost-governance/) | Emulator rehearsal, or your AWS account (about USD 0.06 of Bedrock) | Verified (Emulator and us-east-1) |
 | R075 | [CloudWatch Omni agent experiments: a pass/fail gate for your agent in CI](R075-omni-agent-experiments/) | Your AWS account (Amazon Bedrock + AgentCore Evaluations, local agent) | Verified in AWS (us-west-2) |
 | R076 | [AWS Ops Agent code change risk analysis: catch a risky IAM change in a pull request](R076-ops-agent-code-risk/) | Your AWS account + a private GitHub repo; `cdk synth` locally | Built, live run blocked: GitHub connection is console-only |
 | R079 | [AWS Ops Agent constellations: one incident, three team Agent Spaces](R079-ops-agent-constellations/) | Your AWS account (Ops Agent) | Built, not yet deployed |
@@ -120,13 +121,12 @@ Demos are for learning and events, not for production.
 | R093 | [AWS Private CA service-affiliated mode](R093-private-ca-service-affiliated/) | Emulator (no account) | Verified on the Emulator |
 | R094 | [AWS Assurance: from sample resources with gaps to ranked findings](R094-assurance-compliance/) | Your AWS account (about USD 0.60 of APUs) | Built, not yet run live |
 | R095 | [AWS Continuum for software supply chain: stop a package before it installs](R095-continuum-supply-chain/) | Your AWS account (preview access); Emulator shows fail-open/closed only | Verified (real AWS and Emulator) |
+| R101 | [AWS Credential Daemon: AWS credentials sealed by your machine's hardware keystore](R101-credsd-hardware-backed-credentials/) | Your machine + your AWS sign-in (read-only calls) | Verified (macOS, credsd 0.3.0) |
 | R104 | [Amazon EBS multi-AZ volumes: fail over with one API call](R104-ebs-multi-az-volumes/) | Your AWS account | Verified in AWS |
 | R106 | [Amazon EBS TRIM: deleted data stays out of the next snapshot](R106-ebs-trim-snapshots/) | Your AWS account (one t4g.micro, no public IP) | Verified in us-west-2 |
-| R074 | [AI cost governance: a daily AI budget that alerts within minutes](R074-ai-cost-governance/) | Emulator rehearsal, or your AWS account (about USD 0.06 of Bedrock) | Verified (Emulator and us-east-1) |
-| R101 | [AWS Credential Daemon: AWS credentials sealed by your machine's hardware keystore](R101-credsd-hardware-backed-credentials/) | Your machine + your AWS sign-in (read-only calls) | Verified (macOS, credsd 0.3.0) |
 | R166 | [Lambda Web Functions: a plain Node.js web server, unchanged, on Lambda](R166-lambda-web-functions/) | Local, Emulator (no account), or your AWS account | Verified locally, on the Emulator and in us-east-1 |
-| R168 | [Strands harness: an assembled agent that builds AWS resources, on AWS Emulator](R168-strands-harness-emulator-agent/) | Emulator for everything the agent does, from a Docker container shell; Amazon Bedrock for the model | Verified (agent run, independent checks, escape test, container isolation test) |
 | R167 | [AWS Emulator: a local AWS you can reset, isolate and run in CI](R167-aws-emulator-local-sandbox/) | Emulator (no account) | Ready to try |
+| R168 | [Strands harness: an assembled agent that builds AWS resources, on AWS Emulator](R168-strands-harness-emulator-agent/) | Emulator for everything the agent does, from a Docker container shell; Amazon Bedrock for the model | Verified (agent run, independent checks, escape test, container isolation test) |
 
 ## Tear down
 
