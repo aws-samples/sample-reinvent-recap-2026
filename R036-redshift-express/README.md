@@ -4,7 +4,7 @@ Amazon Redshift Serverless with express configuration is a service-managed regio
 
 This is sample code, for non-production usage. You should work with your security and legal teams to meet your organizational security, regulatory and compliance requirements before deployment.
 
-<a href="video/r036-redshift-express.mp4"><img src="video/r036-redshift-express-poster.jpg" alt="Play the R036 video: Amazon Redshift Serverless express configuration: first query in seconds, no setup (66 s, no sound)" width="480"></a>
+<p align="center"><a href="video/r036-redshift-express.mp4"><img src="video/r036-redshift-express-poster.jpg" alt="Play the R036 video: Amazon Redshift Serverless express configuration: first query in seconds, no setup (66 s, no sound)" width="480"></a></p>
 
 **Video:** [r036-redshift-express.mp4](video/r036-redshift-express.mp4), 66 seconds, no sound. GitHub offers it as a download; open it in any video player. Scenes and sources: [video/README.md](video/README.md).
 
