@@ -4,7 +4,7 @@ This is sample code, for non-production usage. You should work with your securit
 
 **Status: Built, live run blocked: the GitHub connection is console-only and none exists in the test account.** Everything scriptable was run in us-west-2 on 8 December 2026: both stacks deployed, the private repo was created and pushed, then everything was torn down. The pull request review itself has not been seen yet, because connecting GitHub to Ops Agent needs a console sign-in and a GitHub App install that only a person can do (see "Connect GitHub").
 
-<a href="video/r076-ops-agent-code-risk.mp4"><img src="video/r076-ops-agent-code-risk-poster.jpg" alt="Play the R076 video: AWS Ops Agent code change risk analysis: catch a risky IAM change in a pull request (67 s, no sound)" width="480"></a>
+<p align="center"><a href="video/r076-ops-agent-code-risk.mp4"><img src="video/r076-ops-agent-code-risk-poster.jpg" alt="Play the R076 video: AWS Ops Agent code change risk analysis: catch a risky IAM change in a pull request (67 s, no sound)" width="480"></a></p>
 
 **Video:** [r076-ops-agent-code-risk.mp4](video/r076-ops-agent-code-risk.mp4), 67 seconds, no sound. GitHub offers it as a download; open it in any video player. Scenes and sources: [video/README.md](video/README.md).
 
