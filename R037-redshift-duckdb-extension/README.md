@@ -2,6 +2,10 @@
 
 This is sample code, for non-production usage. You should work with your security and legal teams to meet your organizational security, regulatory and compliance requirements before deployment.
 
+<a href="video/r037-redshift-duckdb-extension.mp4"><img src="video/r037-redshift-duckdb-extension-poster.jpg" alt="Play the R037 video: Amazon Redshift extension for DuckDB: join a warehouse table with a CSV on your laptop (66 s, no sound)" width="480"></a>
+
+**Video:** [r037-redshift-duckdb-extension.mp4](video/r037-redshift-duckdb-extension.mp4), 66 seconds, no sound. GitHub offers it as a download; open it in any video player. Scenes and sources: [video/README.md](video/README.md).
+
 > **Quick start**
 >
 > * **Shows:** the Amazon Redshift extension for DuckDB joins a Redshift Serverless query result with a CSV on the laptop in one SQL statement and writes the result to Parquet.
