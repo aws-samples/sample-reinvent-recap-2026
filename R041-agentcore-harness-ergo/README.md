@@ -2,6 +2,10 @@
 
 This is sample code, for non-production usage. You should work with your security and legal teams to meet your organizational security, regulatory and compliance requirements before deployment.
 
+<a href="video/r041-agentcore-harness-ergo.mp4"><img src="video/r041-agentcore-harness-ergo-poster.jpg" alt="Play the R041 video: AgentCore harness: override the Amazon Ergo model ID for one invocation, mid-session (66 s, no sound)" width="480"></a>
+
+**Video:** [r041-agentcore-harness-ergo.mp4](video/r041-agentcore-harness-ergo.mp4), 66 seconds, no sound. GitHub offers it as a download; open it in any video player. Scenes and sources: [video/README.md](video/README.md).
+
 > **Quick start**
 >
 > * **Shows:** an Amazon Bedrock AgentCore harness runs three turns in one session; the harness default is Amazon Ergo on the US profile (`us.amazon.ergo-1.0`); only turn 2 switches to the Global profile (`global.amazon.ergo-1.0`) through a per-call `InvokeHarness` model override, and turn 3 still recalls the secret word.
