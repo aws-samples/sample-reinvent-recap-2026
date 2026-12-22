@@ -6,7 +6,7 @@ This is sample code, for non-production usage. You should work with your securit
 
 <p align="center"><a href="video/r048-greenlight-agent-rules.mp4"><img src="video/r048-greenlight-agent-rules-poster.jpg" alt="Play the R048 video: AWS Greenlight: generate, review and enforce rules for an agent (65 s, no sound)" width="480"></a></p>
 
-**Video:** [r048-greenlight-agent-rules.mp4](video/r048-greenlight-agent-rules.mp4), 65 seconds, no sound. GitHub offers it as a download; open it in any video player. Scenes and sources: [video/README.md](video/README.md).
+**Video:** [r048-greenlight-agent-rules.mp4](video/r048-greenlight-agent-rules.mp4), 65 seconds, no sound. GitHub offers it as a download; open it in any video player.
 
 > **Quick start**
 >
