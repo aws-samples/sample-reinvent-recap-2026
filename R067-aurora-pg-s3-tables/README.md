@@ -2,6 +2,10 @@
 
 This is sample code, for non-production usage. You should work with your security and legal teams to meet your organizational security, regulatory and compliance requirements before deployment.
 
+<a href="video/r067-aurora-pg-s3-tables.mp4"><img src="video/r067-aurora-pg-s3-tables-poster.jpg" alt="Play the R067 video: Aurora PostgreSQL to S3 Tables integration (public preview) (64 s, no sound)" width="480"></a>
+
+**Video:** [r067-aurora-pg-s3-tables.mp4](video/r067-aurora-pg-s3-tables.mp4), 64 seconds, no sound. GitHub offers it as a download; open it in any video player. Scenes and sources: [video/README.md](video/README.md).
+
 > **Quick start**
 >
 > * **Shows:** Aurora PostgreSQL to Amazon S3 Tables integration (preview); the audience sees a row inserted in PostgreSQL appear in an Athena query on the Iceberg table, with the `ssn` column left out.
