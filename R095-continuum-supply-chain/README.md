@@ -2,7 +2,7 @@
 
 This is sample code, for non-production usage. You should work with your security and legal teams to meet your organizational security, regulatory and compliance requirements before deployment.
 
-<a href="video/r095-continuum-supply-chain.mp4"><img src="video/r095-continuum-supply-chain-poster.jpg" alt="Play the R095 video: AWS Continuum for software supply chain: stop a package before it installs (68 s, no sound)" width="480"></a>
+<p align="center"><a href="video/r095-continuum-supply-chain.mp4"><img src="video/r095-continuum-supply-chain-poster.jpg" alt="Play the R095 video: AWS Continuum for software supply chain: stop a package before it installs (68 s, no sound)" width="480"></a></p>
 
 **Video:** [r095-continuum-supply-chain.mp4](video/r095-continuum-supply-chain.mp4), 68 seconds, no sound. GitHub offers it as a download; open it in any video player. Scenes and sources: [video/README.md](video/README.md).
 
