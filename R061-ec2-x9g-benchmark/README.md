@@ -4,7 +4,7 @@ This is sample code, for non-production usage. You should work with your securit
 
 <p align="center"><a href="video/r061-ec2-x9g-benchmark.mp4"><img src="video/r061-ec2-x9g-benchmark-poster.jpg" alt="Play the R061 video: Amazon EC2 X9g vs X8g: memory bandwidth in 5 minutes (69 s, no sound)" width="480"></a></p>
 
-**Video:** [r061-ec2-x9g-benchmark.mp4](video/r061-ec2-x9g-benchmark.mp4), 69 seconds, no sound. GitHub offers it as a download; open it in any video player. Scenes and sources: [video/README.md](video/README.md).
+**Video:** [r061-ec2-x9g-benchmark.mp4](video/r061-ec2-x9g-benchmark.mp4), 69 seconds, no sound. GitHub offers it as a download; open it in any video player.
 
 > **Quick start**
 >
