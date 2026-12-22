@@ -1,0 +1,80 @@
+<template>
+  <style>
+    @font-face { font-family: "Ember Display"; src: url("assets/fonts/AmazonEmberDisplay_Lt.woff2") format("woff2"); font-weight: 300; }
+    @font-face { font-family: "Ember Display"; src: url("assets/fonts/AmazonEmberDisplay_Rg.woff2") format("woff2"); font-weight: 400; }
+    @font-face { font-family: "Ember Display"; src: url("assets/fonts/AmazonEmberDisplay_He.woff2") format("woff2"); font-weight: 800; }
+    @font-face { font-family: "Ember Mono"; src: url("assets/fonts/AmazonEmberMono_Rg.woff2") format("woff2"); font-weight: 400; }
+
+    #root { position: absolute; inset: 0; overflow: hidden; font-family: "Ember Display", sans-serif; color: #fff; }
+    .scene { position: absolute; inset: 0; }
+    .panel { position: absolute; left: 100px; top: 222px; width: 1720px; height: 720px; border-radius: 44px;
+      background: linear-gradient(135deg, rgba(255,255,255,0.075), rgba(255,255,255,0.02));
+      border: 2px solid rgba(255,255,255,0.10); }
+    .frame { position: absolute; left: 137px; top: 252px; width: 1036px; height: 660px; border-radius: 28px;
+      border: 3px solid #FF6200; background: #0A0B10; overflow: hidden; }
+    .col { position: absolute; left: 1230px; top: 252px; width: 540px; height: 660px; display: flex; flex-direction: column; justify-content: center; }
+    .stack { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; }
+    h1.hd { font-weight: 800; font-size: 64px; line-height: 1.08; letter-spacing: -0.015em; margin: 0; }
+    p.sub { font-weight: 400; font-size: 31px; line-height: 1.32; color: rgba(255,255,255,0.80); margin: 26px 0 0; }
+    .mono { font-family: "Ember Mono", monospace; text-transform: uppercase; letter-spacing: 0.06em; }
+    .tag { display: inline-block; align-self: flex-start; margin-top: 30px; padding: 10px 18px; border: 2px solid #FF6200; border-radius: 10px;
+      font-family: "Ember Mono", monospace; font-size: 28px; letter-spacing: 0.06em; text-transform: uppercase; color: #FF6200; }
+    .tag.g { border-color: #80DF67; color: #80DF67; }
+    .cap { position: absolute; font-family: "Ember Mono", monospace; font-size: 28px; letter-spacing: 0.08em; text-transform: uppercase; color: rgba(255,255,255,0.62); white-space: nowrap; }
+    .cell { position: absolute; width: 110px; height: 130px; border-radius: 14px; border: 3px dashed rgba(255,255,255,0.28); }
+    .cell i { position: absolute; inset: -3px; border-radius: 14px; background: #FCFCFD; opacity: 0; }
+    .cell.on i { opacity: 1; }
+    .cell.org i { background: #FF6200; }
+
+    .row { position: absolute; left: 36px; width: 964px; height: 96px; border: 3px solid rgba(255,255,255,0.28); border-radius: 14px;
+      font-family: "Ember Mono", monospace; font-size: 28px; display: flex; align-items: center; justify-content: space-between; padding: 0 26px; white-space: nowrap; }
+    .row .st { letter-spacing: 0.06em; text-transform: uppercase; }
+    .ln { position: absolute; left: 36px; font-family: "Ember Mono", monospace; font-size: 28px; white-space: nowrap; color: #fff; }
+    .ln b { display: inline-block; width: 120px; font-weight: 400; color: rgba(255,255,255,0.55); }
+    .chip { position: absolute; top: 100px; width: 300px; height: 70px; border: 3px solid #FF6200; border-radius: 12px; color: #FF6200;
+      font-family: "Ember Mono", monospace; font-size: 28px; display: flex; align-items: center; justify-content: center; }
+
+  </style>
+  <div id="root" data-composition-id="hook" data-width="1920" data-height="1080">
+    <div class="scene">
+      <div class="panel"></div>
+      <div id="hook-frame" class="frame">
+      <div class="cap" style="left:36px; top:46px">pytest</div>
+      <div id="hook-r0" class="row" style="top:110px; opacity:0"><span>test_even_split</span><span class="st" style="color:#80DF67">Pass</span></div>
+      <div id="hook-r1" class="row" style="top:230px; border-color:#FF6200; opacity:0"><span>test_every_crown_is_handed_out</span>
+        <span id="hook-fail" class="st" style="color:#FF6200">Fail</span><span id="hook-pass" class="st" style="color:#80DF67; position:absolute; right:26px; opacity:0">Pass</span></div>
+      <div id="hook-r2" class="row" style="top:350px; opacity:0"><span>test_empty_party_is_rejected</span><span class="st" style="color:#80DF67">Pass</span></div>
+      <div id="hook-lbl1" class="cap" style="left:36px; top:520px; color:#FF6200; opacity:0">One test is red</div>
+      <div id="hook-lbl2" class="cap" style="left:36px; top:520px; color:#80DF67; opacity:0">A fix is ready to review</div>
+      </div>
+      <div class="col">
+        <div id="hook-t1" class="stack">
+          <h1 id="hook-h1" class="hd" style="opacity:0">A test turns red.</h1>
+          <h1 id="hook-h2" class="hd" style="opacity:0; margin-top:28px">Someone has to find out why.</h1>
+        </div>
+        <div id="hook-t2" class="stack" style="opacity:0">
+          <h1 class="hd">A model drafts the fix.</h1>
+          <p class="sub">Teams review a ready fix, not a blank page.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo(".scene", { opacity: 0 }, { opacity: 1, duration: 0.4, ease: "power2.out" }, 0);
+    tl.to(".scene", { opacity: 0, duration: 0.4, ease: "power2.in" }, 8.8);
+    tl.fromTo("#hook-frame", { x: -30 }, { x: 0, duration: 0.7, ease: "power3.out" }, 0.1);
+    tl.fromTo("#hook-r0, #hook-r1, #hook-r2", { opacity: 0 }, { opacity: 1, duration: 0.4, stagger: 0.25 }, 0.3);
+    tl.fromTo("#hook-h1", { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: 0.6, ease: "power3.out" }, 0.3);
+    tl.fromTo("#hook-lbl1", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 1.2);
+    tl.fromTo("#hook-h2", { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: 0.6, ease: "power3.out" }, 1.6);
+    tl.to("#hook-t1", { opacity: 0, duration: 0.4 }, 4.5);
+    tl.fromTo("#hook-t2", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" }, 4.9);
+    tl.to("#hook-lbl1", { opacity: 0, duration: 0.3 }, 5.4);
+    tl.to("#hook-fail", { opacity: 0, duration: 0.3 }, 5.4);
+    tl.to("#hook-pass", { opacity: 1, duration: 0.3 }, 5.7);
+    tl.to("#hook-r1", { borderColor: "#80DF67", duration: 0.3 }, 5.7);
+    tl.fromTo("#hook-lbl2", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 5.9);
+    window.__timelines["hook"] = tl;
+  </script>
+</template>

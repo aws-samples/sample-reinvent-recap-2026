@@ -5,6 +5,10 @@ This is sample code, for non-production usage. You should work with your securit
 > [!CAUTION]
 > **The test sandbox works on macOS only.** It uses macOS `sandbox-exec`. On Linux and Windows there is no sandbox: with `--allow-unsandboxed`, the code and tests the model writes run with access to your home directory, `~/.aws`, the network and any instance credentials. Use `--allow-unsandboxed` only on a disposable host that has no credentials except a role that can call Bedrock and nothing else.
 
+<a href="video/r040-ergo-bedrock.mp4"><img src="video/r040-ergo-bedrock-poster.jpg" alt="Play the R040 video: Amazon Ergo on Amazon Bedrock: an open-weight model fixes a failing test (66 s, no sound)" width="480"></a>
+
+**Video:** [r040-ergo-bedrock.mp4](video/r040-ergo-bedrock.mp4), 66 seconds, no sound. GitHub offers it as a download; open it in any video player. Scenes and sources: [video/README.md](video/README.md).
+
 > **Quick start**
 >
 > * **Shows:** Amazon Ergo on Amazon Bedrock gets three tools through the Converse API, fixes a failing test in a copy of a small repo, and prints each tool call, the diff, the pytest result, tokens and estimated cost.
