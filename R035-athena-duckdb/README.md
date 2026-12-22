@@ -2,6 +2,10 @@
 
 This is sample code, for non-production usage. You should work with your security and legal teams to meet your organizational security, regulatory and compliance requirements before deployment.
 
+<a href="video/r035-athena-duckdb.mp4"><img src="video/r035-athena-duckdb-poster.jpg" alt="Play the R035 video: Amazon Athena powered by DuckDB: one query, two engines (55 s, no sound)" width="480"></a>
+
+**Video:** [r035-athena-duckdb.mp4](video/r035-athena-duckdb.mp4), 55 seconds, no sound. GitHub offers it as a download; open it in any video player. Scenes and sources: [video/README.md](video/README.md).
+
 > **Quick start**
 >
 > * **Shows:** Amazon Athena runs the same aggregation over a 20 million row Parquet table on engine version 3 and on DuckDB, and a table prints each engine's time, bytes scanned and a matching result checksum.
