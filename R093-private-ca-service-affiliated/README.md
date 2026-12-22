@@ -6,7 +6,7 @@ AWS Private CA has a third operating mode, `SERVICE_AFFILIATED` (generally avail
 
 This demo creates a general-purpose CA and a service-affiliated CA, compares them, associates a resource, and then probes what the Emulator enforces and what it accepts. It ends with a plain statement of both lists.
 
-<a href="video/r093-private-ca-service-affiliated.mp4"><img src="video/r093-private-ca-service-affiliated-poster.jpg" alt="Play the R093 video: AWS Private CA service-affiliated mode (64 s, no sound)" width="480"></a>
+<p align="center"><a href="video/r093-private-ca-service-affiliated.mp4"><img src="video/r093-private-ca-service-affiliated-poster.jpg" alt="Play the R093 video: AWS Private CA service-affiliated mode (64 s, no sound)" width="480"></a></p>
 
 **Video:** [r093-private-ca-service-affiliated.mp4](video/r093-private-ca-service-affiliated.mp4), 64 seconds, no sound. GitHub offers it as a download; open it in any video player. Scenes and sources: [video/README.md](video/README.md).
 
