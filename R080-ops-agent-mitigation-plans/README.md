@@ -10,6 +10,10 @@ The so-what: no change runs without approval, each change uses a role limited to
 
 Runs on real AWS only. AWS Emulator is not used.
 
+<a href="video/r080-ops-agent-mitigation-plans.mp4"><img src="video/r080-ops-agent-mitigation-plans-poster.jpg" alt="Play the R080 video: AWS Ops Agent directed mitigation plans: approve each fix stage by stage (67 s, no sound)" width="480"></a>
+
+**Video:** [r080-ops-agent-mitigation-plans.mp4](video/r080-ops-agent-mitigation-plans.mp4), 67 seconds, no sound. GitHub offers it as a download; open it in any video player. Scenes and sources: [video/README.md](video/README.md).
+
 > **Quick start**
 >
 > * **Shows:** AWS Ops Agent directed mitigation plans: the agent investigates a filled DLQ, then runs a fix plan one approved stage at a time in the web app.
