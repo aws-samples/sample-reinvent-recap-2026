@@ -2,6 +2,10 @@
 
 This is sample code, for non-production usage. You should work with your security and legal teams to meet your organizational security, regulatory and compliance requirements before deployment.
 
+<a href="video/r074-ai-cost-governance.mp4"><img src="video/r074-ai-cost-governance-poster.jpg" alt="Play the R074 video: AWS Billing and Cost Management: AI cost governance (66 s, no sound)" width="480"></a>
+
+**Video:** [r074-ai-cost-governance.mp4](video/r074-ai-cost-governance.mp4), 66 seconds, no sound. GitHub offers it as a download; open it in any video player. Scenes and sources: [video/README.md](video/README.md).
+
 > **Quick start**
 >
 > * **Shows:** AWS Billing and Cost Management AI cost budgets; the audience sees a daily budget for Bedrock inference, a 20-request Bedrock burst, the budget's spend rising and the 100% alert arriving in an SQS inbox minutes later.
