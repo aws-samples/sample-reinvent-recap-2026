@@ -2,6 +2,10 @@
 
 This is sample code, for non-production usage. You should work with your security and legal teams to meet your organizational security, regulatory and compliance requirements before deployment.
 
+<a href="video/r104-ebs-multi-az-volumes.mp4"><img src="video/r104-ebs-multi-az-volumes-poster.jpg" alt="Play the R104 video: Amazon EBS multi-AZ volumes: fail over with one API call (64 s, no sound)" width="480"></a>
+
+**Video:** [r104-ebs-multi-az-volumes.mp4](video/r104-ebs-multi-az-volumes.mp4), 64 seconds, no sound. GitHub offers it as a download; open it in any video player. Scenes and sources: [video/README.md](video/README.md).
+
 > **Quick start**
 >
 > * **Shows:** Amazon EBS multi-AZ volumes: one `FailoverVolumes` call swaps the active and standby Availability Zones of a 1 GiB gp3 volume, same volume ID, with each step timed.
