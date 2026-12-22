@@ -4,7 +4,7 @@ This is sample code, for non-production usage. You should work with your securit
 
 **Status: Verified in us-west-2 (8 December 2026).** `./verify.sh` printed `PASS`: Agent B answered 10,976.03, the same as the pandas check, and cited `docs/metric_definitions.md`. Agent A, without AWS Context, answered 16,887.05. `./teardown.sh` then deleted the Agent Context and everything else, and its sweep printed `Nothing left.` The AWS Emulator isn't used.
 
-<a href="video/r049-aws-context-agent.mp4"><img src="video/r049-aws-context-agent-poster.jpg" alt="Play the R049 video: AWS Context: an agent that knows what &quot;active customer&quot; means (67 s, no sound)" width="480"></a>
+<p align="center"><a href="video/r049-aws-context-agent.mp4"><img src="video/r049-aws-context-agent-poster.jpg" alt="Play the R049 video: AWS Context: an agent that knows what &quot;active customer&quot; means (67 s, no sound)" width="480"></a></p>
 
 **Video:** [r049-aws-context-agent.mp4](video/r049-aws-context-agent.mp4), 67 seconds, no sound. GitHub offers it as a download; open it in any video player. Scenes and sources: [video/README.md](video/README.md).
 
