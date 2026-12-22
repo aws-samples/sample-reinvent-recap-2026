@@ -1,0 +1,78 @@
+<template>
+  <style>
+    @font-face { font-family: "Ember Display"; src: url("assets/fonts/AmazonEmberDisplay_Lt.woff2") format("woff2"); font-weight: 300; }
+    @font-face { font-family: "Ember Display"; src: url("assets/fonts/AmazonEmberDisplay_Rg.woff2") format("woff2"); font-weight: 400; }
+    @font-face { font-family: "Ember Display"; src: url("assets/fonts/AmazonEmberDisplay_He.woff2") format("woff2"); font-weight: 800; }
+    @font-face { font-family: "Ember Mono"; src: url("assets/fonts/AmazonEmberMono_Rg.woff2") format("woff2"); font-weight: 400; }
+
+    #root { position: absolute; inset: 0; overflow: hidden; font-family: "Ember Display", sans-serif; color: #fff; }
+    .scene { position: absolute; inset: 0; }
+    .panel { position: absolute; left: 100px; top: 222px; width: 1720px; height: 720px; border-radius: 44px;
+      background: linear-gradient(135deg, rgba(255,255,255,0.075), rgba(255,255,255,0.02));
+      border: 2px solid rgba(255,255,255,0.10); }
+    .frame { position: absolute; left: 137px; top: 252px; width: 1036px; height: 660px; border-radius: 28px;
+      border: 3px solid #FF6200; background: #0A0B10; overflow: hidden; }
+    .col { position: absolute; left: 1230px; top: 252px; width: 540px; height: 660px; display: flex; flex-direction: column; justify-content: center; }
+    .stack { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; }
+    h1.hd { font-weight: 800; font-size: 64px; line-height: 1.08; letter-spacing: -0.015em; margin: 0; }
+    p.sub { font-weight: 400; font-size: 31px; line-height: 1.32; color: rgba(255,255,255,0.80); margin: 26px 0 0; }
+    .mono { font-family: "Ember Mono", monospace; text-transform: uppercase; letter-spacing: 0.06em; }
+    .tag { display: inline-block; align-self: flex-start; margin-top: 30px; padding: 10px 18px; border: 2px solid #FF6200; border-radius: 10px;
+      font-family: "Ember Mono", monospace; font-size: 28px; letter-spacing: 0.06em; text-transform: uppercase; color: #FF6200; }
+    .tag.g { border-color: #80DF67; color: #80DF67; }
+    .cap { position: absolute; font-family: "Ember Mono", monospace; font-size: 28px; letter-spacing: 0.08em; text-transform: uppercase; color: rgba(255,255,255,0.62); white-space: nowrap; }
+    .cell { position: absolute; width: 110px; height: 130px; border-radius: 14px; border: 3px dashed rgba(255,255,255,0.28); }
+    .cell i { position: absolute; inset: -3px; border-radius: 14px; background: #FCFCFD; opacity: 0; }
+    .cell.on i { opacity: 1; }
+    .cell.org i { background: #FF6200; }
+
+    .box { position: absolute; height: 130px; border-radius: 14px; border: 3px dashed rgba(255,255,255,0.28);
+      display: flex; flex-direction: column; justify-content: center; padding: 0 24px; box-sizing: border-box;
+      font-family: "Ember Mono", monospace; font-size: 28px; letter-spacing: 0.04em; color: #fff; white-space: nowrap; }
+    .box small { font-size: 28px; color: rgba(255,255,255,0.62); text-transform: uppercase; letter-spacing: 0.08em; margin-top: 6px; }
+    .box .fl { position: absolute; inset: -3px; border-radius: 14px; opacity: 0; }
+    .box span, .box small { position: relative; }
+    .box.ok .fl { background: rgba(128,223,103,0.16); border: 3px solid #80DF67; }
+    .box.no .fl { background: rgba(255,98,0,0.16); border: 3px solid #FF6200; }
+    .box.wh .fl { background: rgba(252,252,253,0.12); border: 3px solid #FCFCFD; }
+    .arr { position: absolute; font-weight: 800; font-size: 56px; line-height: 130px; color: rgba(255,255,255,0.75); }
+
+  </style>
+  <div id="root" data-composition-id="narrow" data-width="1920" data-height="1080">
+    <div class="scene">
+      <div class="panel"></div>
+      <div id="narrow-frame" class="frame">
+      <div class="cap" style="left:36px; top:46px">Full session · temporary keys</div>
+      <div id="nar-f1" class="box ok" style="left:36px; top:100px; width:466px"><i class="fl"></i><span>ListAllMyBuckets</span><small>allowed</small></div>
+      <div id="nar-f2" class="box ok" style="left:534px; top:100px; width:466px"><i class="fl"></i><span>DescribeRegions</span><small>allowed</small></div>
+      <div id="nar-b0" class="cap" style="left:36px; top:250px; color:#fff; opacity:0">Every session comes with an expiry</div>
+      <div class="cap" style="left:36px; top:370px">Narrowed with --policy</div>
+      <div id="nar-n1" class="box ok" style="left:36px; top:424px; width:466px"><i class="fl"></i><span>ListAllMyBuckets</span><small>allowed</small></div>
+      <div id="nar-n2" class="box no" style="left:534px; top:424px; width:466px"><i class="fl"></i><span>DescribeRegions</span><small>refused</small></div>
+      <div id="nar-b1" class="cap" style="left:36px; top:586px; color:#FF6200; opacity:0">AWS refuses it, whatever the tool does</div>
+      </div>
+      <div class="col">
+        <div class="stack">
+          <h1 id="narrow-h" class="hd" style="opacity:0">Give a tool less than your role.</h1>
+          <p id="narrow-p" class="sub" style="opacity:0">Every fetch returns a temporary session. Add a policy to the fetch, and AWS refuses anything outside it.</p>
+          <div id="narrow-tag" class="tag" style="opacity:0">Scope-down policy</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo(".scene", { opacity: 0 }, { opacity: 1, duration: 0.4, ease: "power2.out" }, 0);
+    tl.to(".scene", { opacity: 0, duration: 0.4, ease: "power2.in" }, 10.6);
+    tl.fromTo("#narrow-frame", { x: -30 }, { x: 0, duration: 0.7, ease: "power3.out" }, 0.1);
+    tl.fromTo("#narrow-h", { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: 0.6, ease: "power3.out" }, 0.5);
+    tl.fromTo("#narrow-p", { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: 0.6, ease: "power3.out" }, 1.0);
+    tl.fromTo("#narrow-tag", { opacity: 0 }, { opacity: 1, duration: 0.5 }, 1.6);
+    tl.fromTo("#nar-f1 .fl, #nar-f2 .fl", { opacity: 0 }, { opacity: 1, duration: 0.4, stagger: 0.3 }, 1.2);
+    tl.fromTo("#nar-b0", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 2.0);
+    tl.fromTo("#nar-n1 .fl", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 3.4);
+    tl.fromTo("#nar-n2 .fl", { opacity: 0, scale: 1.04 }, { opacity: 1, scale: 1, duration: 0.5, ease: "power3.out" }, 4.2);
+    tl.fromTo("#nar-b1", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 5.0);
+    window.__timelines["narrow"] = tl;
+  </script>
+</template>

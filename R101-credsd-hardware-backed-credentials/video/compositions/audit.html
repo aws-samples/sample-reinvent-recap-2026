@@ -1,0 +1,87 @@
+<template>
+  <style>
+    @font-face { font-family: "Ember Display"; src: url("assets/fonts/AmazonEmberDisplay_Lt.woff2") format("woff2"); font-weight: 300; }
+    @font-face { font-family: "Ember Display"; src: url("assets/fonts/AmazonEmberDisplay_Rg.woff2") format("woff2"); font-weight: 400; }
+    @font-face { font-family: "Ember Display"; src: url("assets/fonts/AmazonEmberDisplay_He.woff2") format("woff2"); font-weight: 800; }
+    @font-face { font-family: "Ember Mono"; src: url("assets/fonts/AmazonEmberMono_Rg.woff2") format("woff2"); font-weight: 400; }
+
+    #root { position: absolute; inset: 0; overflow: hidden; font-family: "Ember Display", sans-serif; color: #fff; }
+    .scene { position: absolute; inset: 0; }
+    .panel { position: absolute; left: 100px; top: 222px; width: 1720px; height: 720px; border-radius: 44px;
+      background: linear-gradient(135deg, rgba(255,255,255,0.075), rgba(255,255,255,0.02));
+      border: 2px solid rgba(255,255,255,0.10); }
+    .frame { position: absolute; left: 137px; top: 252px; width: 1036px; height: 660px; border-radius: 28px;
+      border: 3px solid #FF6200; background: #0A0B10; overflow: hidden; }
+    .col { position: absolute; left: 1230px; top: 252px; width: 540px; height: 660px; display: flex; flex-direction: column; justify-content: center; }
+    .stack { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; }
+    h1.hd { font-weight: 800; font-size: 64px; line-height: 1.08; letter-spacing: -0.015em; margin: 0; }
+    p.sub { font-weight: 400; font-size: 31px; line-height: 1.32; color: rgba(255,255,255,0.80); margin: 26px 0 0; }
+    .mono { font-family: "Ember Mono", monospace; text-transform: uppercase; letter-spacing: 0.06em; }
+    .tag { display: inline-block; align-self: flex-start; margin-top: 30px; padding: 10px 18px; border: 2px solid #FF6200; border-radius: 10px;
+      font-family: "Ember Mono", monospace; font-size: 28px; letter-spacing: 0.06em; text-transform: uppercase; color: #FF6200; }
+    .tag.g { border-color: #80DF67; color: #80DF67; }
+    .cap { position: absolute; font-family: "Ember Mono", monospace; font-size: 28px; letter-spacing: 0.08em; text-transform: uppercase; color: rgba(255,255,255,0.62); white-space: nowrap; }
+    .cell { position: absolute; width: 110px; height: 130px; border-radius: 14px; border: 3px dashed rgba(255,255,255,0.28); }
+    .cell i { position: absolute; inset: -3px; border-radius: 14px; background: #FCFCFD; opacity: 0; }
+    .cell.on i { opacity: 1; }
+    .cell.org i { background: #FF6200; }
+
+    .box { position: absolute; height: 130px; border-radius: 14px; border: 3px dashed rgba(255,255,255,0.28);
+      display: flex; flex-direction: column; justify-content: center; padding: 0 24px; box-sizing: border-box;
+      font-family: "Ember Mono", monospace; font-size: 28px; letter-spacing: 0.04em; color: #fff; white-space: nowrap; }
+    .box small { font-size: 28px; color: rgba(255,255,255,0.62); text-transform: uppercase; letter-spacing: 0.08em; margin-top: 6px; }
+    .box .fl { position: absolute; inset: -3px; border-radius: 14px; opacity: 0; }
+    .box span, .box small { position: relative; }
+    .box.ok .fl { background: rgba(128,223,103,0.16); border: 3px solid #80DF67; }
+    .box.no .fl { background: rgba(255,98,0,0.16); border: 3px solid #FF6200; }
+    .box.wh .fl { background: rgba(252,252,253,0.12); border: 3px solid #FCFCFD; }
+    .arr { position: absolute; font-weight: 800; font-size: 56px; line-height: 130px; color: rgba(255,255,255,0.75); }
+
+  </style>
+  <div id="root" data-composition-id="audit" data-width="1920" data-height="1080">
+    <div class="scene">
+      <div class="panel"></div>
+      <div id="audit-frame" class="frame">
+      <div class="cap" style="left:36px; top:46px; color:#FF6200">Illustration · each request</div>
+      <div id="aud-q" class="box wh" style="left:36px; top:100px; width:300px"><i class="fl"></i><span>creds get</span></div>
+      <div id="aud-r" class="arr" style="left:352px; top:100px">&rarr;</div>
+      <div id="aud-s" class="box ok" style="left:432px; top:100px; width:568px"><i class="fl"></i><span>session</span><small>temporary, with an expiry</small></div>
+      <div class="cap" style="left:36px; top:256px">Audit log · one line per request</div>
+      <div id="aud-l0" class="box wh" style="left:36px; top:310px; width:964px; height:96px; opacity:0"><i class="fl"></i><span>signal=no_agent · creds &lt;- bash &lt;- zsh</span></div>
+      <div id="aud-l1" class="box no" style="left:36px; top:420px; width:964px; height:96px; opacity:0"><i class="fl"></i><span>signal=claim_only · agentic=true</span></div>
+      <div id="aud-l2" class="box no" style="left:36px; top:530px; width:964px; height:96px; opacity:0"><i class="fl"></i><span>signal=unreported_agent · agent named</span></div>
+      </div>
+      <div class="col">
+        <div class="stack">
+          <h1 id="audit-h" class="hd" style="opacity:0">Every request says who asked.</h1>
+          <p id="audit-p" class="sub" style="opacity:0">Each request gets a temporary session, and credsd logs the process tree behind it. A known coding agent in that tree is flagged.</p>
+          <div id="audit-tag" class="tag" style="opacity:0">Local audit log</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo(".scene", { opacity: 0 }, { opacity: 1, duration: 0.4, ease: "power2.out" }, 0);
+    tl.to(".scene", { opacity: 0, duration: 0.4, ease: "power2.in" }, 10.1);
+    tl.fromTo("#audit-frame", { x: -30 }, { x: 0, duration: 0.7, ease: "power3.out" }, 0.1);
+    tl.fromTo("#audit-h", { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: 0.6, ease: "power3.out" }, 0.5);
+    tl.fromTo("#audit-p", { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: 0.6, ease: "power3.out" }, 1.0);
+    tl.fromTo("#audit-tag", { opacity: 0 }, { opacity: 1, duration: 0.5 }, 1.6);
+    tl.fromTo("#aud-q .fl", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 1.2);
+    tl.fromTo("#aud-s .fl", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 1.6);
+    tl.fromTo("#aud-l0", { opacity: 0, y: -16 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, 2.0);
+    tl.fromTo("#aud-l0 .fl", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 2.0);
+    tl.to("#aud-q .fl, #aud-s .fl", { opacity: 0, duration: 0.3 }, 2.5);
+    tl.to("#aud-q .fl", { opacity: 1, duration: 0.3 }, 2.9);
+    tl.to("#aud-s .fl", { opacity: 1, duration: 0.3 }, 3.3);
+    tl.fromTo("#aud-l1", { opacity: 0, y: -16 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, 3.7);
+    tl.fromTo("#aud-l1 .fl", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 3.7);
+    tl.to("#aud-q .fl, #aud-s .fl", { opacity: 0, duration: 0.3 }, 4.2);
+    tl.to("#aud-q .fl", { opacity: 1, duration: 0.3 }, 4.6);
+    tl.to("#aud-s .fl", { opacity: 1, duration: 0.3 }, 5.0);
+    tl.fromTo("#aud-l2", { opacity: 0, y: -16 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, 5.40);
+    tl.fromTo("#aud-l2 .fl", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 5.40);
+    window.__timelines["audit"] = tl;
+  </script>
+</template>
