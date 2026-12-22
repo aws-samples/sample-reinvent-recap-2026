@@ -2,6 +2,10 @@
 
 This is sample code, for non-production usage. You should work with your security and legal teams to meet your organizational security, regulatory and compliance requirements before deployment.
 
+<a href="video/r044-agentcore-cost-visibility.mp4"><img src="video/r044-agentcore-cost-visibility-poster.jpg" alt="Play the R044 video: AgentCore cost visibility: what did this agent session cost? (65 s, no sound)" width="480"></a>
+
+**Video:** [r044-agentcore-cost-visibility.mp4](video/r044-agentcore-cost-visibility.mp4), 65 seconds, no sound. GitHub offers it as a download; open it in any video player. Scenes and sources: [video/README.md](video/README.md).
+
 > **Quick start**
 >
 > * **Shows:** Amazon Bedrock AgentCore agent cost visibility (preview): three managed-harness sessions of different sizes, then an estimated cost per session, trace and span in AgentCore Observability, plus a CloudWatch alarm on that cost.
