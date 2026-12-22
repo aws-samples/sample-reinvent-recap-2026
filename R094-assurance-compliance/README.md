@@ -8,7 +8,7 @@
 
 <p align="center"><a href="video/r094-assurance-compliance.mp4"><img src="video/r094-assurance-compliance-poster.jpg" alt="Play the R094 video: AWS Assurance: from sample resources with gaps to ranked findings (65 s, no sound)" width="480"></a></p>
 
-**Video:** [r094-assurance-compliance.mp4](video/r094-assurance-compliance.mp4), 65 seconds, no sound. GitHub offers it as a download; open it in any video player. Scenes and sources: [video/README.md](video/README.md).
+**Video:** [r094-assurance-compliance.mp4](video/r094-assurance-compliance.mp4), 65 seconds, no sound. GitHub offers it as a download; open it in any video player.
 
 > **Quick start**
 >
